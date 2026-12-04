@@ -1,114 +1,120 @@
 
-import { Gamepad2, ArrowUp, Mail, MessageCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import {
+    Gamepad2,
+    ArrowUp,
+    Mail,
+    MessageCircle,
+} from 'lucide-react'
 
 function Footer() {
     const quickLinks = [
-        { name: 'Home', href: '#home' },
-        { name: 'Diamonds', href: '#diamonds' },
-        { name: 'How It Works', href: '#how-it-works' },
+        { name: 'Home', href: '/' },
+        { name: 'Diamonds', href: '/diamonds' },
         { name: 'Track Order', href: '/track-order' },
     ]
 
     return (
-        <footer className="border-t border-purple-500/20 bg-[#090411] text-gray-400">
-            <div className="mx-auto max-w-7xl px-5 pb-8 pt-16">
-
+        <footer className="border-t border-theme bg-surface text-content">
+            <div className="mx-auto max-w-7xl px-5 py-14">
                 <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
 
                     {/* Brand */}
                     <div>
-                        <a href="#home" className="mb-5 inline-flex items-center gap-2">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600 text-white">
-                                <Gamepad2 size={23} />
+                        <Link
+                            to="/"
+                            className="mb-5 inline-flex items-center gap-3"
+                        >
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white">
+                                <Gamepad2 size={24} />
                             </div>
 
-                            <span className="text-xl font-black tracking-wide text-white">
-                                LMTH <span className="text-purple-400">SHOP</span>
+                            <span className="text-xl font-black tracking-wide">
+                                LMTH <span className="text-brand">SHOP</span>
                             </span>
-                        </a>
+                        </Link>
 
-                        <p className="max-w-xs text-sm leading-7">
-                            Your gaming marketplace for MLBB diamond preorders.
-                            Simple ordering, transparent payment instructions,
-                            and manual order processing.
+                        <p className="max-w-sm text-sm leading-7 text-muted">
+                            Your gaming marketplace for MLBB diamond
+                            preorders. Choose your package and place your
+                            preorder with ease.
                         </p>
                     </div>
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="mb-5 font-bold text-white">
+                        <h3 className="mb-5 text-lg font-bold">
                             Quick Links
                         </h3>
 
-                        <ul className="space-y-3 text-sm">
+                        <ul className="space-y-3">
                             {quickLinks.map((link) => (
                                 <li key={link.name}>
-                                    <a
-                                        href={link.href}
-                                        className="transition hover:text-purple-400"
+                                    <Link
+                                        to={link.href}
+                                        className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-all duration-200 hover:translate-x-1 hover:text-brand"
                                     >
                                         {link.name}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
                     </div>
 
-                    {/* Support */}
+                    {/* Customer Support */}
                     <div>
-                        <h3 className="mb-5 font-bold text-white">
+                        <h3 className="mb-5 text-lg font-bold">
                             Customer Support
                         </h3>
 
-                        <p className="mb-4 text-sm leading-7">
-                            Need help with your preorder? Contact our support team.
-                        </p>
-
-                        <div className="space-y-3 text-sm">
-                            <p className="flex items-center gap-3">
-                                <MessageCircle size={17} className="text-purple-400" />
-                                Contact details coming soon
+                        <div className="space-y-4">
+                            <p className="text-sm leading-6 text-muted">
+                                Need help with your preorder or have a
+                                question? Feel free to contact us.
                             </p>
 
-                            <p className="flex items-center gap-3">
-                                <Mail size={17} className="text-purple-400" />
-                                Support email coming soon
-                            </p>
+                            <div className="flex items-center gap-3 text-sm text-muted">
+                                <Mail size={18} className="shrink-0 text-brand" />
+                                <span>Email support</span>
+                            </div>
+
+                            <div className="flex items-center gap-3 text-sm text-muted">
+                                <MessageCircle size={18} className="shrink-0 text-brand" />
+                                <span>Customer assistance</span>
+                            </div>
                         </div>
                     </div>
-
                 </div>
 
                 {/* Disclaimer */}
-                <div className="mt-12 rounded-xl border border-purple-500/20 bg-purple-500/5 p-5">
-                    <h4 className="mb-2 text-sm font-bold text-purple-300">
-                        Preorder Information
-                    </h4>
-
-                    <p className="text-xs leading-6 text-gray-400">
-                        LMTH SHOP operates as an independent third-party preorder
-                        service and is not an official or authorized Mobile Legends:
-                        Bang Bang seller. Payments are manually verified before
-                        orders are processed. Order fulfillment is subject to
-                        availability and confirmation.
+                <div className="mt-12 rounded-xl border border-theme bg-surface-secondary p-5">
+                    <p className="text-xs leading-6 text-muted">
+                        <strong className="text-brand">
+                            Important Notice:
+                        </strong>{' '}
+                        LMTH SHOP provides an independent third-party
+                        preorder service. We are not affiliated with or
+                        officially endorsed by MOONTON. All orders are
+                        subject to manual payment verification and
+                        fulfillment.
                     </p>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
-                    <p className="text-xs">
-                        © {new Date().getFullYear()} LMTH SHOP. All rights reserved.
+                <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-theme pt-6 sm:flex-row">
+                    <p className="text-xs text-muted">
+                        © {new Date().getFullYear()} LMTH SHOP. All rights
+                        reserved.
                     </p>
 
-                    <a
-                        href="#home"
-                        className="flex items-center gap-2 text-xs transition hover:text-purple-400"
+                    <Link
+                        to="/"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-all duration-200 hover:-translate-y-0.5 hover:opacity-75"
                     >
-                        Back to top
-                        <ArrowUp size={15} />
-                    </a>
+                        Back to Home
+                        <ArrowUp size={16} />
+                    </Link>
                 </div>
-
             </div>
         </footer>
     )

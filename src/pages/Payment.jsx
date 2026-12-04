@@ -160,16 +160,16 @@ function Payment() {
     }
 
     return (
-        <div className="min-h-screen bg-white text-gray-900 dark:bg-[#0b0615] dark:text-white">
+        <div className="min-h-screen bg-theme text-content">
             <Navbar />
 
-            <main className="mx-auto max-w-3xl px-5 py-10 sm:py-14">
+            <main className="mx-auto max-w-3xl px-5 py-10 pt-28 sm:py-14 sm:pt-32">
 
                 {/* Back Button */}
                 <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-purple-500"
+                    className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-brand"
                 >
                     <ArrowLeft size={17} />
                     Back to Checkout
@@ -177,7 +177,7 @@ function Payment() {
 
                 {/* Page Heading */}
                 <div className="mb-8">
-                    <p className="text-sm font-bold uppercase tracking-widest text-purple-500">
+                    <p className="text-sm font-bold uppercase tracking-widest text-brand">
                         Final Step
                     </p>
 
@@ -185,7 +185,7 @@ function Payment() {
                         Complete Your Payment
                     </h1>
 
-                    <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-3 text-sm text-muted">
                         Select a payment method and upload your payment receipt.
                     </p>
                 </div>
@@ -193,9 +193,9 @@ function Payment() {
                 <div className="space-y-5">
 
                     {/* Order Summary */}
-                    <section className="rounded-2xl border border-gray-200 bg-gray-50 p-5 dark:border-white/10 dark:bg-white/[0.04]">
+                    <section className="card bg-surface-secondary p-5">
                         <div className="mb-4 flex items-center gap-2">
-                            <Gem size={19} className="text-purple-500" />
+                            <Gem size={19} className="text-brand" />
                             <h2 className="font-bold">Order Summary</h2>
                         </div>
 
@@ -205,20 +205,20 @@ function Payment() {
                                     {product.amount} Diamonds
                                 </p>
 
-                                <p className="mt-1 text-xs text-gray-500">
+                                <p className="mt-1 text-xs text-muted">
                                     Mobile Legends: Bang Bang
                                 </p>
                             </div>
 
-                            <p className="text-lg font-black text-purple-600 dark:text-purple-400">
+                            <p className="text-lg font-black text-brand">
                                 {formatPrice(product.price)}
                             </p>
                         </div>
 
-                        <div className="mt-4 space-y-3 border-t border-gray-200 pt-4 dark:border-white/10">
+                        <div className="mt-4 space-y-3 border-t border-theme pt-4">
 
                             <div className="flex items-center justify-between gap-3 text-sm">
-                                <span className="text-gray-500">
+                                <span className="text-muted">
                                     In-Game Name
                                 </span>
 
@@ -228,7 +228,7 @@ function Payment() {
                             </div>
 
                             <div className="flex items-center justify-between gap-3 text-sm">
-                                <span className="text-gray-500">
+                                <span className="text-muted">
                                     Player ID
                                 </span>
 
@@ -238,7 +238,7 @@ function Payment() {
                             </div>
 
                             <div className="flex items-center justify-between gap-3 text-sm">
-                                <span className="text-gray-500">
+                                <span className="text-muted">
                                     Server ID
                                 </span>
 
@@ -251,13 +251,13 @@ function Payment() {
                     </section>
 
                     {/* Payment Method Selection */}
-                    <section className="rounded-2xl border border-gray-200 p-5 dark:border-white/10">
+                    <section className="card p-5">
                         <div className="mb-4">
                             <h2 className="font-bold">
                                 Choose Payment Method
                             </h2>
 
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-muted">
                                 Select how you want to pay.
                             </p>
                         </div>
@@ -273,11 +273,11 @@ function Payment() {
                                         type="button"
                                         onClick={() => setSelectedMethod(method.id)}
                                         className={`relative flex items-center gap-3 rounded-xl border p-4 text-left transition ${isSelected
-                                            ? 'border-purple-500 bg-purple-50 dark:bg-purple-500/10'
-                                            : 'border-gray-200 hover:border-purple-300 dark:border-white/10 dark:hover:border-purple-500/50'
+                                                ? 'border-brand bg-brand/5'
+                                                : 'border-theme hover:border-brand/50'
                                             }`}
                                     >
-                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
                                             <Icon size={21} />
                                         </div>
 
@@ -286,7 +286,7 @@ function Payment() {
                                                 {method.name}
                                             </p>
 
-                                            <p className="mt-1 text-xs text-gray-500">
+                                            <p className="mt-1 text-xs text-muted">
                                                 Mobile payment
                                             </p>
                                         </div>
@@ -294,7 +294,7 @@ function Payment() {
                                         {isSelected && (
                                             <CheckCircle2
                                                 size={18}
-                                                className="absolute right-2 top-2 text-purple-500"
+                                                className="absolute right-2 top-2 text-brand"
                                             />
                                         )}
                                     </button>
@@ -311,10 +311,10 @@ function Payment() {
 
                     {/* Selected Payment Details */}
                     {activeMethod && (
-                        <section className="rounded-2xl border border-purple-300 bg-purple-50/50 p-5 dark:border-purple-500/30 dark:bg-purple-500/[0.06]">
+                        <section className="card border-brand/30 bg-brand/5 p-5">
 
                             <div className="mb-5">
-                                <p className="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+                                <p className="text-xs font-bold uppercase tracking-widest text-brand">
                                     Payment Instructions
                                 </p>
 
@@ -322,16 +322,16 @@ function Payment() {
                                     Pay with {activeMethod.name}
                                 </h2>
 
-                                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                <p className="mt-2 text-sm text-muted">
                                     Send the exact amount below to the account details provided.
                                 </p>
                             </div>
 
                             {/* Account Details */}
-                            <div className="grid grid-cols-2 gap-4 rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-[#100a1c]">
+                            <div className="grid grid-cols-2 gap-4 rounded-xl border border-theme bg-surface p-4">
 
                                 <div className="min-w-0">
-                                    <p className="text-xs text-gray-500">
+                                    <p className="text-xs text-muted">
                                         Account Name
                                     </p>
 
@@ -341,7 +341,7 @@ function Payment() {
                                 </div>
 
                                 <div className="min-w-0">
-                                    <p className="text-xs text-gray-500">
+                                    <p className="text-xs text-muted">
                                         Phone Number
                                     </p>
 
@@ -355,7 +355,7 @@ function Payment() {
                                             onClick={() => {
                                                 navigator.clipboard?.writeText(activeMethod.phone)
                                             }}
-                                            className="shrink-0 rounded-lg border border-gray-200 p-2 text-gray-500 hover:text-purple-500 dark:border-white/10"
+                                            className="shrink-0 rounded-lg border border-theme p-2 text-muted transition hover:border-brand hover:text-brand"
                                             aria-label="Copy phone number"
                                         >
                                             <Copy size={15} />
@@ -366,18 +366,18 @@ function Payment() {
                             </div>
 
                             {/* QR Code */}
-                            <div className="mt-4 rounded-xl border border-dashed border-purple-300 bg-white p-5 text-center dark:border-purple-500/30 dark:bg-[#100a1c]">
+                            <div className="mt-4 rounded-xl border border-dashed border-brand/40 bg-surface p-5 text-center">
 
                                 <QrCode
                                     size={34}
-                                    className="mx-auto text-purple-500"
+                                    className="mx-auto text-brand"
                                 />
 
                                 <p className="mt-3 text-sm font-bold">
                                     {activeMethod.qrLabel}
                                 </p>
 
-                                <div className="mx-auto mt-3 flex aspect-square w-40 max-w-full flex-col items-center justify-center rounded-xl bg-gray-100 text-gray-400 dark:bg-white/5">
+                                <div className="mx-auto mt-3 flex aspect-square w-40 max-w-full flex-col items-center justify-center rounded-xl bg-surface-secondary text-muted">
                                     <QrCode size={55} />
 
                                     <p className="mt-2 text-xs">
@@ -385,18 +385,18 @@ function Payment() {
                                     </p>
                                 </div>
 
-                                <p className="mt-3 text-xs text-gray-500">
+                                <p className="mt-3 text-xs text-muted">
                                     Your actual payment QR code will be added here.
                                 </p>
                             </div>
 
                             {/* Amount */}
-                            <div className="mt-4 flex items-center justify-between rounded-xl bg-purple-100 p-4 dark:bg-purple-500/10">
+                            <div className="mt-4 flex items-center justify-between rounded-xl bg-brand/10 p-4">
                                 <span className="text-sm font-semibold">
                                     Amount to Pay
                                 </span>
 
-                                <span className="text-lg font-black text-purple-700 dark:text-purple-300">
+                                <span className="text-lg font-black text-brand">
                                     {formatPrice(product.price)}
                                 </span>
                             </div>
@@ -405,14 +405,14 @@ function Payment() {
                     )}
 
                     {/* Upload Payment Proof */}
-                    <section className="rounded-2xl border border-gray-200 p-5 dark:border-white/10">
+                    <section className="card p-5">
 
                         <div className="mb-4">
                             <h2 className="font-bold">
                                 Upload Payment Receipt
                             </h2>
 
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-muted">
                                 After making your payment, upload a screenshot of the receipt.
                             </p>
                         </div>
@@ -420,9 +420,9 @@ function Payment() {
                         {!previewUrl ? (
                             <label
                                 htmlFor="payment-proof"
-                                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 px-4 py-9 text-center transition hover:border-purple-400 dark:border-white/15 dark:hover:border-purple-500"
+                                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-theme px-4 py-9 text-center transition hover:border-brand"
                             >
-                                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400">
+                                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
                                     <Upload size={22} />
                                 </div>
 
@@ -430,7 +430,7 @@ function Payment() {
                                     Click to upload your receipt
                                 </p>
 
-                                <p className="mt-2 text-xs text-gray-500">
+                                <p className="mt-2 text-xs text-muted">
                                     JPG, PNG or WEBP · Maximum 5 MB
                                 </p>
 
@@ -443,7 +443,7 @@ function Payment() {
                                 />
                             </label>
                         ) : (
-                            <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10">
+                            <div className="relative overflow-hidden rounded-xl border border-theme">
 
                                 <img
                                     src={previewUrl}
@@ -455,7 +455,7 @@ function Payment() {
                                     <div className="flex min-w-0 items-center gap-2">
                                         <ImageIcon
                                             size={17}
-                                            className="shrink-0 text-purple-500"
+                                            className="shrink-0 text-brand"
                                         />
 
                                         <p className="truncate text-xs font-medium">
@@ -466,7 +466,7 @@ function Payment() {
                                     <button
                                         type="button"
                                         onClick={removeFile}
-                                        className="rounded-lg p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10"
+                                        className="rounded-lg p-2 text-red-500 transition hover:bg-red-500/10"
                                         aria-label="Remove uploaded receipt"
                                     >
                                         <X size={17} />
@@ -496,14 +496,14 @@ function Payment() {
                     </div>
 
                     {/* Purchase Confirmation */}
-                    <section className="rounded-2xl border border-purple-200 bg-purple-50/50 p-5 dark:border-purple-500/20 dark:bg-purple-500/[0.06]">
+                    <section className="card border-brand/20 bg-brand/5 p-5">
 
                         <div className="mb-4">
                             <h2 className="font-bold">
                                 Confirm Your Preorder
                             </h2>
 
-                            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                            <p className="mt-1 text-xs text-muted">
                                 Please read and confirm before placing your order.
                             </p>
                         </div>
@@ -515,7 +515,7 @@ function Payment() {
                                     type="checkbox"
                                     checked={purchaseConfirmed}
                                     onChange={(e) => setPurchaseConfirmed(e.target.checked)}
-                                    className="mt-1 h-4 w-4 shrink-0 accent-purple-600"
+                                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-600"
                                 />
 
                                 <span className="text-sm leading-relaxed">
@@ -523,7 +523,7 @@ function Payment() {
                                         I confirm that I want to purchase this preorder package at the displayed price.
                                     </span>
 
-                                    <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
+                                    <span className="mt-1 block text-xs text-muted">
                                         Total amount: {formatPrice(product.price)}
                                     </span>
                                 </span>
@@ -534,7 +534,7 @@ function Payment() {
                                     type="checkbox"
                                     checked={preorderAcknowledged}
                                     onChange={(e) => setPreorderAcknowledged(e.target.checked)}
-                                    className="mt-1 h-4 w-4 shrink-0 accent-purple-600"
+                                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-600"
                                 />
 
                                 <span className="text-sm leading-relaxed">
@@ -542,7 +542,7 @@ function Payment() {
                                         I understand that this is a preorder and my payment must be manually verified before processing.
                                     </span>
 
-                                    <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
+                                    <span className="mt-1 block text-xs text-muted">
                                         Uploading a payment receipt does not guarantee payment verification.
                                     </span>
                                 </span>
@@ -554,11 +554,9 @@ function Payment() {
                     {/* Final Submit Button */}
                     <button
                         type="button"
-                        disabled={
-                            missingRequirements.length > 0
-                        }
+                        disabled={missingRequirements.length > 0}
                         onClick={handleSubmit}
-                        className="w-full rounded-xl bg-purple-600 px-6 py-4 text-sm font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="btn-primary w-full py-4 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         <span className="flex items-center justify-center gap-2">
                             <CheckCircle2 size={19} />
@@ -592,7 +590,7 @@ function Payment() {
                         </p>
                     )}
 
-                    <p className="text-center text-xs text-gray-500">
+                    <p className="text-center text-xs text-muted">
                         By submitting, you confirm your preorder and payment information.
                     </p>
 

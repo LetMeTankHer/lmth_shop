@@ -1,5 +1,12 @@
 
-import { ShoppingBag, CreditCard, ClipboardCheck, Gamepad2, ArrowRight } from 'lucide-react'
+import {
+    ShoppingBag,
+    CreditCard,
+    ClipboardCheck,
+    Gamepad2,
+    ArrowRight,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const steps = [
     {
@@ -11,7 +18,7 @@ const steps = [
     {
         number: '02',
         title: 'Place Your Preorder',
-        description: 'Enter your Player ID, Zone ID and contact information to submit your order.',
+        description: 'Enter your Player ID and Zone ID to submit your order.',
         icon: Gamepad2,
     },
     {
@@ -32,23 +39,25 @@ function HowItWorks() {
     return (
         <section
             id="how-it-works"
-            className="relative overflow-hidden px-5 py-24"
+            className="relative overflow-hidden bg-theme px-5 py-24"
         >
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/5 blur-[120px]" />
+            {/* Cyan glow */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/5 blur-[120px]" />
 
             <div className="relative mx-auto max-w-7xl">
+
                 {/* Heading */}
                 <div className="mb-16 text-center">
-                    <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-purple-100 px-4 py-2 text-sm font-semibold text-purple-700 dark:bg-purple-500/10 dark:text-purple-300">
+                    <div className="section-badge mb-4">
                         <ClipboardCheck size={16} />
                         Simple Process
                     </div>
 
-                    <h2 className="text-3xl font-black text-gray-950 sm:text-5xl dark:text-white">
-                        HOW IT <span className="text-purple-600 dark:text-purple-400">WORKS.</span>
+                    <h2 className="text-3xl font-black text-content sm:text-5xl">
+                        HOW IT <span className="text-brand">WORKS.</span>
                     </h2>
 
-                    <p className="mx-auto mt-5 max-w-xl text-gray-600 dark:text-gray-400">
+                    <p className="mx-auto mt-5 max-w-xl text-muted">
                         Placing your MLBB diamond preorder is simple.
                         Just follow these four steps.
                     </p>
@@ -62,23 +71,23 @@ function HowItWorks() {
                         return (
                             <div
                                 key={step.number}
-                                className="group rounded-2xl border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-500/5 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-purple-500/50"
+                                className="card group p-7 transition-all duration-300 hover:-translate-y-2 hover:border-brand hover:shadow-xl hover:shadow-brand/5"
                             >
                                 <div className="mb-7 flex items-center justify-between">
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 text-purple-700 transition group-hover:bg-purple-600 group-hover:text-white dark:bg-purple-500/15 dark:text-purple-400">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-secondary text-brand transition-all duration-300 group-hover:bg-brand group-hover:text-white">
                                         <Icon size={27} />
                                     </div>
 
-                                    <span className="text-3xl font-black text-gray-200 dark:text-white/10">
+                                    <span className="text-3xl font-black text-muted opacity-30">
                                         {step.number}
                                     </span>
                                 </div>
 
-                                <h3 className="text-lg font-bold text-gray-950 dark:text-white">
+                                <h3 className="text-lg font-bold text-content">
                                     {step.title}
                                 </h3>
 
-                                <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">
+                                <p className="mt-3 text-sm leading-7 text-muted">
                                     {step.description}
                                 </p>
                             </div>
@@ -86,26 +95,26 @@ function HowItWorks() {
                     })}
                 </div>
 
-                {/* Tracking note */}
-                <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-2xl border border-purple-200 bg-purple-50 p-7 sm:flex-row dark:border-purple-500/20 dark:bg-purple-500/[0.06]">
+                {/* Tracking banner */}
+                <div className="card mt-12 flex flex-col items-center justify-between gap-5 bg-surface-secondary p-7 sm:flex-row">
                     <div>
-                        <h3 className="text-lg font-bold text-gray-950 dark:text-white">
+                        <h3 className="text-lg font-bold text-content">
                             Want to check your preorder?
                         </h3>
 
-                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                        <p className="mt-2 text-sm text-muted">
                             Use your order number and private tracking code.
                             No customer account required.
                         </p>
                     </div>
 
-                    <a
-                        href="/track-order"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-purple-600 px-5 py-3 font-bold text-white transition hover:bg-purple-700"
+                    <Link
+                        to="/track-order"
+                        className="btn-primary shrink-0"
                     >
                         Track Your Order
                         <ArrowRight size={18} />
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>

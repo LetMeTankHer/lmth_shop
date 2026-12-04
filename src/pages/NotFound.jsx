@@ -6,16 +6,16 @@ import Footer from '../components/Footer'
 
 function NotFound() {
     return (
-        <div className="flex min-h-screen flex-col bg-white text-gray-900 dark:bg-[#0b0615] dark:text-white">
+        <div className="flex min-h-screen flex-col bg-theme text-content">
             <Navbar />
 
-            <main className="flex flex-1 items-center justify-center px-5 py-20">
+            <main className="flex flex-1 items-center justify-center px-5 py-20 pt-28">
                 <div className="w-full max-w-lg text-center">
-                    <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-purple-500/10 text-purple-500">
+                    <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-brand/10 text-brand">
                         <AlertCircle size={42} />
                     </div>
 
-                    <p className="text-sm font-bold tracking-[0.3em] text-purple-500">
+                    <p className="text-sm font-bold tracking-[0.3em] text-brand">
                         ERROR 404
                     </p>
 
@@ -23,7 +23,7 @@ function NotFound() {
                         PAGE NOT FOUND
                     </h1>
 
-                    <p className="mx-auto mt-5 max-w-md leading-7 text-gray-500 dark:text-gray-400">
+                    <p className="mx-auto mt-5 max-w-md leading-7 text-muted">
                         Oops! The page you're looking for doesn't exist
                         or may have been moved.
                     </p>
@@ -31,15 +31,16 @@ function NotFound() {
                     <div className="mt-8 flex flex-wrap justify-center gap-3">
                         <Link
                             to="/"
-                            className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3 font-bold text-white transition hover:bg-purple-700"
+                            className="btn-primary"
                         >
                             <Home size={18} />
                             Back to Home
                         </Link>
 
                         <button
+                            type="button"
                             onClick={() => window.history.back()}
-                            className="inline-flex items-center gap-2 rounded-xl border border-gray-300 px-6 py-3 font-bold transition hover:bg-gray-100 dark:border-white/10 dark:hover:bg-white/10"
+                            className="inline-flex items-center gap-2 rounded-xl border border-theme px-6 py-3 font-bold transition hover:border-brand hover:bg-surface-secondary"
                         >
                             <ArrowLeft size={18} />
                             Go Back

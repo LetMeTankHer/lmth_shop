@@ -87,16 +87,13 @@ function Checkout() {
     }
 
     const getInputClass = (hasError) =>
-        `w-full rounded-xl border ${hasError
-            ? 'border-red-500 focus:border-red-500'
-            : 'border-gray-200 focus:border-purple-500 dark:border-white/10'
-        } bg-transparent px-4 py-3 outline-none transition placeholder:text-gray-400 dark:placeholder:text-gray-500`
+        `input-field ${hasError ? 'border-red-500 focus:border-red-500' : ''}`
 
     const HelpButton = ({ topic }) => (
         <button
             type="button"
             onClick={() => setHelpTopic(topic)}
-            className="inline-flex items-center justify-center text-gray-400 transition hover:text-purple-500"
+            className="inline-flex items-center justify-center text-muted transition hover:text-brand"
             aria-label={`Help with ${topic === 'player' ? 'Player ID' : 'Server ID'}`}
         >
             <CircleHelp size={17} />
@@ -112,13 +109,7 @@ function Checkout() {
             serverId: true,
         })
 
-        if (!validGameDetails) {
-            return
-        }
-
-        if (!detailsConfirmed) {
-            return
-        }
+        if (!validGameDetails || !detailsConfirmed) return
 
         navigate('/payment', {
             state: {
@@ -136,29 +127,29 @@ function Checkout() {
     }
 
     return (
-        <div className="min-h-screen bg-white text-gray-900 dark:bg-[#0b0615] dark:text-white">
+        <div className="min-h-screen bg-theme text-content">
             <Navbar />
 
-            <main className="mx-auto max-w-3xl px-5 py-10 sm:py-14">
+            <main className="mx-auto max-w-3xl px-5 py-10 pt-28 sm:py-14 sm:pt-32">
 
                 <Link
                     to="/diamonds"
-                    className="mb-7 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-purple-500"
+                    className="mb-7 inline-flex items-center gap-2 text-sm text-muted transition hover:text-brand"
                 >
                     <ArrowLeft size={17} />
                     Back to Diamonds
                 </Link>
 
                 <div className="mb-7">
-                    <p className="mb-3 text-sm font-bold uppercase tracking-widest text-purple-500">
+                    <p className="mb-3 text-sm font-bold uppercase tracking-widest text-brand">
                         LMTH SHOP / CHECKOUT
                     </p>
 
                     <h1 className="text-3xl font-black sm:text-4xl">
-                        COMPLETE YOUR <span className="text-purple-500">PREORDER.</span>
+                        COMPLETE YOUR <span className="text-brand">PREORDER.</span>
                     </h1>
 
-                    <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-3 text-sm text-muted">
                         Enter your game account information to continue.
                     </p>
                 </div>
@@ -166,14 +157,14 @@ function Checkout() {
                 <div className="space-y-5">
 
                     {/* Selected Product */}
-                    <section className="rounded-2xl border border-purple-200 bg-purple-50 p-5 dark:border-purple-500/20 dark:bg-purple-500/10">
-                        <p className="mb-4 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-300">
+                    <section className="card border-brand/20 bg-surface-secondary p-5">
+                        <p className="mb-4 text-xs font-bold uppercase tracking-wider text-brand">
                             Your Selection
                         </p>
 
                         <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-600 text-white">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white">
                                     <Gem size={25} />
                                 </div>
 
@@ -182,25 +173,25 @@ function Checkout() {
                                         {selected.amount} Diamonds
                                     </h2>
 
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    <p className="text-xs text-muted">
                                         Mobile Legends: Bang Bang
                                     </p>
                                 </div>
                             </div>
 
-                            <p className="text-lg font-black text-purple-600 dark:text-purple-400">
+                            <p className="text-lg font-black text-brand">
                                 {selected.price.toLocaleString('en-US')} MMK
                             </p>
                         </div>
                     </section>
 
                     {/* Game Information */}
-                    <section className="rounded-2xl border border-gray-200 p-5 dark:border-white/10 sm:p-6">
+                    <section className="card p-5 sm:p-6">
                         <h2 className="mb-2 text-lg font-bold">
                             01. Game Account Information
                         </h2>
 
-                        <p className="mb-5 text-xs text-gray-500 dark:text-gray-400">
+                        <p className="mb-5 text-xs text-muted">
                             Enter the details from your Mobile Legends profile.
                         </p>
 
@@ -230,7 +221,7 @@ function Checkout() {
                                         {gameNameError}
                                     </p>
                                 ) : (
-                                    <p className="mt-2 text-xs text-gray-400">
+                                    <p className="mt-2 text-xs text-muted">
                                         Enter the name displayed on your Mobile Legends profile.
                                     </p>
                                 )}
@@ -265,7 +256,7 @@ function Checkout() {
                                         {playerIdError}
                                     </p>
                                 ) : (
-                                    <p className="mt-2 text-xs text-gray-400">
+                                    <p className="mt-2 text-xs text-muted">
                                         Enter your numeric Player ID.
                                     </p>
                                 )}
@@ -300,7 +291,7 @@ function Checkout() {
                                         {serverIdError}
                                     </p>
                                 ) : (
-                                    <p className="mt-2 text-xs text-gray-400">
+                                    <p className="mt-2 text-xs text-muted">
                                         Enter the number inside the parentheses.
                                     </p>
                                 )}
@@ -310,13 +301,13 @@ function Checkout() {
                     </section>
 
                     {/* Contact Information */}
-                    <section className="rounded-2xl border border-gray-200 p-5 dark:border-white/10 sm:p-6">
+                    <section className="card p-5 sm:p-6">
                         <h2 className="mb-2 text-base font-bold">
                             02. Contact Information
                         </h2>
 
                         <label className="mb-2 block text-sm font-medium">
-                            Contact Link <span className="font-normal text-gray-400">(Optional)</span>
+                            Contact Link <span className="font-normal text-muted">(Optional)</span>
                         </label>
 
                         <input
@@ -324,19 +315,19 @@ function Checkout() {
                             value={contactDetail}
                             onChange={(e) => setContactDetail(e.target.value)}
                             placeholder="Messenger / Telegram link or email"
-                            className="w-full rounded-xl border border-gray-200 bg-transparent px-4 py-3 text-sm outline-none transition focus:border-purple-500 dark:border-white/10"
+                            className="input-field"
                         />
 
-                        <p className="mt-2 text-xs text-gray-500">
+                        <p className="mt-2 text-xs text-muted">
                             Share a contact link or email if you'd like us to reach you when necessary.
                         </p>
                     </section>
 
                     {/* Security Notice */}
-                    <div className="flex gap-3 rounded-xl bg-gray-100 p-4 dark:bg-white/5">
-                        <ShieldCheck className="shrink-0 text-purple-500" size={22} />
+                    <div className="flex gap-3 rounded-xl bg-surface-secondary p-4">
+                        <ShieldCheck className="shrink-0 text-brand" size={22} />
 
-                        <p className="text-xs leading-6 text-gray-500 dark:text-gray-400">
+                        <p className="text-xs leading-6 text-muted">
                             Double-check your Player ID and Server ID before continuing.
                             Never share your game password or OTP.
                             Payment will be manually verified before processing.
@@ -345,12 +336,12 @@ function Checkout() {
 
                     {/* Account Confirmation */}
                     <div>
-                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-500/20 dark:bg-purple-500/[0.07]">
+                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand/20 bg-brand/5 p-4">
                             <input
                                 type="checkbox"
                                 checked={detailsConfirmed}
                                 onChange={(e) => setDetailsConfirmed(e.target.checked)}
-                                className="mt-1 h-4 w-4 shrink-0 accent-purple-600"
+                                className="mt-1 h-4 w-4 shrink-0 accent-cyan-600"
                             />
 
                             <span className="text-sm leading-relaxed">
@@ -358,7 +349,7 @@ function Checkout() {
                                     I confirm that my game account details are correct.
                                 </span>
 
-                                <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
+                                <span className="mt-1 block text-xs text-muted">
                                     I have checked my In-Game Name, Player ID, and Server ID.
                                 </span>
                             </span>
@@ -375,7 +366,7 @@ function Checkout() {
                     <button
                         type="button"
                         onClick={handleContinue}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 py-4 font-bold text-white transition hover:bg-purple-700"
+                        className="btn-primary flex w-full items-center justify-center gap-2 py-4"
                     >
                         {detailsConfirmed && validGameDetails && (
                             <CheckCircle2 size={19} />
@@ -383,7 +374,7 @@ function Checkout() {
                         Continue to Payment
                     </button>
 
-                    <p className="text-center text-xs text-gray-400">
+                    <p className="text-center text-xs text-muted">
                         {!validGameDetails
                             ? 'Please correct the highlighted fields to continue.'
                             : !detailsConfirmed
@@ -401,18 +392,18 @@ function Checkout() {
                     onClick={() => setHelpTopic(null)}
                 >
                     <div
-                        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#160d25]"
+                        className="w-full max-w-md rounded-2xl border border-theme bg-surface p-6 text-content shadow-2xl"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="mb-5 flex items-center justify-between">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
                                 <CircleHelp size={23} />
                             </div>
 
                             <button
                                 type="button"
                                 onClick={() => setHelpTopic(null)}
-                                className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 dark:hover:bg-white/10"
+                                className="rounded-lg p-2 text-muted transition hover:bg-surface-secondary hover:text-brand"
                                 aria-label="Close help"
                             >
                                 <X size={20} />
@@ -423,16 +414,16 @@ function Checkout() {
                             {helpContent[helpTopic].title}
                         </h3>
 
-                        <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-400">
+                        <p className="mt-3 text-sm leading-7 text-muted">
                             {helpContent[helpTopic].description}
                         </p>
 
-                        <div className="mt-5 rounded-xl border border-purple-200 bg-purple-50 p-4 dark:border-purple-500/20 dark:bg-purple-500/10">
-                            <p className="text-xs font-semibold text-purple-600 dark:text-purple-300">
+                        <div className="mt-5 rounded-xl border border-brand/20 bg-brand/5 p-4">
+                            <p className="text-xs font-semibold text-brand">
                                 EXAMPLE
                             </p>
 
-                            <p className="mt-2 font-bold text-gray-900 dark:text-white">
+                            <p className="mt-2 font-bold text-content">
                                 {helpContent[helpTopic].example}
                             </p>
                         </div>
@@ -440,7 +431,7 @@ function Checkout() {
                         <button
                             type="button"
                             onClick={() => setHelpTopic(null)}
-                            className="mt-6 w-full rounded-xl bg-purple-600 py-3 font-bold text-white transition hover:bg-purple-700"
+                            className="btn-primary mt-6 w-full py-3"
                         >
                             Got it
                         </button>

@@ -17,9 +17,7 @@ const diamondOptions = [
 ]
 
 function Diamonds() {
-
     const navigate = useNavigate()
-
     const [selected, setSelected] = useState(null)
 
     const formatPrice = (price) => {
@@ -27,35 +25,37 @@ function Diamonds() {
     }
 
     return (
-        <div className="min-h-screen bg-white text-gray-900 dark:bg-[#0b0615] dark:text-white">
+        <div className="min-h-screen bg-theme text-content">
             <Navbar />
 
-            <main className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+            <main className="mx-auto max-w-6xl px-5 py-18 sm:py-24">
 
                 {/* Page Heading */}
                 <div className="mb-10">
-                    <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-purple-500">
+                    <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-brand">
                         LMTH SHOP / MOBILE LEGENDS
                     </p>
 
                     <h1 className="text-3xl font-black sm:text-4xl">
-                        MLBB <span className="text-purple-500">DIAMONDS</span>
+                        MLBB <span className="text-brand">DIAMONDS</span>
                     </h1>
 
-                    <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-3 text-sm text-muted">
                         Select your diamond amount to start your preorder.
                     </p>
                 </div>
 
                 {/* Game Information */}
-                <div className="mb-8 flex items-center gap-4 rounded-2xl border border-purple-200 bg-purple-50 p-5 dark:border-purple-500/20 dark:bg-purple-500/10">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-600 text-white">
+                <div className="card mb-8 flex items-center gap-4 bg-surface-secondary p-5">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand text-white">
                         <Gem size={30} />
                     </div>
 
                     <div>
-                        <h2 className="font-bold">Mobile Legends: Bang Bang</h2>
-                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        <h2 className="font-bold">
+                            Mobile Legends: Bang Bang
+                        </h2>
+                        <p className="mt-1 text-xs text-muted">
                             Diamond Preorder
                         </p>
                     </div>
@@ -68,7 +68,7 @@ function Diamonds() {
                             Select Diamond Amount
                         </h2>
 
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-muted">
                             {diamondOptions.length} options
                         </span>
                     </div>
@@ -80,20 +80,22 @@ function Diamonds() {
                             return (
                                 <button
                                     key={item.id}
+                                    type="button"
                                     onClick={() => setSelected(item)}
+                                    aria-pressed={isSelected}
                                     className={`relative rounded-xl border p-4 text-left transition duration-200 hover:-translate-y-1 ${isSelected
-                                        ? 'border-purple-500 bg-purple-50 ring-2 ring-purple-500/30 dark:bg-purple-500/15'
-                                        : 'border-gray-200 bg-white hover:border-purple-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-purple-500/50'
+                                        ? 'border-brand bg-brand/10 ring-2 ring-brand/30'
+                                        : 'border-theme bg-surface hover:border-brand'
                                         }`}
                                 >
                                     {isSelected && (
                                         <CheckCircle2
                                             size={19}
-                                            className="absolute right-3 top-3 text-purple-500"
+                                            className="absolute right-3 top-3 text-brand"
                                         />
                                     )}
 
-                                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400">
+                                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
                                         <Gem size={22} />
                                     </div>
 
@@ -101,12 +103,12 @@ function Diamonds() {
                                         {item.amount.toLocaleString('en-US')}
                                     </p>
 
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                                    <p className="text-xs text-muted">
                                         Diamonds
                                     </p>
 
-                                    <div className="mt-4 border-t border-gray-200 pt-3 dark:border-white/10">
-                                        <p className="text-sm font-bold text-purple-600 dark:text-purple-400">
+                                    <div className="mt-4 border-t border-theme pt-3">
+                                        <p className="text-sm font-bold text-brand">
                                             {formatPrice(item.price)}
                                         </p>
                                     </div>
@@ -117,10 +119,10 @@ function Diamonds() {
                 </section>
 
                 {/* Selection Summary */}
-                <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-5 dark:border-white/10 dark:bg-white/[0.03]">
+                <div className="card mt-10 bg-surface-secondary p-5">
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                                 Your Selection
                             </p>
 
@@ -130,23 +132,24 @@ function Diamonds() {
                                         {selected.amount.toLocaleString('en-US')} Diamonds
                                     </h3>
 
-                                    <p className="mt-1 text-sm font-bold text-purple-500">
+                                    <p className="mt-1 text-sm font-bold text-brand">
                                         {formatPrice(selected.price)}
                                     </p>
                                 </>
                             ) : (
-                                <p className="mt-2 text-sm text-gray-500">
+                                <p className="mt-2 text-sm text-muted">
                                     Please select a diamond amount.
                                 </p>
                             )}
                         </div>
 
                         <button
+                            type="button"
                             disabled={!selected}
                             onClick={() => navigate('/checkout', {
                                 state: { product: selected }
                             })}
-                            className="flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 py-3 font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="btn-primary disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             Continue
                             <ArrowRight size={18} />
@@ -155,7 +158,7 @@ function Diamonds() {
                 </div>
 
                 {/* Notice */}
-                <p className="mt-6 text-center text-xs leading-6 text-gray-500">
+                <p className="mt-6 text-center text-xs leading-6 text-muted">
                     This is a preorder service. Payment must be manually verified
                     before your order is processed.
                 </p>

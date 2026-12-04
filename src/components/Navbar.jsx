@@ -19,16 +19,17 @@ function Navbar() {
     const isActive = (href) => location.pathname === href
 
     return (
-        <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b0615]/90">
+        <header className="navbar-glass fixed left-0 top-0 z-50 w-full">
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
 
                 {/* Brand */}
                 <Link
                     to="/"
                     onClick={() => setMenuOpen(false)}
-                    className="text-2xl font-black tracking-tight text-purple-700 dark:text-purple-400"
+                    className="text-2xl font-black tracking-tight transition-colors duration-200"
                 >
-                    LMTH<span className="text-gray-900 dark:text-white">SHOP.</span>
+                    <span className="text-brand">LMTH</span>
+                    <span className="text-content">SHOP.</span>
                 </Link>
 
                 {/* Desktop navigation */}
@@ -37,9 +38,9 @@ function Navbar() {
                         <Link
                             key={link.name}
                             to={link.href}
-                            className={`text-sm font-medium transition hover:text-purple-600 dark:hover:text-purple-400 ${isActive(link.href)
-                                ? 'text-purple-600 dark:text-purple-400'
-                                : 'text-gray-600 dark:text-gray-300'
+                            className={`text-sm font-medium transition-all duration-200 ease-out hover:-translate-y-0.5 hover:text-brand ${isActive(link.href)
+                                ? 'text-brand'
+                                : 'text-muted'
                                 }`}
                         >
                             {link.name}
@@ -51,16 +52,20 @@ function Navbar() {
                 <div className="flex items-center gap-3">
                     <button
                         onClick={toggleTheme}
-                        className="rounded-xl border border-gray-200 p-2 transition hover:bg-gray-100 dark:border-white/10 dark:hover:bg-white/10"
+                        className="rounded-xl border border-theme bg-surface-secondary p-2 text-content transition-colors duration-200 hover:border-brand hover:text-brand"
                         aria-label="Toggle theme"
                     >
-                        {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+                        {theme === 'dark'
+                            ? <Sun size={19} />
+                            : <Moon size={19} />
+                        }
                     </button>
 
                     <button
                         onClick={() => setMenuOpen(!menuOpen)}
-                        className="rounded-xl border border-gray-200 p-2 md:hidden dark:border-white/10"
+                        className="rounded-xl border border-theme bg-surface-secondary p-2 text-content transition-colors duration-200 hover:border-brand hover:text-brand md:hidden"
                         aria-label="Toggle navigation"
+                        aria-expanded={menuOpen}
                     >
                         {menuOpen ? <X size={20} /> : <Menu size={20} />}
                     </button>
@@ -69,13 +74,16 @@ function Navbar() {
 
             {/* Mobile navigation */}
             {menuOpen && (
-                <div className="border-t border-gray-200 px-5 py-4 md:hidden dark:border-white/10">
+                <div className="border-t border-theme bg-surface px-5 py-4 md:hidden">
                     {links.map((link) => (
                         <Link
                             key={link.name}
                             to={link.href}
                             onClick={() => setMenuOpen(false)}
-                            className="block py-3 text-sm font-medium text-gray-700 transition hover:text-purple-600 dark:text-gray-300 dark:hover:text-purple-400"
+                            className={`block py-3 text-sm font-medium transition-all duration-200 hover:translate-x-0.5 hover:text-brand ${isActive(link.href)
+                                ? 'text-brand'
+                                : 'text-content'
+                                }`}
                         >
                             {link.name}
                         </Link>

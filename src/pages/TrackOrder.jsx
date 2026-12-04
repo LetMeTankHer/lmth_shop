@@ -16,7 +16,6 @@ import {
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
-
 function OrderResultPreview() {
     const steps = [
         {
@@ -42,66 +41,66 @@ function OrderResultPreview() {
     ]
 
     return (
-        <section className="mt-6 rounded-2xl border border-gray-200 p-5 dark:border-white/10">
+        <section className="card mt-6 p-5">
             <div className="mb-5 flex items-center justify-between gap-3">
                 <h2 className="font-bold">Order Details</h2>
-                <span className="rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
+                <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
                     Preview Only
                 </span>
             </div>
 
             <div className="flex items-center justify-between gap-3">
                 <div>
-                    <p className="text-xs text-gray-500">Order Number</p>
+                    <p className="text-xs text-muted">Order Number</p>
                     <p className="mt-1 font-bold">LMTH-12345678</p>
                 </div>
-                <Package size={24} className="text-purple-500" />
+                <Package size={24} className="text-brand" />
             </div>
 
-            <div className="my-5 border-t border-gray-200 dark:border-white/10" />
+            <div className="my-5 border-t border-theme" />
 
             <div className="grid grid-cols-2 gap-4">
                 <div>
-                    <p className="text-xs text-gray-500">Package</p>
+                    <p className="text-xs text-muted">Package</p>
                     <p className="mt-1 text-sm font-bold">100 Diamonds</p>
                 </div>
                 <div>
-                    <p className="text-xs text-gray-500">Total Amount</p>
+                    <p className="text-xs text-muted">Total Amount</p>
                     <p className="mt-1 text-sm font-bold">12,500 MMK</p>
                 </div>
                 <div>
-                    <p className="text-xs text-gray-500">Player ID</p>
+                    <p className="text-xs text-muted">Player ID</p>
                     <p className="mt-1 text-sm font-bold">123456789</p>
                 </div>
                 <div>
-                    <p className="text-xs text-gray-500">Server ID</p>
+                    <p className="text-xs text-muted">Server ID</p>
                     <p className="mt-1 text-sm font-bold">1234</p>
                 </div>
             </div>
 
-            <div className="my-5 border-t border-gray-200 dark:border-white/10" />
+            <div className="my-5 border-t border-theme" />
 
             <div className="space-y-4">
                 <div>
-                    <p className="mb-2 text-xs font-semibold text-gray-500">
+                    <p className="mb-2 text-xs font-semibold text-muted">
                         PAYMENT STATUS
                     </p>
-                    <span className="inline-flex rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                    <span className="inline-flex rounded-full bg-amber-400/10 px-3 py-1.5 text-xs font-bold text-amber-500">
                         Pending Verification
                     </span>
                 </div>
 
                 <div>
-                    <p className="mb-2 text-xs font-semibold text-gray-500">
+                    <p className="mb-2 text-xs font-semibold text-muted">
                         PREORDER STATUS
                     </p>
-                    <span className="inline-flex rounded-full bg-gray-100 px-3 py-1.5 text-xs font-bold text-gray-700 dark:bg-white/10 dark:text-gray-300">
+                    <span className="inline-flex rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-bold text-muted">
                         Pending
                     </span>
                 </div>
             </div>
 
-            <div className="my-5 border-t border-gray-200 dark:border-white/10" />
+            <div className="my-5 border-t border-theme" />
 
             <h3 className="mb-5 font-bold">Order Progress</h3>
 
@@ -122,19 +121,19 @@ function OrderResultPreview() {
                             ) : (
                                 <Circle
                                     size={21}
-                                    className="text-gray-300 dark:text-gray-600"
+                                    className="text-muted opacity-40"
                                 />
                             )}
                         </div>
 
                         <div>
                             <p className={`text-sm font-bold ${step.status === 'upcoming'
-                                ? 'text-gray-400'
-                                : ''
+                                ? 'text-muted opacity-50'
+                                : 'text-content'
                                 }`}>
                                 {step.title}
                             </p>
-                            <p className="mt-1 text-xs leading-relaxed text-gray-500">
+                            <p className="mt-1 text-xs leading-relaxed text-muted">
                                 {step.description}
                             </p>
                         </div>
@@ -142,22 +141,21 @@ function OrderResultPreview() {
                 ))}
             </div>
 
-            <div className="mt-5 rounded-xl bg-purple-50 p-4 dark:bg-purple-500/10">
-                <p className="text-xs font-bold text-purple-700 dark:text-purple-300">
+            <div className="mt-5 rounded-xl bg-brand/5 p-4">
+                <p className="text-xs font-bold text-brand">
                     Admin Update
                 </p>
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+                <p className="mt-1 text-sm text-muted">
                     Your payment is waiting for manual verification. Thank you for your patience!
                 </p>
             </div>
 
-            <p className="mt-4 text-center text-xs text-gray-400">
+            <p className="mt-4 text-center text-xs text-muted">
                 This is a design preview, not a real customer order.
             </p>
         </section>
     )
 }
-
 
 function TrackOrder() {
     const [searchType, setSearchType] = useState('order')
@@ -182,7 +180,10 @@ function TrackOrder() {
                 return
             }
 
-            if (!/^\d+$/.test(playerId.trim()) || !/^\d+$/.test(serverId.trim())) {
+            if (
+                !/^\d+$/.test(playerId.trim()) ||
+                !/^\d+$/.test(serverId.trim())
+            ) {
                 setMessage('Player ID and Server ID must contain numbers only.')
                 return
             }
@@ -197,16 +198,16 @@ function TrackOrder() {
     }
 
     return (
-        <div className="min-h-screen bg-white text-gray-900 dark:bg-[#0b0615] dark:text-white">
+        <div className="min-h-screen bg-theme text-content">
             <Navbar />
 
             <main className="mx-auto max-w-2xl px-5 py-12 sm:py-16">
                 <div className="text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                         <Package size={27} />
                     </div>
 
-                    <p className="mt-5 text-sm font-bold uppercase tracking-widest text-purple-500">
+                    <p className="mt-5 text-sm font-bold uppercase tracking-widest text-brand">
                         Order Tracking
                     </p>
 
@@ -214,14 +215,14 @@ function TrackOrder() {
                         Track Your Order
                     </h1>
 
-                    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
                         Check your MLBB diamond preorder status anytime.
                     </p>
                 </div>
 
-                <section className="mt-9 rounded-2xl border border-gray-200 p-5 sm:p-6 dark:border-white/10">
+                <section className="card mt-9 p-5 sm:p-6">
                     <h2 className="font-bold">Choose a Search Method</h2>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-muted">
                         Select how you want to find your order.
                     </p>
 
@@ -230,8 +231,8 @@ function TrackOrder() {
                             type="button"
                             onClick={() => changeSearchType('order')}
                             className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-bold transition ${searchType === 'order'
-                                ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300'
-                                : 'border-gray-200 text-gray-500 hover:border-purple-300 dark:border-white/10'
+                                ? 'border-brand bg-brand/10 text-brand'
+                                : 'border-theme text-muted hover:border-brand'
                                 }`}
                         >
                             <Hash size={17} />
@@ -242,8 +243,8 @@ function TrackOrder() {
                             type="button"
                             onClick={() => changeSearchType('player')}
                             className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-bold transition ${searchType === 'player'
-                                ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300'
-                                : 'border-gray-200 text-gray-500 hover:border-purple-300 dark:border-white/10'
+                                ? 'border-brand bg-brand/10 text-brand'
+                                : 'border-theme text-muted hover:border-brand'
                                 }`}
                         >
                             <UserRound size={17} />
@@ -263,7 +264,7 @@ function TrackOrder() {
                                         value={orderNumber}
                                         onChange={(event) => setOrderNumber(event.target.value)}
                                         placeholder="Example: LMTH-12345678"
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-purple-500 dark:border-white/10 dark:bg-white/5"
+                                        className="input-field"
                                     />
                                 </div>
 
@@ -276,9 +277,9 @@ function TrackOrder() {
                                         value={trackingCode}
                                         onChange={(event) => setTrackingCode(event.target.value)}
                                         placeholder="Enter your tracking code"
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-purple-500 dark:border-white/10 dark:bg-white/5"
+                                        className="input-field"
                                     />
-                                    <p className="mt-2 text-xs text-gray-500">
+                                    <p className="mt-2 text-xs text-muted">
                                         You received this code on your order confirmation page.
                                     </p>
                                 </div>
@@ -287,7 +288,7 @@ function TrackOrder() {
                             <>
                                 <div>
                                     <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                                        <UserRound size={16} className="text-purple-500" />
+                                        <UserRound size={16} className="text-brand" />
                                         Player ID
                                     </label>
                                     <input
@@ -296,13 +297,13 @@ function TrackOrder() {
                                         value={playerId}
                                         onChange={(event) => setPlayerId(event.target.value)}
                                         placeholder="Enter your MLBB Player ID"
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-purple-500 dark:border-white/10 dark:bg-white/5"
+                                        className="input-field"
                                     />
                                 </div>
 
                                 <div>
                                     <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                                        <Server size={16} className="text-purple-500" />
+                                        <Server size={16} className="text-brand" />
                                         Server ID (Zone ID)
                                     </label>
                                     <input
@@ -311,21 +312,21 @@ function TrackOrder() {
                                         value={serverId}
                                         onChange={(event) => setServerId(event.target.value)}
                                         placeholder="Enter your Server ID"
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-purple-500 dark:border-white/10 dark:bg-white/5"
+                                        className="input-field"
                                     />
                                 </div>
                             </>
                         )}
 
                         {message && (
-                            <p className="rounded-xl bg-purple-50 p-3 text-sm text-purple-700 dark:bg-purple-500/10 dark:text-purple-300">
+                            <p className="rounded-xl bg-brand/10 p-3 text-sm text-brand">
                                 {message}
                             </p>
                         )}
 
                         <button
                             type="submit"
-                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 py-4 text-sm font-bold text-white transition hover:bg-purple-700"
+                            className="btn-primary w-full"
                         >
                             <Search size={18} />
                             Search My Orders
@@ -333,23 +334,27 @@ function TrackOrder() {
                     </form>
                 </section>
 
-                <div className="mt-5 flex gap-3 rounded-xl border border-gray-200 p-4 dark:border-white/10">
-                    <ShieldCheck size={21} className="shrink-0 text-purple-500" />
+                <div className="mt-5 flex gap-3 rounded-xl border border-theme bg-surface p-4">
+                    <ShieldCheck size={21} className="shrink-0 text-brand" />
                     <div>
-                        <p className="text-sm font-bold">Your information is protected</p>
-                        <p className="mt-1 text-xs leading-relaxed text-gray-500">
-                            Order Number searches require your private Tracking Code. Player ID searches will only show basic order status, not payment receipts or private contact details.
+                        <p className="text-sm font-bold">
+                            Your information is protected
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">
+                            Order Number searches require your private Tracking Code.
+                            Player ID searches will only show basic order status, not
+                            payment receipts or private contact details.
                         </p>
                     </div>
                 </div>
 
                 <OrderResultPreview />
 
-                <p className="mt-7 text-center text-sm text-gray-500">
+                <p className="mt-7 text-center text-sm text-muted">
                     Haven't placed an order yet?{' '}
                     <Link
                         to="/diamonds"
-                        className="font-bold text-purple-600 hover:text-purple-500 dark:text-purple-400"
+                        className="font-bold text-brand transition-colors hover:text-brand-hover"
                     >
                         Browse Diamonds
                         <ArrowRight size={14} className="ml-1 inline" />
