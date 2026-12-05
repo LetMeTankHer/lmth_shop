@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { useLocation, useNavigate, Link, Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
     Gem,
     ArrowLeft,
@@ -15,6 +16,7 @@ import Footer from '../components/Footer'
 function Checkout() {
     const navigate = useNavigate()
     const location = useLocation()
+    const { t } = useTranslation()
 
     const [helpTopic, setHelpTopic] = useState(null)
     const [contactDetail, setContactDetail] = useState('')
@@ -47,33 +49,31 @@ function Checkout() {
         touched.serverId || serverId.length > 0 || attemptedSubmit
 
     const gameNameError = !validGameName
-        ? 'Please enter your In-Game Name.'
+        ? t('checkout.errors.gameNameRequired')
         : ''
 
     const playerIdError = !playerId.trim()
-        ? 'Please enter your Player ID.'
+        ? t('checkout.errors.playerIdRequired')
         : !validPlayerId
-            ? 'Player ID must contain numbers only.'
+            ? t('checkout.errors.playerIdInvalid')
             : ''
 
     const serverIdError = !serverId.trim()
-        ? 'Please enter your Server / Zone ID.'
+        ? t('checkout.errors.serverIdRequired')
         : !validServerId
-            ? 'Server ID must contain numbers only.'
+            ? t('checkout.errors.serverIdInvalid')
             : ''
 
     const helpContent = {
         player: {
-            title: 'Where can I find my Player ID?',
-            description:
-                'Open Mobile Legends: Bang Bang and tap your profile picture in the top-left corner. Your Player ID is displayed on your profile.',
-            example: 'Example: 123456789',
+            title: t('checkout.help.playerTitle'),
+            description: t('checkout.help.playerDescription'),
+            example: '123456789',
         },
         server: {
-            title: 'Where can I find my Server ID?',
-            description:
-                'Your Server ID (also called Zone ID) is displayed beside your Player ID, usually inside parentheses.',
-            example: 'Example: (1234)',
+            title: t('checkout.help.serverTitle'),
+            description: t('checkout.help.serverDescription'),
+            example: '(1234)',
         },
     }
 
@@ -94,7 +94,11 @@ function Checkout() {
             type="button"
             onClick={() => setHelpTopic(topic)}
             className="inline-flex items-center justify-center text-muted transition hover:text-brand"
-            aria-label={`Help with ${topic === 'player' ? 'Player ID' : 'Server ID'}`}
+            aria-label={t(
+                topic === 'player'
+                    ? 'checkout.help.playerAriaLabel'
+                    : 'checkout.help.serverAriaLabel'
+            )}
         >
             <CircleHelp size={17} />
         </button>
@@ -132,25 +136,30 @@ function Checkout() {
 
             <main className="mx-auto max-w-3xl px-5 py-10 pt-28 sm:py-14 sm:pt-32">
 
+                {/* Back Link */}
                 <Link
                     to="/diamonds"
                     className="mb-7 inline-flex items-center gap-2 text-sm text-muted transition hover:text-brand"
                 >
                     <ArrowLeft size={17} />
-                    Back to Diamonds
+                    {t('checkout.backToDiamonds')}
                 </Link>
 
+                {/* Page Heading */}
                 <div className="mb-7">
                     <p className="mb-3 text-sm font-bold uppercase tracking-widest text-brand">
-                        LMTH SHOP / CHECKOUT
+                        LMTH SHOP / {t('checkout.pageLabel')}
                     </p>
 
                     <h1 className="text-3xl font-black sm:text-4xl">
-                        COMPLETE YOUR <span className="text-brand">PREORDER.</span>
+                        {t('checkout.title')}{' '}
+                        <span className="text-brand">
+                            {t('checkout.titleAccent')}
+                        </span>
                     </h1>
 
                     <p className="mt-3 text-sm text-muted">
-                        Enter your game account information to continue.
+                        {t('checkout.description')}
                     </p>
                 </div>
 
@@ -159,7 +168,7 @@ function Checkout() {
                     {/* Selected Product */}
                     <section className="card border-brand/20 bg-surface-secondary p-5">
                         <p className="mb-4 text-xs font-bold uppercase tracking-wider text-brand">
-                            Your Selection
+                            {t('checkout.yourSelection')}
                         </p>
 
                         <div className="flex items-center justify-between gap-3">
@@ -170,7 +179,7 @@ function Checkout() {
 
                                 <div>
                                     <h2 className="font-bold">
-                                        {selected.amount} Diamonds
+                                        {selected.amount} {t('checkout.diamonds')}
                                     </h2>
 
                                     <p className="text-xs text-muted">
@@ -188,11 +197,11 @@ function Checkout() {
                     {/* Game Information */}
                     <section className="card p-5 sm:p-6">
                         <h2 className="mb-2 text-lg font-bold">
-                            01. Game Account Information
+                            01. {t('checkout.gameAccountTitle')}
                         </h2>
 
                         <p className="mb-5 text-xs text-muted">
-                            Enter the details from your Mobile Legends profile.
+                            {t('checkout.gameAccountDescription')}
                         </p>
 
                         <div className="space-y-4">
@@ -200,7 +209,7 @@ function Checkout() {
                             {/* In-Game Name */}
                             <div>
                                 <label className="mb-2 block text-sm font-medium">
-                                    In-Game Name (IGN) <span className="text-red-500">*</span>
+                                    {t('checkout.gameName')} <span className="text-red-500">*</span>
                                 </label>
 
                                 <input
@@ -212,7 +221,7 @@ function Checkout() {
                                     onBlur={() =>
                                         setTouched((current) => ({ ...current, gameName: true }))
                                     }
-                                    placeholder="Enter your in-game name"
+                                    placeholder={t('checkout.gameNamePlaceholder')}
                                     className={getInputClass(showGameNameError && !!gameNameError)}
                                 />
 
@@ -222,7 +231,7 @@ function Checkout() {
                                     </p>
                                 ) : (
                                     <p className="mt-2 text-xs text-muted">
-                                        Enter the name displayed on your Mobile Legends profile.
+                                        {t('checkout.gameNameHint')}
                                     </p>
                                 )}
                             </div>
@@ -231,7 +240,7 @@ function Checkout() {
                             <div>
                                 <div className="mb-2 flex items-center gap-2">
                                     <label className="text-sm font-medium">
-                                        Player ID <span className="text-red-500">*</span>
+                                        {t('checkout.playerId')} <span className="text-red-500">*</span>
                                     </label>
 
                                     <HelpButton topic="player" />
@@ -247,7 +256,7 @@ function Checkout() {
                                     onBlur={() =>
                                         setTouched((current) => ({ ...current, playerId: true }))
                                     }
-                                    placeholder="e.g. 123456789"
+                                    placeholder={t('checkout.playerIdPlaceholder')}
                                     className={getInputClass(showPlayerIdError && !!playerIdError)}
                                 />
 
@@ -257,7 +266,7 @@ function Checkout() {
                                     </p>
                                 ) : (
                                     <p className="mt-2 text-xs text-muted">
-                                        Enter your numeric Player ID.
+                                        {t('checkout.playerIdHint')}
                                     </p>
                                 )}
                             </div>
@@ -266,7 +275,7 @@ function Checkout() {
                             <div>
                                 <div className="mb-2 flex items-center gap-2">
                                     <label className="text-sm font-medium">
-                                        Server / Zone ID <span className="text-red-500">*</span>
+                                        {t('checkout.serverId')} <span className="text-red-500">*</span>
                                     </label>
 
                                     <HelpButton topic="server" />
@@ -282,7 +291,7 @@ function Checkout() {
                                     onBlur={() =>
                                         setTouched((current) => ({ ...current, serverId: true }))
                                     }
-                                    placeholder="e.g. 1234"
+                                    placeholder={t('checkout.serverIdPlaceholder')}
                                     className={getInputClass(showServerIdError && !!serverIdError)}
                                 />
 
@@ -292,7 +301,7 @@ function Checkout() {
                                     </p>
                                 ) : (
                                     <p className="mt-2 text-xs text-muted">
-                                        Enter the number inside the parentheses.
+                                        {t('checkout.serverIdHint')}
                                     </p>
                                 )}
                             </div>
@@ -303,23 +312,26 @@ function Checkout() {
                     {/* Contact Information */}
                     <section className="card p-5 sm:p-6">
                         <h2 className="mb-2 text-base font-bold">
-                            02. Contact Information
+                            02. {t('checkout.contactTitle')}
                         </h2>
 
                         <label className="mb-2 block text-sm font-medium">
-                            Contact Link <span className="font-normal text-muted">(Optional)</span>
+                            {t('checkout.contactLink')}{' '}
+                            <span className="font-normal text-muted">
+                                ({t('checkout.optional')})
+                            </span>
                         </label>
 
                         <input
                             type="text"
                             value={contactDetail}
                             onChange={(e) => setContactDetail(e.target.value)}
-                            placeholder="Messenger / Telegram link or email"
+                            placeholder={t('checkout.contactPlaceholder')}
                             className="input-field"
                         />
 
                         <p className="mt-2 text-xs text-muted">
-                            Share a contact link or email if you'd like us to reach you when necessary.
+                            {t('checkout.contactHint')}
                         </p>
                     </section>
 
@@ -328,9 +340,7 @@ function Checkout() {
                         <ShieldCheck className="shrink-0 text-brand" size={22} />
 
                         <p className="text-xs leading-6 text-muted">
-                            Double-check your Player ID and Server ID before continuing.
-                            Never share your game password or OTP.
-                            Payment will be manually verified before processing.
+                            {t('checkout.securityNotice')}
                         </p>
                     </div>
 
@@ -346,18 +356,18 @@ function Checkout() {
 
                             <span className="text-sm leading-relaxed">
                                 <span className="font-bold">
-                                    I confirm that my game account details are correct.
+                                    {t('checkout.confirmTitle')}
                                 </span>
 
                                 <span className="mt-1 block text-xs text-muted">
-                                    I have checked my In-Game Name, Player ID, and Server ID.
+                                    {t('checkout.confirmDescription')}
                                 </span>
                             </span>
                         </label>
 
                         {attemptedSubmit && !detailsConfirmed && (
                             <p className="mt-2 text-xs text-red-500">
-                                Please confirm your game account details before continuing.
+                                {t('checkout.confirmError')}
                             </p>
                         )}
                     </div>
@@ -371,15 +381,15 @@ function Checkout() {
                         {detailsConfirmed && validGameDetails && (
                             <CheckCircle2 size={19} />
                         )}
-                        Continue to Payment
+                        {t('checkout.continueToPayment')}
                     </button>
 
                     <p className="text-center text-xs text-muted">
                         {!validGameDetails
-                            ? 'Please correct the highlighted fields to continue.'
+                            ? t('checkout.status.fixFields')
                             : !detailsConfirmed
-                                ? 'Please confirm your account details to continue.'
-                                : 'Your details look good. You can continue to payment.'}
+                                ? t('checkout.status.confirmDetails')
+                                : t('checkout.status.ready')}
                     </p>
 
                 </div>
@@ -404,7 +414,7 @@ function Checkout() {
                                 type="button"
                                 onClick={() => setHelpTopic(null)}
                                 className="rounded-lg p-2 text-muted transition hover:bg-surface-secondary hover:text-brand"
-                                aria-label="Close help"
+                                aria-label={t('checkout.help.close')}
                             >
                                 <X size={20} />
                             </button>
@@ -420,7 +430,7 @@ function Checkout() {
 
                         <div className="mt-5 rounded-xl border border-brand/20 bg-brand/5 p-4">
                             <p className="text-xs font-semibold text-brand">
-                                EXAMPLE
+                                {t('checkout.help.exampleLabel')}
                             </p>
 
                             <p className="mt-2 font-bold text-content">
@@ -433,7 +443,7 @@ function Checkout() {
                             onClick={() => setHelpTopic(null)}
                             className="btn-primary mt-6 w-full py-3"
                         >
-                            Got it
+                            {t('checkout.help.gotIt')}
                         </button>
                     </div>
                 </div>

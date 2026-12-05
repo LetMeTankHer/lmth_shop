@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Gem, ArrowRight, CheckCircle2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -18,6 +19,7 @@ const diamondOptions = [
 
 function Diamonds() {
     const navigate = useNavigate()
+    const { t } = useTranslation()
     const [selected, setSelected] = useState(null)
 
     const formatPrice = (price) => {
@@ -41,7 +43,7 @@ function Diamonds() {
                     </h1>
 
                     <p className="mt-3 text-sm text-muted">
-                        Select your diamond amount to start your preorder.
+                        {t('diamonds.selectDescription')}
                     </p>
                 </div>
 
@@ -56,7 +58,7 @@ function Diamonds() {
                             Mobile Legends: Bang Bang
                         </h2>
                         <p className="mt-1 text-xs text-muted">
-                            Diamond Preorder
+                            {t('diamonds.preorder')}
                         </p>
                     </div>
                 </div>
@@ -65,11 +67,11 @@ function Diamonds() {
                 <section>
                     <div className="mb-5 flex items-center justify-between">
                         <h2 className="text-lg font-bold">
-                            Select Diamond Amount
+                            {t('diamonds.selectAmount')}
                         </h2>
 
                         <span className="text-xs text-muted">
-                            {diamondOptions.length} options
+                            {t('diamonds.options', { count: diamondOptions.length })}
                         </span>
                     </div>
 
@@ -84,8 +86,8 @@ function Diamonds() {
                                     onClick={() => setSelected(item)}
                                     aria-pressed={isSelected}
                                     className={`relative rounded-xl border p-4 text-left transition duration-200 hover:-translate-y-1 ${isSelected
-                                        ? 'border-brand bg-brand/10 ring-2 ring-brand/30'
-                                        : 'border-theme bg-surface hover:border-brand'
+                                            ? 'border-brand bg-brand/10 ring-2 ring-brand/30'
+                                            : 'border-theme bg-surface hover:border-brand'
                                         }`}
                                 >
                                     {isSelected && (
@@ -104,7 +106,7 @@ function Diamonds() {
                                     </p>
 
                                     <p className="text-xs text-muted">
-                                        Diamonds
+                                        {t('diamonds.diamonds')}
                                     </p>
 
                                     <div className="mt-4 border-t border-theme pt-3">
@@ -123,13 +125,13 @@ function Diamonds() {
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                         <div>
                             <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                                Your Selection
+                                {t('diamonds.yourSelection')}
                             </p>
 
                             {selected ? (
                                 <>
                                     <h3 className="mt-2 text-xl font-black">
-                                        {selected.amount.toLocaleString('en-US')} Diamonds
+                                        {selected.amount.toLocaleString('en-US')} {t('diamonds.diamonds')}
                                     </h3>
 
                                     <p className="mt-1 text-sm font-bold text-brand">
@@ -138,7 +140,7 @@ function Diamonds() {
                                 </>
                             ) : (
                                 <p className="mt-2 text-sm text-muted">
-                                    Please select a diamond amount.
+                                    {t('diamonds.selectPrompt')}
                                 </p>
                             )}
                         </div>
@@ -151,7 +153,7 @@ function Diamonds() {
                             })}
                             className="btn-primary disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                            Continue
+                            {t('diamonds.continue')}
                             <ArrowRight size={18} />
                         </button>
                     </div>
@@ -159,8 +161,7 @@ function Diamonds() {
 
                 {/* Notice */}
                 <p className="mt-6 text-center text-xs leading-6 text-muted">
-                    This is a preorder service. Payment must be manually verified
-                    before your order is processed.
+                    {t('diamonds.notice')}
                 </p>
 
             </main>

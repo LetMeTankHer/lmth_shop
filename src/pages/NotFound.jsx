@@ -1,10 +1,13 @@
 
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { AlertCircle, Home, ArrowLeft } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function NotFound() {
+    const { t } = useTranslation()
+
     return (
         <div className="flex min-h-screen flex-col bg-theme text-content">
             <Navbar />
@@ -20,21 +23,17 @@ function NotFound() {
                     </p>
 
                     <h1 className="mt-4 text-4xl font-black sm:text-5xl">
-                        PAGE NOT FOUND
+                        {t('notFound.title')}
                     </h1>
 
                     <p className="mx-auto mt-5 max-w-md leading-7 text-muted">
-                        Oops! The page you're looking for doesn't exist
-                        or may have been moved.
+                        {t('notFound.description')}
                     </p>
 
                     <div className="mt-8 flex flex-wrap justify-center gap-3">
-                        <Link
-                            to="/"
-                            className="btn-primary"
-                        >
+                        <Link to="/" className="btn-primary">
                             <Home size={18} />
-                            Back to Home
+                            {t('notFound.backHome')}
                         </Link>
 
                         <button
@@ -43,7 +42,7 @@ function NotFound() {
                             className="inline-flex items-center gap-2 rounded-xl border border-theme px-6 py-3 font-bold transition hover:border-brand hover:bg-surface-secondary"
                         >
                             <ArrowLeft size={18} />
-                            Go Back
+                            {t('notFound.goBack')}
                         </button>
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
     Gem,
     ArrowLeft,
@@ -20,23 +21,20 @@ import Footer from '../components/Footer'
 const paymentMethods = [
     {
         id: 'kbzpay',
-        name: 'KBZPay',
         icon: Wallet,
         accountName: 'Your KBZPay Account Name',
         phone: '09 XXX XXX XXX',
-        qrLabel: 'KBZPay QR Code',
     },
     {
         id: 'wavepay',
-        name: 'WavePay',
         icon: Smartphone,
         accountName: 'Your WavePay Account Name',
         phone: '09 XXX XXX XXX',
-        qrLabel: 'WavePay QR Code',
     },
 ]
 
 function Payment() {
+    const { t } = useTranslation()
     const location = useLocation()
     const navigate = useNavigate()
     const order = location.state
@@ -59,19 +57,19 @@ function Payment() {
     const missingRequirements = []
 
     if (!selectedMethod) {
-        missingRequirements.push('Select a payment method.')
+        missingRequirements.push('selectMethod')
     }
 
     if (!paymentProof) {
-        missingRequirements.push('Upload your payment screenshot.')
+        missingRequirements.push('uploadProof')
     }
 
     if (!purchaseConfirmed) {
-        missingRequirements.push('Confirm that you want to purchase this package.')
+        missingRequirements.push('confirmPurchase')
     }
 
     if (!preorderAcknowledged) {
-        missingRequirements.push('Acknowledge the preorder and manual verification terms.')
+        missingRequirements.push('acknowledgePreorder')
     }
 
     const handleFileChange = (event) => {
@@ -81,13 +79,13 @@ function Payment() {
         const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
 
         if (!allowedTypes.includes(file.type)) {
-            alert('Please upload a JPG, PNG, or WEBP image.')
+            alert(t('payment.alerts.invalidFileType'))
             event.target.value = ''
             return
         }
 
         if (file.size > 5 * 1024 * 1024) {
-            alert('Image must be smaller than 5 MB.')
+            alert(t('payment.alerts.fileTooLarge'))
             event.target.value = ''
             return
         }
@@ -114,17 +112,17 @@ function Payment() {
 
     const handleSubmit = () => {
         if (!selectedMethod || !activeMethod) {
-            alert('Please select a payment method.')
+            alert(t('payment.alerts.selectMethod'))
             return
         }
 
         if (!paymentProof) {
-            alert('Please upload your payment screenshot.')
+            alert(t('payment.alerts.uploadProof'))
             return
         }
 
         if (!purchaseConfirmed || !preorderAcknowledged) {
-            alert('Please confirm both statements before submitting.')
+            alert(t('payment.alerts.confirmStatements'))
             return
         }
 
@@ -142,7 +140,7 @@ function Payment() {
                 playerId: order.playerId,
                 serverId: order.serverId,
                 contactDetail: order.contactDetail,
-                paymentMethod: activeMethod.name,
+                paymentMethod: t(`payment.methods.${activeMethod.id}`),
                 orderNumber,
                 trackingCode,
             },
@@ -172,21 +170,21 @@ function Payment() {
                     className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-brand"
                 >
                     <ArrowLeft size={17} />
-                    Back to Checkout
+                    {t('payment.backToCheckout')}
                 </button>
 
                 {/* Page Heading */}
                 <div className="mb-8">
                     <p className="text-sm font-bold uppercase tracking-widest text-brand">
-                        Final Step
+                        {t('payment.finalStep')}
                     </p>
 
                     <h1 className="mt-2 text-3xl font-black sm:text-4xl">
-                        Complete Your Payment
+                        {t('payment.title')}
                     </h1>
 
                     <p className="mt-3 text-sm text-muted">
-                        Select a payment method and upload your payment receipt.
+                        {t('payment.description')}
                     </p>
                 </div>
 
@@ -196,13 +194,15 @@ function Payment() {
                     <section className="card bg-surface-secondary p-5">
                         <div className="mb-4 flex items-center gap-2">
                             <Gem size={19} className="text-brand" />
-                            <h2 className="font-bold">Order Summary</h2>
+                            <h2 className="font-bold">
+                                {t('payment.orderSummary')}
+                            </h2>
                         </div>
 
                         <div className="flex items-center justify-between gap-4">
                             <div>
                                 <p className="font-bold">
-                                    {product.amount} Diamonds
+                                    {product.amount} {t('payment.diamonds')}
                                 </p>
 
                                 <p className="mt-1 text-xs text-muted">
@@ -219,7 +219,7 @@ function Payment() {
 
                             <div className="flex items-center justify-between gap-3 text-sm">
                                 <span className="text-muted">
-                                    In-Game Name
+                                    {t('payment.gameName')}
                                 </span>
 
                                 <span className="break-all text-right font-semibold">
@@ -229,7 +229,7 @@ function Payment() {
 
                             <div className="flex items-center justify-between gap-3 text-sm">
                                 <span className="text-muted">
-                                    Player ID
+                                    {t('payment.playerId')}
                                 </span>
 
                                 <span className="font-semibold">
@@ -239,7 +239,7 @@ function Payment() {
 
                             <div className="flex items-center justify-between gap-3 text-sm">
                                 <span className="text-muted">
-                                    Server ID
+                                    {t('payment.serverId')}
                                 </span>
 
                                 <span className="font-semibold">
@@ -254,11 +254,11 @@ function Payment() {
                     <section className="card p-5">
                         <div className="mb-4">
                             <h2 className="font-bold">
-                                Choose Payment Method
+                                {t('payment.chooseMethod')}
                             </h2>
 
                             <p className="mt-1 text-xs text-muted">
-                                Select how you want to pay.
+                                {t('payment.chooseMethodDescription')}
                             </p>
                         </div>
 
@@ -283,11 +283,11 @@ function Payment() {
 
                                         <div>
                                             <p className="text-sm font-bold">
-                                                {method.name}
+                                                {t(`payment.methods.${method.id}`)}
                                             </p>
 
                                             <p className="mt-1 text-xs text-muted">
-                                                Mobile payment
+                                                {t('payment.mobilePayment')}
                                             </p>
                                         </div>
 
@@ -304,7 +304,7 @@ function Payment() {
 
                         {!selectedMethod && (
                             <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-                                Please select a payment method to see the payment instructions.
+                                {t('payment.selectMethodHint')}
                             </p>
                         )}
                     </section>
@@ -315,15 +315,17 @@ function Payment() {
 
                             <div className="mb-5">
                                 <p className="text-xs font-bold uppercase tracking-widest text-brand">
-                                    Payment Instructions
+                                    {t('payment.paymentInstructions')}
                                 </p>
 
                                 <h2 className="mt-1 text-xl font-black">
-                                    Pay with {activeMethod.name}
+                                    {t('payment.payWith', {
+                                        method: t(`payment.methods.${activeMethod.id}`),
+                                    })}
                                 </h2>
 
                                 <p className="mt-2 text-sm text-muted">
-                                    Send the exact amount below to the account details provided.
+                                    {t('payment.sendExactAmount')}
                                 </p>
                             </div>
 
@@ -332,7 +334,7 @@ function Payment() {
 
                                 <div className="min-w-0">
                                     <p className="text-xs text-muted">
-                                        Account Name
+                                        {t('payment.accountName')}
                                     </p>
 
                                     <p className="mt-1 break-words text-sm font-bold">
@@ -342,7 +344,7 @@ function Payment() {
 
                                 <div className="min-w-0">
                                     <p className="text-xs text-muted">
-                                        Phone Number
+                                        {t('payment.phoneNumber')}
                                     </p>
 
                                     <div className="mt-1 flex items-center gap-2">
@@ -356,7 +358,8 @@ function Payment() {
                                                 navigator.clipboard?.writeText(activeMethod.phone)
                                             }}
                                             className="shrink-0 rounded-lg border border-theme p-2 text-muted transition hover:border-brand hover:text-brand"
-                                            aria-label="Copy phone number"
+                                            aria-label={t('payment.copyPhoneNumber')}
+                                            title={t('payment.copyPhoneNumber')}
                                         >
                                             <Copy size={15} />
                                         </button>
@@ -374,26 +377,28 @@ function Payment() {
                                 />
 
                                 <p className="mt-3 text-sm font-bold">
-                                    {activeMethod.qrLabel}
+                                    {t('payment.qrLabels', {
+                                        method: t(`payment.methods.${activeMethod.id}`),
+                                    })}
                                 </p>
 
                                 <div className="mx-auto mt-3 flex aspect-square w-40 max-w-full flex-col items-center justify-center rounded-xl bg-surface-secondary text-muted">
                                     <QrCode size={55} />
 
                                     <p className="mt-2 text-xs">
-                                        QR code placeholder
+                                        {t('payment.qrPlaceholder')}
                                     </p>
                                 </div>
 
                                 <p className="mt-3 text-xs text-muted">
-                                    Your actual payment QR code will be added here.
+                                    {t('payment.qrNotice')}
                                 </p>
                             </div>
 
                             {/* Amount */}
                             <div className="mt-4 flex items-center justify-between rounded-xl bg-brand/10 p-4">
                                 <span className="text-sm font-semibold">
-                                    Amount to Pay
+                                    {t('payment.amountToPay')}
                                 </span>
 
                                 <span className="text-lg font-black text-brand">
@@ -409,11 +414,11 @@ function Payment() {
 
                         <div className="mb-4">
                             <h2 className="font-bold">
-                                Upload Payment Receipt
+                                {t('payment.uploadReceipt')}
                             </h2>
 
                             <p className="mt-1 text-xs text-muted">
-                                After making your payment, upload a screenshot of the receipt.
+                                {t('payment.uploadReceiptDescription')}
                             </p>
                         </div>
 
@@ -427,11 +432,11 @@ function Payment() {
                                 </div>
 
                                 <p className="text-sm font-bold">
-                                    Click to upload your receipt
+                                    {t('payment.clickToUpload')}
                                 </p>
 
                                 <p className="mt-2 text-xs text-muted">
-                                    JPG, PNG or WEBP · Maximum 5 MB
+                                    {t('payment.fileRequirements')}
                                 </p>
 
                                 <input
@@ -447,7 +452,7 @@ function Payment() {
 
                                 <img
                                     src={previewUrl}
-                                    alt="Payment receipt preview"
+                                    alt={t('payment.receiptPreview')}
                                     className="max-h-72 w-full object-contain"
                                 />
 
@@ -467,7 +472,8 @@ function Payment() {
                                         type="button"
                                         onClick={removeFile}
                                         className="rounded-lg p-2 text-red-500 transition hover:bg-red-500/10"
-                                        aria-label="Remove uploaded receipt"
+                                        aria-label={t('payment.removeReceipt')}
+                                        title={t('payment.removeReceipt')}
                                     >
                                         <X size={17} />
                                     </button>
@@ -477,7 +483,7 @@ function Payment() {
 
                         {!paymentProof && (
                             <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-                                A payment screenshot is required before you can submit your preorder.
+                                {t('payment.receiptRequired')}
                             </p>
                         )}
 
@@ -491,7 +497,7 @@ function Payment() {
                         />
 
                         <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-200">
-                            Your payment will be manually verified. Uploading a receipt does not automatically confirm your payment. Your order will be processed after the payment is received and verified.
+                            {t('payment.verificationNotice')}
                         </p>
                     </div>
 
@@ -500,11 +506,11 @@ function Payment() {
 
                         <div className="mb-4">
                             <h2 className="font-bold">
-                                Confirm Your Preorder
+                                {t('payment.confirmPreorder')}
                             </h2>
 
                             <p className="mt-1 text-xs text-muted">
-                                Please read and confirm before placing your order.
+                                {t('payment.confirmPreorderDescription')}
                             </p>
                         </div>
 
@@ -520,11 +526,13 @@ function Payment() {
 
                                 <span className="text-sm leading-relaxed">
                                     <span className="font-semibold">
-                                        I confirm that I want to purchase this preorder package at the displayed price.
+                                        {t('payment.purchaseConfirmation')}
                                     </span>
 
                                     <span className="mt-1 block text-xs text-muted">
-                                        Total amount: {formatPrice(product.price)}
+                                        {t('payment.totalAmount', {
+                                            amount: formatPrice(product.price),
+                                        })}
                                     </span>
                                 </span>
                             </label>
@@ -539,11 +547,11 @@ function Payment() {
 
                                 <span className="text-sm leading-relaxed">
                                     <span className="font-semibold">
-                                        I understand that this is a preorder and my payment must be manually verified before processing.
+                                        {t('payment.preorderAcknowledgement')}
                                     </span>
 
                                     <span className="mt-1 block text-xs text-muted">
-                                        Uploading a payment receipt does not guarantee payment verification.
+                                        {t('payment.receiptDoesNotGuarantee')}
                                     </span>
                                 </span>
                             </label>
@@ -560,7 +568,7 @@ function Payment() {
                     >
                         <span className="flex items-center justify-center gap-2">
                             <CheckCircle2 size={19} />
-                            Confirm Preorder & Submit Payment
+                            {t('payment.submitPreorder')}
                         </span>
                     </button>
 
@@ -568,7 +576,7 @@ function Payment() {
                     {missingRequirements.length > 0 ? (
                         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/5">
                             <p className="mb-2 text-sm font-bold text-amber-700 dark:text-amber-400">
-                                Almost there! Please complete:
+                                {t('payment.almostThere')}
                             </p>
 
                             <ul className="space-y-2">
@@ -578,7 +586,7 @@ function Payment() {
                                         className="flex items-start gap-2 text-xs text-amber-700 dark:text-amber-300"
                                     >
                                         <span>•</span>
-                                        {item}
+                                        {t(`payment.requirements.${item}`)}
                                     </li>
                                 ))}
                             </ul>
@@ -586,12 +594,12 @@ function Payment() {
                     ) : (
                         <p className="text-center text-sm font-medium text-green-600 dark:text-green-400">
                             <CheckCircle2 size={16} className="mr-1 inline" />
-                            Everything is ready. You can submit your preorder!
+                            {t('payment.everythingReady')}
                         </p>
                     )}
 
                     <p className="text-center text-xs text-muted">
-                        By submitting, you confirm your preorder and payment information.
+                        {t('payment.submitNotice')}
                     </p>
 
                 </div>

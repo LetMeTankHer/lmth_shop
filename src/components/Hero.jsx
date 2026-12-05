@@ -1,13 +1,16 @@
 
 import { ArrowRight, Gamepad2, ShieldCheck, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import heroCharacter from '../assets/hero-character1.png'
 
 function Hero() {
+    const { t } = useTranslation()
+
     return (
         <section
             id="home"
-            className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-theme px-5 pb-20 pt-28 sm:min-h-[750px] sm:pb-32 sm:pt-36"
+            className="relative isolate flex min-h-[90svh] items-center overflow-hidden bg-theme px-5 pb-20 pt-28 sm:pb-32 sm:pt-36"
         >
             {/* Background image */}
             <img
@@ -27,51 +30,52 @@ function Hero() {
             <div className="relative mx-auto w-full max-w-7xl">
                 <div className="max-w-2xl">
 
+                    {/* Badge */}
                     <div className="section-badge mb-7">
                         <Gamepad2 size={16} />
-                        Your Gaming Marketplace
+                        {t('hero.badge')}
                     </div>
 
+                    {/* Heading */}
                     <h1 className="text-5xl font-black leading-[1.1] tracking-tight text-white sm:text-7xl">
-                        LEVEL UP
+                        {t('hero.titleLine1')}
                         <br />
-                        YOUR <span className="text-brand">GAME.</span>
+                        {t('hero.titleLine2')}{' '}
+                        <span className="text-brand">
+                            {t('hero.titleAccent')}
+                        </span>
                     </h1>
 
+                    {/* Description */}
                     <p className="mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
-                        Your destination for Mobile Legends diamond preorder
-                        packages. Choose your package, place your preorder,
-                        and track its progress with LMTH SHOP.
+                        {t('hero.description')}
                     </p>
 
+                    {/* Buttons */}
                     <div className="mt-9 flex flex-wrap gap-4">
-                        <Link
-                            to="/diamonds"
-                            className="btn-primary"
-                        >
-                            Explore Packages
+                        <Link to="/diamonds" className="btn-primary">
+                            {t('hero.explorePackages')}
                             <ArrowRight size={19} />
                         </Link>
 
-                        <Link
-                            to="/about"
-                            className="btn-hero-secondary"
-                        >
-                            Learn About Us
+                        <Link to="/about" className="btn-hero-secondary">
+                            {t('hero.learnAboutUs')}
                         </Link>
                     </div>
 
+                    {/* Features */}
                     <div className="mt-12 flex flex-wrap gap-7">
                         <div className="flex items-center gap-2 text-sm text-white/80">
                             <ShieldCheck size={19} className="text-brand" />
-                            Manual payment verification
+                            {t('hero.paymentVerification')}
                         </div>
 
                         <div className="flex items-center gap-2 text-sm text-white/80">
                             <Zap size={19} className="text-brand" />
-                            Easy preorder tracking
+                            {t('hero.orderTracking')}
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>

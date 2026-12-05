@@ -1,4 +1,5 @@
 
+import { useTranslation } from 'react-i18next'
 import {
     Gamepad2,
     ShoppingBag,
@@ -13,32 +14,32 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function About() {
+    const { t } = useTranslation()
+
     const features = [
         {
             icon: ShoppingBag,
-            title: 'Easy Preordering',
-            description:
-                'Choose your preferred MLBB diamond package and submit your preorder in just a few steps.',
+            title: t('about.features.easyPreordering.title'),
+            description: t('about.features.easyPreordering.description'),
         },
         {
             icon: CreditCard,
-            title: 'Manual Payment',
-            description:
-                'Pay using one of our available payment methods. Payment instructions will be displayed after checkout.',
+            title: t('about.features.manualPayment.title'),
+            description: t('about.features.manualPayment.description'),
         },
         {
             icon: ShieldCheck,
-            title: 'Payment Verification',
-            description:
-                'Our team manually checks submitted payment proofs before moving an order forward.',
+            title: t('about.features.paymentVerification.title'),
+            description: t('about.features.paymentVerification.description'),
         },
         {
             icon: Clock,
-            title: 'Order Tracking',
-            description:
-                'Use your order number and private tracking code to check your preorder status.',
+            title: t('about.features.orderTracking.title'),
+            description: t('about.features.orderTracking.description'),
         },
     ]
+
+    const notices = t('about.notices', { returnObjects: true })
 
     return (
         <div className="min-h-screen bg-theme text-content transition-colors duration-300">
@@ -56,17 +57,15 @@ function About() {
                         </div>
 
                         <p className="section-badge mx-auto mb-5">
-                            Get to Know Us
+                            {t('about.badge')}
                         </p>
 
                         <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-                            ABOUT <span className="text-brand">LMTH SHOP.</span>
+                            {t('about.heroTitle')} <span className="text-brand">{t('about.heroAccent')}</span>
                         </h1>
 
                         <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-                            Your convenient place to preorder Mobile Legends:
-                            Bang Bang diamonds. Simple ordering, clear payment
-                            instructions, and transparent order updates.
+                            {t('about.heroDescription')}
                         </p>
                     </div>
                 </section>
@@ -76,32 +75,23 @@ function About() {
                     <div className="grid gap-10 md:grid-cols-2 md:items-center">
                         <div>
                             <p className="mb-3 text-sm font-bold uppercase tracking-widest text-brand">
-                                Who We Are
+                                {t('about.intro.badge')}
                             </p>
 
                             <h2 className="text-3xl font-black sm:text-4xl">
-                                Gaming should be simple.
+                                {t('about.intro.title')}
                             </h2>
 
                             <p className="mt-5 leading-8 text-muted">
-                                LMTH SHOP is an independent third-party preorder
-                                service for Mobile Legends: Bang Bang diamond
-                                packages. We aim to make the ordering process
-                                straightforward by providing package options,
-                                payment instructions, and order tracking in one place.
+                                {t('about.intro.description1')}
                             </p>
 
                             <p className="mt-4 leading-8 text-muted">
-                                Customers can place a preorder, submit their
-                                payment proof, and follow their order status
-                                while our team handles verification and processing.
+                                {t('about.intro.description2')}
                             </p>
 
-                            <Link
-                                to="/diamonds"
-                                className="btn-primary mt-7"
-                            >
-                                Browse Packages
+                            <Link to="/diamonds" className="btn-primary mt-7">
+                                {t('about.intro.browsePackages')}
                                 <ArrowRight size={18} />
                             </Link>
                         </div>
@@ -112,13 +102,11 @@ function About() {
                             </div>
 
                             <h3 className="text-xl font-bold">
-                                LEVEL UP YOUR GAME.
+                                {t('about.mission.title')}
                             </h3>
 
                             <p className="mt-3 leading-7 text-muted">
-                                Our goal is to provide a clear and convenient
-                                preorder experience, with no confusing steps
-                                or hidden payment instructions.
+                                {t('about.mission.description')}
                             </p>
                         </div>
                     </div>
@@ -129,15 +117,15 @@ function About() {
                     <div className="mx-auto max-w-5xl px-5 py-16 sm:py-20">
                         <div className="mx-auto mb-12 max-w-2xl text-center">
                             <p className="mb-3 text-sm font-bold uppercase tracking-widest text-brand">
-                                Our Process
+                                {t('about.process.badge')}
                             </p>
 
                             <h2 className="text-3xl font-black sm:text-4xl">
-                                How LMTH SHOP Works
+                                {t('about.process.title')}
                             </h2>
 
                             <p className="mt-4 text-muted">
-                                Here's what happens after you place your preorder.
+                                {t('about.process.description')}
                             </p>
                         </div>
 
@@ -155,7 +143,7 @@ function About() {
                                         </div>
 
                                         <p className="mb-2 text-xs font-bold tracking-widest text-brand">
-                                            STEP 0{index + 1}
+                                            {t('about.process.step')} 0{index + 1}
                                         </p>
 
                                         <h3 className="text-lg font-bold">
@@ -182,33 +170,15 @@ function About() {
 
                             <div>
                                 <h2 className="text-lg font-bold">
-                                    Important Information
+                                    {t('about.noticeTitle')}
                                 </h2>
 
                                 <ul className="mt-4 space-y-3 text-sm leading-7 text-muted">
-                                    <li>
-                                        • LMTH SHOP is an independent third-party
-                                        preorder service and is not affiliated
-                                        with, endorsed by, or authorized by
-                                        MOONTON or Mobile Legends: Bang Bang.
-                                    </li>
-                                    <li>
-                                        • All payments are manually checked.
-                                        Uploading a payment screenshot does not
-                                        automatically confirm your payment.
-                                    </li>
-                                    <li>
-                                        • Orders are processed after payment
-                                        verification. Processing times may vary.
-                                    </li>
-                                    <li>
-                                        • Always enter the correct Player ID and
-                                        Server ID when placing an order.
-                                    </li>
-                                    <li>
-                                        • Never share your game password, OTP,
-                                        or account login details with anyone.
-                                    </li>
+                                    {Array.isArray(notices) && notices.map((notice, index) => (
+                                        <li key={index}>
+                                            • {notice}
+                                        </li>
+                                    ))}
                                 </ul>
                             </div>
                         </div>
@@ -222,19 +192,18 @@ function About() {
 
                         <div className="relative">
                             <h2 className="text-3xl font-black sm:text-4xl">
-                                READY TO GET STARTED?
+                                {t('about.cta.title')}
                             </h2>
 
                             <p className="mx-auto mt-4 max-w-xl text-cyan-50">
-                                Explore our available diamond packages and place
-                                your preorder whenever you're ready.
+                                {t('about.cta.description')}
                             </p>
 
                             <Link
                                 to="/diamonds"
                                 className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-cyan-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-50"
                             >
-                                Explore Packages
+                                {t('about.cta.button')}
                                 <ArrowRight size={18} />
                             </Link>
                         </div>

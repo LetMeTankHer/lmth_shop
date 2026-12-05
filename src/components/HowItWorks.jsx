@@ -7,35 +7,38 @@ import {
     ArrowRight,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const steps = [
     {
         number: '01',
-        title: 'Choose Your Package',
-        description: 'Browse our available MLBB diamond packages and select the one you want.',
+        title: 'choosePackage',
+        description: 'choosePackageDescription',
         icon: ShoppingBag,
     },
     {
         number: '02',
-        title: 'Place Your Preorder',
-        description: 'Enter your Player ID and Zone ID to submit your order.',
+        title: 'placePreorder',
+        description: 'placePreorderDescription',
         icon: Gamepad2,
     },
     {
         number: '03',
-        title: 'Make Your Payment',
-        description: 'Follow the payment instructions and upload your transaction screenshot.',
+        title: 'makePayment',
+        description: 'makePaymentDescription',
         icon: CreditCard,
     },
     {
         number: '04',
-        title: 'Verification & Fulfillment',
-        description: 'We manually verify your payment and process your preorder. Track its progress anytime.',
+        title: 'verification',
+        description: 'verificationDescription',
         icon: ClipboardCheck,
     },
 ]
 
 function HowItWorks() {
+    const { t } = useTranslation()
+
     return (
         <section
             id="how-it-works"
@@ -50,16 +53,18 @@ function HowItWorks() {
                 <div className="mb-16 text-center">
                     <div className="section-badge mb-4">
                         <ClipboardCheck size={16} />
-                        Simple Process
+                        {t('howItWorks.badge')}
                     </div>
 
                     <h2 className="text-3xl font-black text-content sm:text-5xl">
-                        HOW IT <span className="text-brand">WORKS.</span>
+                        {t('howItWorks.title')}{' '}
+                        <span className="text-brand">
+                            {t('howItWorks.titleAccent')}
+                        </span>
                     </h2>
 
                     <p className="mx-auto mt-5 max-w-xl text-muted">
-                        Placing your MLBB diamond preorder is simple.
-                        Just follow these four steps.
+                        {t('howItWorks.description')}
                     </p>
                 </div>
 
@@ -84,11 +89,11 @@ function HowItWorks() {
                                 </div>
 
                                 <h3 className="text-lg font-bold text-content">
-                                    {step.title}
+                                    {t(`howItWorks.steps.${step.title}`)}
                                 </h3>
 
                                 <p className="mt-3 text-sm leading-7 text-muted">
-                                    {step.description}
+                                    {t(`howItWorks.steps.${step.description}`)}
                                 </p>
                             </div>
                         )
@@ -99,12 +104,11 @@ function HowItWorks() {
                 <div className="card mt-12 flex flex-col items-center justify-between gap-5 bg-surface-secondary p-7 sm:flex-row">
                     <div>
                         <h3 className="text-lg font-bold text-content">
-                            Want to check your preorder?
+                            {t('howItWorks.trackingTitle')}
                         </h3>
 
                         <p className="mt-2 text-sm text-muted">
-                            Use your order number and private tracking code.
-                            No customer account required.
+                            {t('howItWorks.trackingDescription')}
                         </p>
                     </div>
 
@@ -112,7 +116,7 @@ function HowItWorks() {
                         to="/track-order"
                         className="btn-primary shrink-0"
                     >
-                        Track Your Order
+                        {t('howItWorks.trackButton')}
                         <ArrowRight size={18} />
                     </Link>
                 </div>

@@ -7,13 +7,15 @@ import Footer from '../components/Footer'
 
 function Home() {
     return (
-        <div className="min-h-screen bg-white text-gray-900 transition-colors duration-300 dark:bg-[#0b0615] dark:text-white">
+        <div className="min-h-screen bg-theme text-content transition-colors duration-300">
             <Navbar />
+
             <main>
                 <Hero />
                 <DiamondSection />
                 <HowItWorks />
             </main>
+
             <Footer />
         </div>
     )

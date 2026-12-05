@@ -1,46 +1,76 @@
 
-import { Sun, Moon, Menu, X } from 'lucide-react'
+import {
+    Sun,
+    Moon,
+    Menu,
+    X,
+    ChevronDown,
+    Languages,
+} from 'lucide-react'
+
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
+import { useTranslation } from 'react-i18next'
 
 function Navbar() {
     const { theme, toggleTheme } = useTheme()
+    const { t, i18n } = useTranslation()
+
     const [menuOpen, setMenuOpen] = useState(false)
+    const [languageOpen, setLanguageOpen] = useState(false)
+
     const location = useLocation()
 
+    // Temporary until Supabase authentication is connected.
+    const user = null
+
+    const currentLanguage = i18n.resolvedLanguage || i18n.language
+
+    const changeLanguage = (language) => {
+        i18n.changeLanguage(language)
+        setLanguageOpen(false)
+    }
+
     const links = [
-        { name: 'Home', href: '/' },
-        { name: 'Diamonds', href: '/diamonds' },
-        { name: 'Track Order', href: '/track-order' },
-        { name: 'About', href: '/about' },
+        { name: t('nav.home'), href: '/' },
+        { name: t('nav.diamonds'), href: '/diamonds' },
+        { name: t('nav.trackOrder'), href: '/track-order' },
+        { name: t('nav.about'), href: '/about' },
     ]
 
     const isActive = (href) => location.pathname === href
 
-    return (
-        <header className="navbar-glass fixed left-0 top-0 z-50 w-full">
-            <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+    const closeMenu = () => {
+        setMenuOpen(false)
+        setLanguageOpen(false)
+    }
 
-                {/* Brand */}
+    return (
+        <header className="fixed top-0 z-50 w-full border-b border-theme bg-surface/85 backdrop-blur-xl">
+            <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+
+                {/* Logo */}
                 <Link
                     to="/"
-                    onClick={() => setMenuOpen(false)}
-                    className="text-2xl font-black tracking-tight transition-colors duration-200"
+                    onClick={closeMenu}
+                    className="shrink-0 text-2xl font-black tracking-tight text-content"
                 >
-                    <span className="text-brand">LMTH</span>
-                    <span className="text-content">SHOP.</span>
+                    LMTH<span className="text-brand">.</span>
+                    <span className="ml-1 text-sm font-semibold tracking-normal text-muted">
+                        SHOP
+                    </span>
                 </Link>
 
                 {/* Desktop navigation */}
-                <div className="hidden items-center gap-8 md:flex">
+                <div className="hidden items-center gap-8 lg:flex">
                     {links.map((link) => (
                         <Link
-                            key={link.name}
+                            key={link.href}
                             to={link.href}
-                            className={`text-sm font-medium transition-all duration-200 ease-out hover:-translate-y-0.5 hover:text-brand ${isActive(link.href)
-                                ? 'text-brand'
-                                : 'text-muted'
+                            className={`text-sm font-medium transition-colors ${isActive(link.href)
+                                    ? 'text-brand'
+                                    : 'text-muted hover:text-brand'
                                 }`}
                         >
                             {link.name}
@@ -48,12 +78,62 @@ function Navbar() {
                     ))}
                 </div>
 
-                {/* Actions */}
-                <div className="flex items-center gap-3">
+                {/* Desktop actions */}
+                <div className="hidden items-center gap-3 lg:flex">
+
+                    {/* Language dropdown */}
+                    <div className="relative">
+                        <button
+                            onClick={() => setLanguageOpen(!languageOpen)}
+                            aria-expanded={languageOpen}
+                            aria-label={t('navbar.language')}
+                            className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-content transition hover:bg-surface-secondary"
+                        >
+                            <Languages size={19} className="text-brand" />
+
+                            <span>
+                                {currentLanguage === 'my' ? 'မြန်မာ' : 'English'}
+                            </span>
+
+                            <ChevronDown
+                                size={15}
+                                className={`transition-transform ${languageOpen ? 'rotate-180' : ''
+                                    }`}
+                            />
+                        </button>
+
+                        {languageOpen && (
+                            <div className="absolute right-0 top-full mt-2 w-36 overflow-hidden rounded-xl border border-theme bg-surface p-1 shadow-xl">
+
+                                <button
+                                    onClick={() => changeLanguage('en')}
+                                    className={`w-full rounded-lg px-3 py-2 text-left text-sm transition hover:bg-surface-secondary ${currentLanguage === 'en'
+                                            ? 'font-semibold text-brand'
+                                            : 'text-content'
+                                        }`}
+                                >
+                                    English
+                                </button>
+
+                                <button
+                                    onClick={() => changeLanguage('my')}
+                                    className={`w-full rounded-lg px-3 py-2 text-left text-sm transition hover:bg-surface-secondary ${currentLanguage === 'my'
+                                            ? 'font-semibold text-brand'
+                                            : 'text-content'
+                                        }`}
+                                >
+                                    မြန်မာ
+                                </button>
+
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Theme toggle */}
                     <button
                         onClick={toggleTheme}
-                        className="rounded-xl border border-theme bg-surface-secondary p-2 text-content transition-colors duration-200 hover:border-brand hover:text-brand"
-                        aria-label="Toggle theme"
+                        aria-label={t('navbar.toggleTheme')}
+                        className="flex h-10 w-10 items-center justify-center rounded-full text-content transition hover:bg-surface-secondary"
                     >
                         {theme === 'dark'
                             ? <Sun size={19} />
@@ -61,35 +141,200 @@ function Navbar() {
                         }
                     </button>
 
-                    <button
-                        onClick={() => setMenuOpen(!menuOpen)}
-                        className="rounded-xl border border-theme bg-surface-secondary p-2 text-content transition-colors duration-200 hover:border-brand hover:text-brand md:hidden"
-                        aria-label="Toggle navigation"
-                        aria-expanded={menuOpen}
-                    >
-                        {menuOpen ? <X size={20} /> : <Menu size={20} />}
-                    </button>
+                    {/* Customer account actions */}
+                    {user ? (
+                        <div className="flex items-center gap-3">
+
+                            <Link
+                                to="/my-orders"
+                                className="text-sm font-medium text-muted transition hover:text-brand"
+                            >
+                                {t('navbar.myOrders')}
+                            </Link>
+
+                            <Link
+                                to="/my-account"
+                                className="text-sm font-medium text-muted transition hover:text-brand"
+                            >
+                                {t('navbar.myAccount')}
+                            </Link>
+
+                            <button className="rounded-full border border-theme px-4 py-2 text-sm font-semibold text-content transition hover:border-brand hover:text-brand">
+                                {t('navbar.logOut')}
+                            </button>
+
+                        </div>
+                    ) : (
+                        <div className="flex items-center gap-2">
+
+                            <Link
+                                to="/log-in"
+                                className="rounded-full px-4 py-2 text-sm font-semibold text-content transition hover:bg-surface-secondary"
+                            >
+                                {t('navbar.logIn')}
+                            </Link>
+
+                            <Link
+                                to="/sign-up"
+                                className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-hover"
+                            >
+                                {t('navbar.signUp')}
+                            </Link>
+
+                        </div>
+                    )}
                 </div>
+
+                {/* Mobile menu button */}
+                <button
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label={
+                        menuOpen
+                            ? t('navbar.closeMenu')
+                            : t('navbar.openMenu')
+                    }
+                    aria-expanded={menuOpen}
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-content transition hover:bg-surface-secondary lg:hidden"
+                >
+                    {menuOpen
+                        ? <X size={23} />
+                        : <Menu size={23} />
+                    }
+                </button>
+
             </nav>
 
-            {/* Mobile navigation */}
+            {/* Mobile menu */}
             {menuOpen && (
-                <div className="border-t border-theme bg-surface px-5 py-4 md:hidden">
-                    {links.map((link) => (
-                        <Link
-                            key={link.name}
-                            to={link.href}
-                            onClick={() => setMenuOpen(false)}
-                            className={`block py-3 text-sm font-medium transition-all duration-200 hover:translate-x-0.5 hover:text-brand ${isActive(link.href)
-                                ? 'text-brand'
-                                : 'text-content'
-                                }`}
+                <div className="border-t border-theme bg-surface px-5 pb-6 pt-4 lg:hidden">
+
+                    {/* Navigation links */}
+                    <div className="flex flex-col gap-1">
+                        {links.map((link) => (
+                            <Link
+                                key={link.href}
+                                to={link.href}
+                                onClick={closeMenu}
+                                className={`rounded-xl px-4 py-3 text-sm font-medium transition ${isActive(link.href)
+                                        ? 'bg-brand/10 text-brand'
+                                        : 'text-content hover:bg-surface-secondary'
+                                    }`}
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
+                    </div>
+
+                    <div className="my-4 border-t border-theme" />
+
+                    {/* Mobile language selector */}
+                    <div className="flex items-center justify-between px-2 py-2">
+
+                        <span className="flex items-center gap-2 text-sm font-medium text-muted">
+                            <Languages size={19} className="text-brand" />
+                            {t('navbar.language')}
+                        </span>
+
+                        <div className="flex items-center gap-2">
+
+                            <button
+                                onClick={() => changeLanguage('en')}
+                                className={`rounded-full px-3 py-1.5 text-sm ${currentLanguage === 'en'
+                                        ? 'bg-brand/10 font-semibold text-brand'
+                                        : 'text-muted'
+                                    }`}
+                            >
+                                EN
+                            </button>
+
+                            <button
+                                onClick={() => changeLanguage('my')}
+                                className={`rounded-full px-3 py-1.5 text-sm ${currentLanguage === 'my'
+                                        ? 'bg-brand/10 font-semibold text-brand'
+                                        : 'text-muted'
+                                    }`}
+                            >
+                                မြန်မာ
+                            </button>
+
+                        </div>
+                    </div>
+
+                    {/* Mobile theme toggle */}
+                    <div className="flex items-center justify-between px-2 py-3">
+
+                        <span className="text-sm font-medium text-muted">
+                            {t('navbar.appearance')}
+                        </span>
+
+                        <button
+                            onClick={toggleTheme}
+                            aria-label={t('navbar.toggleTheme')}
+                            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-secondary text-content transition hover:text-brand"
                         >
-                            {link.name}
-                        </Link>
-                    ))}
+                            {theme === 'dark'
+                                ? <Sun size={19} />
+                                : <Moon size={19} />
+                            }
+                        </button>
+
+                    </div>
+
+                    <div className="my-3 border-t border-theme" />
+
+                    {/* Mobile account actions */}
+                    {user ? (
+                        <div className="flex flex-col gap-2">
+
+                            <Link
+                                to="/my-orders"
+                                onClick={closeMenu}
+                                className="rounded-xl px-4 py-3 text-sm font-medium text-content hover:bg-surface-secondary"
+                            >
+                                {t('navbar.myOrders')}
+                            </Link>
+
+                            <Link
+                                to="/my-account"
+                                onClick={closeMenu}
+                                className="rounded-xl px-4 py-3 text-sm font-medium text-content hover:bg-surface-secondary"
+                            >
+                                {t('navbar.myAccount')}
+                            </Link>
+
+                            <button
+                                onClick={closeMenu}
+                                className="rounded-full border border-theme px-4 py-3 text-sm font-semibold text-content"
+                            >
+                                {t('navbar.logOut')}
+                            </button>
+
+                        </div>
+                    ) : (
+                        <div className="flex gap-3">
+
+                            <Link
+                                to="/log-in"
+                                onClick={closeMenu}
+                                className="flex-1 rounded-full border border-theme py-3 text-center text-sm font-semibold text-content transition hover:border-brand"
+                            >
+                                {t('navbar.logIn')}
+                            </Link>
+
+                            <Link
+                                to="/sign-up"
+                                onClick={closeMenu}
+                                className="flex-1 rounded-full bg-brand py-3 text-center text-sm font-bold text-white transition hover:bg-brand-hover"
+                            >
+                                {t('navbar.signUp')}
+                            </Link>
+
+                        </div>
+                    )}
+
                 </div>
             )}
+
         </header>
     )
 }

@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
     Search,
     Hash,
@@ -17,25 +18,27 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function OrderResultPreview() {
+    const { t } = useTranslation()
+
     const steps = [
         {
-            title: 'Order Submitted',
-            description: 'Your preorder request has been received.',
+            title: t('trackOrder.steps.submitted'),
+            description: t('trackOrder.steps.submittedDescription'),
             status: 'done',
         },
         {
-            title: 'Payment Verification',
-            description: 'Your payment is waiting to be checked.',
+            title: t('trackOrder.steps.verification'),
+            description: t('trackOrder.steps.verificationDescription'),
             status: 'current',
         },
         {
-            title: 'Preorder Processing',
-            description: 'Your order will be processed after payment verification.',
+            title: t('trackOrder.steps.processing'),
+            description: t('trackOrder.steps.processingDescription'),
             status: 'upcoming',
         },
         {
-            title: 'Completed',
-            description: 'Your preorder has been fulfilled.',
+            title: t('trackOrder.steps.completed'),
+            description: t('trackOrder.steps.completedDescription'),
             status: 'upcoming',
         },
     ]
@@ -43,15 +46,15 @@ function OrderResultPreview() {
     return (
         <section className="card mt-6 p-5">
             <div className="mb-5 flex items-center justify-between gap-3">
-                <h2 className="font-bold">Order Details</h2>
+                <h2 className="font-bold">{t('trackOrder.preview.orderDetails')}</h2>
                 <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
-                    Preview Only
+                    {t('trackOrder.preview.previewOnly')}
                 </span>
             </div>
 
             <div className="flex items-center justify-between gap-3">
                 <div>
-                    <p className="text-xs text-muted">Order Number</p>
+                    <p className="text-xs text-muted">{t('trackOrder.preview.orderNumber')}</p>
                     <p className="mt-1 font-bold">LMTH-12345678</p>
                 </div>
                 <Package size={24} className="text-brand" />
@@ -61,19 +64,19 @@ function OrderResultPreview() {
 
             <div className="grid grid-cols-2 gap-4">
                 <div>
-                    <p className="text-xs text-muted">Package</p>
-                    <p className="mt-1 text-sm font-bold">100 Diamonds</p>
+                    <p className="text-xs text-muted">{t('trackOrder.preview.package')}</p>
+                    <p className="mt-1 text-sm font-bold">100 {t('trackOrder.preview.diamonds')}</p>
                 </div>
                 <div>
-                    <p className="text-xs text-muted">Total Amount</p>
+                    <p className="text-xs text-muted">{t('trackOrder.preview.totalAmount')}</p>
                     <p className="mt-1 text-sm font-bold">12,500 MMK</p>
                 </div>
                 <div>
-                    <p className="text-xs text-muted">Player ID</p>
+                    <p className="text-xs text-muted">{t('trackOrder.preview.playerId')}</p>
                     <p className="mt-1 text-sm font-bold">123456789</p>
                 </div>
                 <div>
-                    <p className="text-xs text-muted">Server ID</p>
+                    <p className="text-xs text-muted">{t('trackOrder.preview.serverId')}</p>
                     <p className="mt-1 text-sm font-bold">1234</p>
                 </div>
             </div>
@@ -83,46 +86,37 @@ function OrderResultPreview() {
             <div className="space-y-4">
                 <div>
                     <p className="mb-2 text-xs font-semibold text-muted">
-                        PAYMENT STATUS
+                        {t('trackOrder.preview.paymentStatus')}
                     </p>
                     <span className="inline-flex rounded-full bg-amber-400/10 px-3 py-1.5 text-xs font-bold text-amber-500">
-                        Pending Verification
+                        {t('trackOrder.preview.pendingVerification')}
                     </span>
                 </div>
 
                 <div>
                     <p className="mb-2 text-xs font-semibold text-muted">
-                        PREORDER STATUS
+                        {t('trackOrder.preview.preorderStatus')}
                     </p>
                     <span className="inline-flex rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-bold text-muted">
-                        Pending
+                        {t('trackOrder.preview.pending')}
                     </span>
                 </div>
             </div>
 
             <div className="my-5 border-t border-theme" />
 
-            <h3 className="mb-5 font-bold">Order Progress</h3>
+            <h3 className="mb-5 font-bold">{t('trackOrder.preview.orderProgress')}</h3>
 
             <div className="space-y-5">
                 {steps.map((step) => (
                     <div key={step.title} className="flex gap-3">
                         <div className="mt-0.5 shrink-0">
                             {step.status === 'done' ? (
-                                <CheckCircle2
-                                    size={21}
-                                    className="text-green-500"
-                                />
+                                <CheckCircle2 size={21} className="text-green-500" />
                             ) : step.status === 'current' ? (
-                                <Clock3
-                                    size={21}
-                                    className="text-amber-500"
-                                />
+                                <Clock3 size={21} className="text-amber-500" />
                             ) : (
-                                <Circle
-                                    size={21}
-                                    className="text-muted opacity-40"
-                                />
+                                <Circle size={21} className="text-muted opacity-40" />
                             )}
                         </div>
 
@@ -143,21 +137,23 @@ function OrderResultPreview() {
 
             <div className="mt-5 rounded-xl bg-brand/5 p-4">
                 <p className="text-xs font-bold text-brand">
-                    Admin Update
+                    {t('trackOrder.preview.adminUpdate')}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                    Your payment is waiting for manual verification. Thank you for your patience!
+                    {t('trackOrder.preview.adminUpdateDescription')}
                 </p>
             </div>
 
             <p className="mt-4 text-center text-xs text-muted">
-                This is a design preview, not a real customer order.
+                {t('trackOrder.preview.designNotice')}
             </p>
         </section>
     )
 }
 
 function TrackOrder() {
+    const { t } = useTranslation()
+
     const [searchType, setSearchType] = useState('order')
     const [orderNumber, setOrderNumber] = useState('')
     const [trackingCode, setTrackingCode] = useState('')
@@ -171,12 +167,12 @@ function TrackOrder() {
 
         if (searchType === 'order') {
             if (!orderNumber.trim() || !trackingCode.trim()) {
-                setMessage('Please enter your Order Number and Tracking Code.')
+                setMessage(t('trackOrder.messages.orderFieldsRequired'))
                 return
             }
         } else {
             if (!playerId.trim() || !serverId.trim()) {
-                setMessage('Please enter your Player ID and Server ID.')
+                setMessage(t('trackOrder.messages.playerFieldsRequired'))
                 return
             }
 
@@ -184,12 +180,12 @@ function TrackOrder() {
                 !/^\d+$/.test(playerId.trim()) ||
                 !/^\d+$/.test(serverId.trim())
             ) {
-                setMessage('Player ID and Server ID must contain numbers only.')
+                setMessage(t('trackOrder.messages.numericOnly'))
                 return
             }
         }
 
-        setMessage('Order tracking will be available once the database is connected.')
+        setMessage(t('trackOrder.messages.databaseUnavailable'))
     }
 
     const changeSearchType = (type) => {
@@ -201,29 +197,29 @@ function TrackOrder() {
         <div className="min-h-screen bg-theme text-content">
             <Navbar />
 
-            <main className="mx-auto max-w-2xl px-5 py-12 sm:py-16">
+            <main className="mx-auto max-w-2xl px-5 py-16 sm:py-24">
                 <div className="text-center">
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                         <Package size={27} />
                     </div>
 
                     <p className="mt-5 text-sm font-bold uppercase tracking-widest text-brand">
-                        Order Tracking
+                        {t('trackOrder.badge')}
                     </p>
 
                     <h1 className="mt-2 text-3xl font-black sm:text-4xl">
-                        Track Your Order
+                        {t('trackOrder.title')}
                     </h1>
 
                     <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-                        Check your MLBB diamond preorder status anytime.
+                        {t('trackOrder.description')}
                     </p>
                 </div>
 
                 <section className="card mt-9 p-5 sm:p-6">
-                    <h2 className="font-bold">Choose a Search Method</h2>
+                    <h2 className="font-bold">{t('trackOrder.chooseMethod')}</h2>
                     <p className="mt-1 text-xs text-muted">
-                        Select how you want to find your order.
+                        {t('trackOrder.chooseMethodDescription')}
                     </p>
 
                     <div className="mt-5 grid grid-cols-2 gap-3">
@@ -236,7 +232,7 @@ function TrackOrder() {
                                 }`}
                         >
                             <Hash size={17} />
-                            Order Number
+                            {t('trackOrder.orderNumberTab')}
                         </button>
 
                         <button
@@ -248,7 +244,7 @@ function TrackOrder() {
                                 }`}
                         >
                             <UserRound size={17} />
-                            Player ID
+                            {t('trackOrder.playerIdTab')}
                         </button>
                     </div>
 
@@ -257,30 +253,30 @@ function TrackOrder() {
                             <>
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold">
-                                        Order Number
+                                        {t('trackOrder.orderNumberLabel')}
                                     </label>
                                     <input
                                         type="text"
                                         value={orderNumber}
                                         onChange={(event) => setOrderNumber(event.target.value)}
-                                        placeholder="Example: LMTH-12345678"
+                                        placeholder={t('trackOrder.orderNumberPlaceholder')}
                                         className="input-field"
                                     />
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold">
-                                        Private Tracking Code
+                                        {t('trackOrder.trackingCodeLabel')}
                                     </label>
                                     <input
                                         type="text"
                                         value={trackingCode}
                                         onChange={(event) => setTrackingCode(event.target.value)}
-                                        placeholder="Enter your tracking code"
+                                        placeholder={t('trackOrder.trackingCodePlaceholder')}
                                         className="input-field"
                                     />
                                     <p className="mt-2 text-xs text-muted">
-                                        You received this code on your order confirmation page.
+                                        {t('trackOrder.trackingCodeHint')}
                                     </p>
                                 </div>
                             </>
@@ -289,14 +285,14 @@ function TrackOrder() {
                                 <div>
                                     <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
                                         <UserRound size={16} className="text-brand" />
-                                        Player ID
+                                        {t('trackOrder.playerIdLabel')}
                                     </label>
                                     <input
                                         type="text"
                                         inputMode="numeric"
                                         value={playerId}
                                         onChange={(event) => setPlayerId(event.target.value)}
-                                        placeholder="Enter your MLBB Player ID"
+                                        placeholder={t('trackOrder.playerIdPlaceholder')}
                                         className="input-field"
                                     />
                                 </div>
@@ -304,14 +300,14 @@ function TrackOrder() {
                                 <div>
                                     <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
                                         <Server size={16} className="text-brand" />
-                                        Server ID (Zone ID)
+                                        {t('trackOrder.serverIdLabel')}
                                     </label>
                                     <input
                                         type="text"
                                         inputMode="numeric"
                                         value={serverId}
                                         onChange={(event) => setServerId(event.target.value)}
-                                        placeholder="Enter your Server ID"
+                                        placeholder={t('trackOrder.serverIdPlaceholder')}
                                         className="input-field"
                                     />
                                 </div>
@@ -324,12 +320,9 @@ function TrackOrder() {
                             </p>
                         )}
 
-                        <button
-                            type="submit"
-                            className="btn-primary w-full"
-                        >
+                        <button type="submit" className="btn-primary w-full">
                             <Search size={18} />
-                            Search My Orders
+                            {t('trackOrder.searchButton')}
                         </button>
                     </form>
                 </section>
@@ -338,12 +331,10 @@ function TrackOrder() {
                     <ShieldCheck size={21} className="shrink-0 text-brand" />
                     <div>
                         <p className="text-sm font-bold">
-                            Your information is protected
+                            {t('trackOrder.privacyTitle')}
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-muted">
-                            Order Number searches require your private Tracking Code.
-                            Player ID searches will only show basic order status, not
-                            payment receipts or private contact details.
+                            {t('trackOrder.privacyDescription')}
                         </p>
                     </div>
                 </div>
@@ -351,12 +342,12 @@ function TrackOrder() {
                 <OrderResultPreview />
 
                 <p className="mt-7 text-center text-sm text-muted">
-                    Haven't placed an order yet?{' '}
+                    {t('trackOrder.noOrderYet')}{' '}
                     <Link
                         to="/diamonds"
                         className="font-bold text-brand transition-colors hover:text-brand-hover"
                     >
-                        Browse Diamonds
+                        {t('trackOrder.browseDiamonds')}
                         <ArrowRight size={14} className="ml-1 inline" />
                     </Link>
                 </p>

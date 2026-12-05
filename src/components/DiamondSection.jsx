@@ -1,5 +1,6 @@
 
 import { Gem, ArrowRight, Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const packages = [
     {
@@ -27,6 +28,8 @@ const packages = [
 ]
 
 function DiamondSection() {
+    const { t } = useTranslation()
+
     return (
         <section id="diamonds" className="bg-theme px-5 py-24">
             <div className="mx-auto max-w-7xl">
@@ -35,17 +38,18 @@ function DiamondSection() {
                 <div className="mb-14 text-center">
                     <div className="section-badge mb-4">
                         <Gem size={16} />
-                        MLBB Diamond Preorder
+                        {t('diamondsSection.badge')}
                     </div>
 
                     <h2 className="text-3xl font-black text-content sm:text-5xl">
-                        CHOOSE YOUR{' '}
-                        <span className="text-brand">PACKAGE.</span>
+                        {t('diamondsSection.title')}{' '}
+                        <span className="text-brand">
+                            {t('diamondsSection.titleAccent')}
+                        </span>
                     </h2>
 
                     <p className="mx-auto mt-5 max-w-xl text-muted">
-                        Find your preferred diamond package and place your preorder
-                        through LMTH SHOP.
+                        {t('diamondsSection.description')}
                     </p>
                 </div>
 
@@ -60,7 +64,7 @@ function DiamondSection() {
                             {item.popular && (
                                 <div className="featured-badge">
                                     <Sparkles size={13} />
-                                    FEATURED
+                                    {t('diamondsSection.featured')}
                                 </div>
                             )}
 
@@ -69,20 +73,20 @@ function DiamondSection() {
                             </div>
 
                             <h3 className="text-xl font-bold">
-                                {item.name}
+                                {t(`diamondsSection.packages.${item.id}.name`)}
                             </h3>
 
                             <p className="mt-2 text-sm text-muted">
-                                {item.description}
+                                {t(`diamondsSection.packages.${item.id}.description`)}
                             </p>
 
                             <div className="my-7 rounded-xl bg-surface-secondary p-4">
                                 <p className="text-sm font-semibold text-brand">
-                                    {item.diamonds}
+                                    {t('diamondsSection.diamondAmount')}
                                 </p>
 
                                 <p className="mt-2 text-sm text-muted">
-                                    Price set by LMTH SHOP admin
+                                    {t('diamondsSection.priceNote')}
                                 </p>
                             </div>
 
@@ -90,7 +94,7 @@ function DiamondSection() {
                                 disabled
                                 className="btn-primary w-full"
                             >
-                                Preorder Coming Soon
+                                {t('diamondsSection.comingSoon')}
                                 <ArrowRight size={18} />
                             </button>
                         </div>
@@ -98,7 +102,7 @@ function DiamondSection() {
                 </div>
 
                 <p className="mt-8 text-center text-sm text-muted">
-                    Package availability and prices will be updated by LMTH SHOP.
+                    {t('diamondsSection.footerNote')}
                 </p>
             </div>
         </section>
