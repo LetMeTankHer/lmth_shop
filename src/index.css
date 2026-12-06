@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -8,7 +8,7 @@
 ======================================== */
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
@@ -31,9 +31,7 @@
   --color-glow: rgba(6, 182, 212, 0.25);
 
   /* Navbar glass effect */
-  --color-navbar: color-mix(in srgb,
-      var(--color-background) 65%,
-      transparent);
+  --color-navbar: color-mix(in srgb, var(--color-background) 65%, transparent);
 }
 
 /* Dark theme */
@@ -59,7 +57,7 @@
 ======================================== */
 
 @theme inline {
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: "Inter", sans-serif;
 
   --color-brand: var(--color-primary);
   --color-brand-hover: var(--color-primary-hover);
@@ -137,7 +135,6 @@ button:disabled {
 ======================================== */
 
 @layer components {
-
   /* Buttons */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 disabled:translate-y-0 disabled:opacity-60;
@@ -225,11 +222,13 @@ button:disabled {
 
   /* Hero section effects */
   .hero-overlay {
-    background: linear-gradient(90deg,
-        rgba(7, 17, 31, 0.95) 0%,
-        rgba(7, 17, 31, 0.82) 35%,
-        rgba(7, 17, 31, 0.25) 70%,
-        rgba(7, 17, 31, 0.05) 100%);
+    background: linear-gradient(
+      90deg,
+      rgba(7, 17, 31, 0.95) 0%,
+      rgba(7, 17, 31, 0.82) 35%,
+      rgba(7, 17, 31, 0.25) 70%,
+      rgba(7, 17, 31, 0.05) 100%
+    );
   }
 
   .hero-glow {
@@ -252,8 +251,6 @@ button:disabled {
     @apply absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full px-4 py-1.5 text-xs font-bold text-white;
     background-color: var(--color-primary);
   }
-
-
 }
 
 /* ========================================
@@ -261,7 +258,6 @@ button:disabled {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

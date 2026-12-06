@@ -1,371 +1,371 @@
 {
-    "nav": {
-        "home": "Home",
-        "diamonds": "Diamonds",
-        "trackOrder": "Track Order",
-        "about": "About"
-    },
-    "navbar": {
-        "language": "Language",
-        "appearance": "Appearance",
-        "toggleTheme": "Toggle color theme",
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "logIn": "Log In",
-        "signUp": "Sign Up",
-        "logOut": "Log Out",
-        "myOrders": "My Orders",
-        "myAccount": "My Account"
-    },
-    "home": {
-        "title": "Your existing title",
-        "subtitle": "Your existing subtitle",
-        "shopNow": "Shop Now",
-        "learnMore": "Learn More"
-    },
-    "common": {
-        "continue": "Continue",
-        "cancel": "Cancel",
-        "back": "Back",
-        "loading": "Loading...",
-        "submit": "Submit"
-    },
-    "hero": {
-        "badge": "Your Gaming Marketplace",
-        "titleLine1": "LEVEL UP",
-        "titleLine2": "YOUR",
-        "titleAccent": "GAME.",
-        "description": "Your destination for Mobile Legends diamond preorder packages. Choose your package, place your preorder, and track its progress with LMTH SHOP.",
-        "explorePackages": "Explore Packages",
-        "learnAboutUs": "Learn About Us",
-        "paymentVerification": "Manual payment verification",
-        "orderTracking": "Easy preorder tracking"
-    },
-    "diamondsSection": {
-        "badge": "MLBB Diamond Preorder",
-        "title": "CHOOSE YOUR",
-        "titleAccent": "PACKAGE.",
-        "description": "Find your preferred diamond package and place your preorder through LMTH SHOP.",
-        "featured": "FEATURED",
-        "diamondAmount": "Diamond amount to be announced",
-        "priceNote": "Price set by LMTH SHOP admin",
-        "comingSoon": "Preorder Coming Soon",
-        "footerNote": "Package availability and prices will be updated by LMTH SHOP.",
-        "packages": {
-            "1": {
-                "name": "Starter Pack",
-                "description": "A small package to get started."
-            },
-            "2": {
-                "name": "Popular Pack",
-                "description": "One of our featured packages."
-            },
-            "3": {
-                "name": "Premium Pack",
-                "description": "A larger package for your game."
-            }
-        }
-    },
-    "howItWorks": {
-        "badge": "Simple Process",
-        "title": "HOW IT",
-        "titleAccent": "WORKS.",
-        "description": "Placing your MLBB diamond preorder is simple. Just follow these four steps.",
-        "steps": {
-            "choosePackage": "Choose Your Package",
-            "choosePackageDescription": "Browse our available MLBB diamond packages and select the one you want.",
-            "placePreorder": "Place Your Preorder",
-            "placePreorderDescription": "Enter your Player ID and Zone ID to submit your order.",
-            "makePayment": "Make Your Payment",
-            "makePaymentDescription": "Follow the payment instructions and upload your transaction screenshot.",
-            "verification": "Verification & Fulfillment",
-            "verificationDescription": "We manually verify your payment and process your preorder. Track its progress anytime."
-        },
-        "trackingTitle": "Want to check your preorder?",
-        "trackingDescription": "Use your order number and private tracking code. No customer account required.",
-        "trackButton": "Track Your Order"
-    },
-    "footer": {
-        "home": "Home",
-        "diamonds": "Diamonds",
-        "trackOrder": "Track Order",
-        "brandDescription": "Your gaming marketplace for MLBB diamond preorders. Choose your package and place your preorder with ease.",
-        "quickLinks": "Quick Links",
-        "customerSupport": "Customer Support",
-        "supportDescription": "Need help with your preorder or have a question? Feel free to contact us.",
-        "emailSupport": "Email support",
-        "customerAssistance": "Customer assistance",
-        "importantNotice": "Important Notice:",
-        "disclaimer": "LMTH SHOP provides an independent third-party preorder service. We are not affiliated with or officially endorsed by MOONTON. All orders are subject to manual payment verification and fulfillment.",
-        "allRightsReserved": "All rights reserved.",
-        "backToHome": "Back to Home"
-    },
-    "diamonds": {
-        "selectDescription": "Select your diamond amount to start your preorder.",
-        "preorder": "Diamond Preorder",
-        "selectAmount": "Select Diamond Amount",
-        "options": "{{count}} options",
-        "diamonds": "Diamonds",
-        "yourSelection": "Your Selection",
-        "selectPrompt": "Please select a diamond amount.",
-        "continue": "Continue",
-        "notice": "This is a preorder service. Payment must be manually verified before your order is processed."
-    },
-    "checkout": {
-        "backToDiamonds": "Back to Diamonds",
-        "pageLabel": "CHECKOUT",
-        "title": "COMPLETE YOUR",
-        "titleAccent": "PREORDER.",
-        "description": "Enter your game account information to continue.",
-        "yourSelection": "Your Selection",
-        "diamonds": "Diamonds",
-        "gameAccountTitle": "Game Account Information",
-        "gameAccountDescription": "Enter the details from your Mobile Legends profile.",
-        "gameName": "In-Game Name (IGN)",
-        "gameNamePlaceholder": "Enter your in-game name",
-        "gameNameHint": "Enter the name displayed on your Mobile Legends profile.",
-        "playerId": "Player ID",
-        "playerIdPlaceholder": "e.g. 123456789",
-        "playerIdHint": "Enter your numeric Player ID.",
-        "serverId": "Server / Zone ID",
-        "serverIdPlaceholder": "e.g. 1234",
-        "serverIdHint": "Enter the number inside the parentheses.",
-        "contactTitle": "Contact Information",
-        "contactLink": "Contact Link",
-        "optional": "Optional",
-        "contactPlaceholder": "Messenger / Telegram link or email",
-        "contactHint": "Share a contact link or email if you'd like us to reach you when necessary.",
-        "securityNotice": "Double-check your Player ID and Server ID before continuing. Never share your game password or OTP. Payment will be manually verified before processing.",
-        "confirmTitle": "I confirm that my game account details are correct.",
-        "confirmDescription": "I have checked my In-Game Name, Player ID, and Server ID.",
-        "confirmError": "Please confirm your game account details before continuing.",
-        "continueToPayment": "Continue to Payment",
-        "errors": {
-            "gameNameRequired": "Please enter your In-Game Name.",
-            "playerIdRequired": "Please enter your Player ID.",
-            "playerIdInvalid": "Player ID must contain numbers only.",
-            "serverIdRequired": "Please enter your Server / Zone ID.",
-            "serverIdInvalid": "Server ID must contain numbers only."
-        },
-        "status": {
-            "fixFields": "Please correct the highlighted fields to continue.",
-            "confirmDetails": "Please confirm your account details to continue.",
-            "ready": "Your details look good. You can continue to payment."
-        },
-        "help": {
-            "playerTitle": "Where can I find my Player ID?",
-            "playerDescription": "Open Mobile Legends: Bang Bang and tap your profile picture in the top-left corner. Your Player ID is displayed on your profile.",
-            "playerAriaLabel": "Help with Player ID",
-            "serverTitle": "Where can I find my Server ID?",
-            "serverDescription": "Your Server ID (also called Zone ID) is displayed beside your Player ID, usually inside parentheses.",
-            "serverAriaLabel": "Help with Server ID",
-            "exampleLabel": "EXAMPLE",
-            "close": "Close help",
-            "gotIt": "Got it"
-        }
-    },
-    "payment": {
-        "backToCheckout": "Back to Checkout",
-        "finalStep": "Final Step",
-        "title": "Complete Your Payment",
-        "description": "Select a payment method and upload your payment receipt.",
-        "orderSummary": "Order Summary",
-        "diamonds": "Diamonds",
-        "gameName": "In-Game Name",
-        "playerId": "Player ID",
-        "serverId": "Server ID",
-        "chooseMethod": "Choose Payment Method",
-        "chooseMethodDescription": "Select how you want to pay.",
-        "methods": {
-            "kbzpay": "KBZPay",
-            "wavepay": "WavePay"
-        },
-        "mobilePayment": "Mobile payment",
-        "selectMethodHint": "Please select a payment method to see the payment instructions.",
-        "paymentInstructions": "Payment Instructions",
-        "payWith": "Pay with {{method}}",
-        "sendExactAmount": "Send the exact amount below to the account details provided.",
-        "accountName": "Account Name",
-        "phoneNumber": "Phone Number",
-        "copyPhoneNumber": "Copy phone number",
-        "qrLabels": "{{method}} QR Code",
-        "qrPlaceholder": "QR code placeholder",
-        "qrNotice": "Your actual payment QR code will be added here.",
-        "amountToPay": "Amount to Pay",
-        "uploadReceipt": "Upload Payment Receipt",
-        "uploadReceiptDescription": "After making your payment, upload a screenshot of the receipt.",
-        "clickToUpload": "Click to upload your receipt",
-        "fileRequirements": "JPG, PNG or WEBP · Maximum 5 MB",
-        "receiptPreview": "Payment receipt preview",
-        "removeReceipt": "Remove uploaded receipt",
-        "receiptRequired": "A payment screenshot is required before you can submit your preorder.",
-        "verificationNotice": "Your payment will be manually verified. Uploading a receipt does not automatically confirm your payment. Your order will be processed after the payment is received and verified.",
-        "confirmPreorder": "Confirm Your Preorder",
-        "confirmPreorderDescription": "Please read and confirm before placing your order.",
-        "purchaseConfirmation": "I confirm that I want to purchase this preorder package at the displayed price.",
-        "totalAmount": "Total amount: {{amount}}",
-        "preorderAcknowledgement": "I understand that this is a preorder and my payment must be manually verified before processing.",
-        "receiptDoesNotGuarantee": "Uploading a payment receipt does not guarantee payment verification.",
-        "submitPreorder": "Confirm Preorder & Submit Payment",
-        "almostThere": "Almost there! Please complete:",
-        "requirements": {
-            "selectMethod": "Select a payment method.",
-            "uploadProof": "Upload your payment screenshot.",
-            "confirmPurchase": "Confirm that you want to purchase this package.",
-            "acknowledgePreorder": "Acknowledge the preorder and manual verification terms."
-        },
-        "everythingReady": "Everything is ready. You can submit your preorder!",
-        "submitNotice": "By submitting, you confirm your preorder and payment information.",
-        "alerts": {
-            "invalidFileType": "Please upload a JPG, PNG, or WEBP image.",
-            "fileTooLarge": "Image must be smaller than 5 MB.",
-            "selectMethod": "Please select a payment method.",
-            "uploadProof": "Please upload your payment screenshot.",
-            "confirmStatements": "Please confirm both statements before submitting."
-        }
-    },
-    "orderConfirmation": {
-        "submissionReceived": "Submission Received",
-        "thankYou": "Thank You!",
-        "description": "Your payment proof has been submitted. Please wait while we manually verify your payment.",
-        "orderNumber": "Your Order Number",
-        "copyOrderNumber": "Copy order number",
-        "trackingCode": "Your Private Tracking Code",
-        "trackingDescription": "Keep this code safe. You'll need it together with your Order Number to check your order status later.",
-        "copyTrackingCode": "Copy tracking code",
-        "trackingWarning": "Do not share your private tracking code with anyone.",
-        "orderDetails": "Order Details",
-        "diamonds": "Diamonds",
-        "gameName": "In-Game Name",
-        "playerId": "Player ID",
-        "serverId": "Server ID",
-        "paymentMethod": "Payment Method",
-        "currentStatus": "Current Status",
-        "pendingVerification": "Pending Payment Verification",
-        "pendingVerificationDescription": "We will check your payment manually.",
-        "notProcessing": "Not Yet Processing",
-        "notProcessingDescription": "Your preorder will begin after payment verification.",
-        "trackOrder": "Track Your Order",
-        "backToHome": "Back to Home",
-        "saveCodesNotice": "Please save your Order Number and Tracking Code. You'll need both to check your preorder later.",
-        "copied": "Copied!",
-        "copyFailed": "Unable to copy. Please copy it manually."
-    },
-    "trackOrder": {
-        "badge": "Order Tracking",
-        "title": "Track Your Order",
-        "description": "Check your MLBB diamond preorder status anytime.",
-        "chooseMethod": "Choose a Search Method",
-        "chooseMethodDescription": "Select how you want to find your order.",
-        "orderNumberTab": "Order Number",
-        "playerIdTab": "Player ID",
-        "orderNumberLabel": "Order Number",
-        "orderNumberPlaceholder": "Example: LMTH-12345678",
-        "trackingCodeLabel": "Private Tracking Code",
-        "trackingCodePlaceholder": "Enter your tracking code",
-        "trackingCodeHint": "You received this code on your order confirmation page.",
-        "playerIdLabel": "Player ID",
-        "playerIdPlaceholder": "Enter your MLBB Player ID",
-        "serverIdLabel": "Server ID (Zone ID)",
-        "serverIdPlaceholder": "Enter your Server ID",
-        "searchButton": "Search My Orders",
-        "privacyTitle": "Your information is protected",
-        "privacyDescription": "Order Number searches require your private Tracking Code. Player ID searches will only show basic order status, not payment receipts or private contact details.",
-        "noOrderYet": "Haven't placed an order yet?",
-        "browseDiamonds": "Browse Diamonds",
-        "messages": {
-            "orderFieldsRequired": "Please enter your Order Number and Tracking Code.",
-            "playerFieldsRequired": "Please enter your Player ID and Server ID.",
-            "numericOnly": "Player ID and Server ID must contain numbers only.",
-            "databaseUnavailable": "Order tracking will be available once the database is connected."
-        },
-        "preview": {
-            "orderDetails": "Order Details",
-            "previewOnly": "Preview Only",
-            "orderNumber": "Order Number",
-            "package": "Package",
-            "diamonds": "Diamonds",
-            "totalAmount": "Total Amount",
-            "playerId": "Player ID",
-            "serverId": "Server ID",
-            "paymentStatus": "PAYMENT STATUS",
-            "pendingVerification": "Pending Verification",
-            "preorderStatus": "PREORDER STATUS",
-            "pending": "Pending",
-            "orderProgress": "Order Progress",
-            "adminUpdate": "Admin Update",
-            "adminUpdateDescription": "Your payment is waiting for manual verification. Thank you for your patience!",
-            "designNotice": "This is a design preview, not a real customer order."
-        },
-        "steps": {
-            "submitted": "Order Submitted",
-            "submittedDescription": "Your preorder request has been received.",
-            "verification": "Payment Verification",
-            "verificationDescription": "Your payment is waiting to be checked.",
-            "processing": "Preorder Processing",
-            "processingDescription": "Your order will be processed after payment verification.",
-            "completed": "Completed",
-            "completedDescription": "Your preorder has been fulfilled."
-        }
-    },
-    "notFound": {
-        "title": "PAGE NOT FOUND",
-        "description": "Oops! The page you're looking for doesn't exist or may have been moved.",
-        "backHome": "Back to Home",
-        "goBack": "Go Back"
-    },
-    "about": {
-        "badge": "Get to Know Us",
-        "heroTitle": "ABOUT",
-        "heroAccent": "LMTH SHOP.",
-        "heroDescription": "Your convenient place to preorder Mobile Legends: Bang Bang diamonds. Simple ordering, clear payment instructions, and transparent order updates.",
-        "intro": {
-            "badge": "Who We Are",
-            "title": "Gaming should be simple.",
-            "description1": "LMTH SHOP is an independent third-party preorder service for Mobile Legends: Bang Bang diamond packages. We aim to make the ordering process straightforward by providing package options, payment instructions, and order tracking in one place.",
-            "description2": "Customers can place a preorder, submit their payment proof, and follow their order status while our team handles verification and processing.",
-            "browsePackages": "Browse Packages"
-        },
-        "mission": {
-            "title": "LEVEL UP YOUR GAME.",
-            "description": "Our goal is to provide a clear and convenient preorder experience, with no confusing steps or hidden payment instructions."
-        },
-        "process": {
-            "badge": "Our Process",
-            "title": "How LMTH SHOP Works",
-            "description": "Here's what happens after you place your preorder.",
-            "step": "STEP"
-        },
-        "features": {
-            "easyPreordering": {
-                "title": "Easy Preordering",
-                "description": "Choose your preferred MLBB diamond package and submit your preorder in just a few steps."
-            },
-            "manualPayment": {
-                "title": "Manual Payment",
-                "description": "Pay using one of our available payment methods. Payment instructions will be displayed after checkout."
-            },
-            "paymentVerification": {
-                "title": "Payment Verification",
-                "description": "Our team manually checks submitted payment proofs before moving an order forward."
-            },
-            "orderTracking": {
-                "title": "Order Tracking",
-                "description": "Use your order number and private tracking code to check your preorder status."
-            }
-        },
-        "noticeTitle": "Important Information",
-        "notices": [
-            "LMTH SHOP is an independent third-party preorder service and is not affiliated with, endorsed by, or authorized by MOONTON or Mobile Legends: Bang Bang.",
-            "All payments are manually checked. Uploading a payment screenshot does not automatically confirm your payment.",
-            "Orders are processed after payment verification. Processing times may vary.",
-            "Always enter the correct Player ID and Server ID when placing an order.",
-            "Never share your game password, OTP, or account login details with anyone."
-        ],
-        "cta": {
-            "title": "READY TO GET STARTED?",
-            "description": "Explore our available diamond packages and place your preorder whenever you're ready.",
-            "button": "Explore Packages"
-        }
+  "nav": {
+    "home": "Home",
+    "diamonds": "Diamonds",
+    "trackOrder": "Track Order",
+    "about": "About"
+  },
+  "navbar": {
+    "language": "Language",
+    "appearance": "Appearance",
+    "toggleTheme": "Toggle color theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "logIn": "Log In",
+    "signUp": "Sign Up",
+    "logOut": "Log Out",
+    "myOrders": "My Orders",
+    "myAccount": "My Account"
+  },
+  "home": {
+    "title": "Your existing title",
+    "subtitle": "Your existing subtitle",
+    "shopNow": "Shop Now",
+    "learnMore": "Learn More"
+  },
+  "common": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "back": "Back",
+    "loading": "Loading...",
+    "submit": "Submit"
+  },
+  "hero": {
+    "badge": "Your Gaming Marketplace",
+    "titleLine1": "LEVEL UP",
+    "titleLine2": "YOUR",
+    "titleAccent": "GAME.",
+    "description": "Your destination for Mobile Legends diamond preorder packages. Choose your package, place your preorder, and track its progress with LMTH SHOP.",
+    "explorePackages": "Explore Packages",
+    "learnAboutUs": "Learn About Us",
+    "paymentVerification": "Manual payment verification",
+    "orderTracking": "Easy preorder tracking"
+  },
+  "diamondsSection": {
+    "badge": "MLBB Diamond Preorder",
+    "title": "CHOOSE YOUR",
+    "titleAccent": "PACKAGE.",
+    "description": "Find your preferred diamond package and place your preorder through LMTH SHOP.",
+    "featured": "FEATURED",
+    "diamondAmount": "Diamond Amount",
+    "priceNote": "Price set by LMTH SHOP admin",
+    "comingSoon": "Preorder Coming Soon",
+    "footerNote": "Package availability and prices will be updated by LMTH SHOP.",
+    "packages": {
+      "1": {
+        "name": "Starter Pack",
+        "description": "A small package to get started."
+      },
+      "2": {
+        "name": "Popular Pack",
+        "description": "One of our featured packages."
+      },
+      "3": {
+        "name": "Premium Pack",
+        "description": "A larger package for your game."
+      }
     }
+  },
+  "howItWorks": {
+    "badge": "Simple Process",
+    "title": "HOW IT",
+    "titleAccent": "WORKS.",
+    "description": "Placing your MLBB diamond preorder is simple. Just follow these four steps.",
+    "steps": {
+      "choosePackage": "Choose Your Package",
+      "choosePackageDescription": "Browse our available MLBB diamond packages and select the one you want.",
+      "placePreorder": "Place Your Preorder",
+      "placePreorderDescription": "Enter your Player ID and Zone ID to submit your order.",
+      "makePayment": "Make Your Payment",
+      "makePaymentDescription": "Follow the payment instructions and upload your transaction screenshot.",
+      "verification": "Verification & Fulfillment",
+      "verificationDescription": "We manually verify your payment and process your preorder. Track its progress anytime."
+    },
+    "trackingTitle": "Want to check your preorder?",
+    "trackingDescription": "Use your order number and private tracking code. No customer account required.",
+    "trackButton": "Track Your Order"
+  },
+  "footer": {
+    "home": "Home",
+    "diamonds": "Diamonds",
+    "trackOrder": "Track Order",
+    "brandDescription": "Your gaming marketplace for MLBB diamond preorders. Choose your package and place your preorder with ease.",
+    "quickLinks": "Quick Links",
+    "customerSupport": "Customer Support",
+    "supportDescription": "Need help with your preorder or have a question? Feel free to contact us.",
+    "emailSupport": "Email support",
+    "customerAssistance": "Customer assistance",
+    "importantNotice": "Important Notice:",
+    "disclaimer": "LMTH SHOP provides an independent third-party preorder service. We are not affiliated with or officially endorsed by MOONTON. All orders are subject to manual payment verification and fulfillment.",
+    "allRightsReserved": "All rights reserved.",
+    "backToHome": "Back to Home"
+  },
+  "diamonds": {
+    "selectDescription": "Select your diamond amount to start your preorder.",
+    "preorder": "Diamond Preorder",
+    "selectAmount": "Select Diamond Amount",
+    "options": "{{count}} options",
+    "diamonds": "Diamonds",
+    "yourSelection": "Your Selection",
+    "selectPrompt": "Please select a diamond amount.",
+    "continue": "Continue",
+    "notice": "This is a preorder service. Payment must be manually verified before your order is processed."
+  },
+  "checkout": {
+    "backToDiamonds": "Back to Diamonds",
+    "pageLabel": "CHECKOUT",
+    "title": "COMPLETE YOUR",
+    "titleAccent": "PREORDER.",
+    "description": "Enter your game account information to continue.",
+    "yourSelection": "Your Selection",
+    "diamonds": "Diamonds",
+    "gameAccountTitle": "Game Account Information",
+    "gameAccountDescription": "Enter the details from your Mobile Legends profile.",
+    "gameName": "In-Game Name (IGN)",
+    "gameNamePlaceholder": "Enter your in-game name",
+    "gameNameHint": "Enter the name displayed on your Mobile Legends profile.",
+    "playerId": "Player ID",
+    "playerIdPlaceholder": "e.g. 123456789",
+    "playerIdHint": "Enter your numeric Player ID.",
+    "serverId": "Server / Zone ID",
+    "serverIdPlaceholder": "e.g. 1234",
+    "serverIdHint": "Enter the number inside the parentheses.",
+    "contactTitle": "Contact Information",
+    "contactLink": "Contact Link",
+    "optional": "Optional",
+    "contactPlaceholder": "Messenger / Telegram link or email",
+    "contactHint": "Share a contact link or email if you'd like us to reach you when necessary.",
+    "securityNotice": "Double-check your Player ID and Server ID before continuing. Never share your game password or OTP. Payment will be manually verified before processing.",
+    "confirmTitle": "I confirm that my game account details are correct.",
+    "confirmDescription": "I have checked my In-Game Name, Player ID, and Server ID.",
+    "confirmError": "Please confirm your game account details before continuing.",
+    "continueToPayment": "Continue to Payment",
+    "errors": {
+      "gameNameRequired": "Please enter your In-Game Name.",
+      "playerIdRequired": "Please enter your Player ID.",
+      "playerIdInvalid": "Player ID must contain numbers only.",
+      "serverIdRequired": "Please enter your Server / Zone ID.",
+      "serverIdInvalid": "Server ID must contain numbers only."
+    },
+    "status": {
+      "fixFields": "Please correct the highlighted fields to continue.",
+      "confirmDetails": "Please confirm your account details to continue.",
+      "ready": "Your details look good. You can continue to payment."
+    },
+    "help": {
+      "playerTitle": "Where can I find my Player ID?",
+      "playerDescription": "Open Mobile Legends: Bang Bang and tap your profile picture in the top-left corner. Your Player ID is displayed on your profile.",
+      "playerAriaLabel": "Help with Player ID",
+      "serverTitle": "Where can I find my Server ID?",
+      "serverDescription": "Your Server ID (also called Zone ID) is displayed beside your Player ID, usually inside parentheses.",
+      "serverAriaLabel": "Help with Server ID",
+      "exampleLabel": "EXAMPLE",
+      "close": "Close help",
+      "gotIt": "Got it"
+    }
+  },
+  "payment": {
+    "backToCheckout": "Back to Checkout",
+    "finalStep": "Final Step",
+    "title": "Complete Your Payment",
+    "description": "Select a payment method and upload your payment receipt.",
+    "orderSummary": "Order Summary",
+    "diamonds": "Diamonds",
+    "gameName": "In-Game Name",
+    "playerId": "Player ID",
+    "serverId": "Server ID",
+    "chooseMethod": "Choose Payment Method",
+    "chooseMethodDescription": "Select how you want to pay.",
+    "methods": {
+      "kbzpay": "KBZPay",
+      "wavepay": "WavePay"
+    },
+    "mobilePayment": "Mobile payment",
+    "selectMethodHint": "Please select a payment method to see the payment instructions.",
+    "paymentInstructions": "Payment Instructions",
+    "payWith": "Pay with {{method}}",
+    "sendExactAmount": "Send the exact amount below to the account details provided.",
+    "accountName": "Account Name",
+    "phoneNumber": "Phone Number",
+    "copyPhoneNumber": "Copy phone number",
+    "qrLabels": "{{method}} QR Code",
+    "qrPlaceholder": "QR code placeholder",
+    "qrNotice": "Your actual payment QR code will be added here.",
+    "amountToPay": "Amount to Pay",
+    "uploadReceipt": "Upload Payment Receipt",
+    "uploadReceiptDescription": "After making your payment, upload a screenshot of the receipt.",
+    "clickToUpload": "Click to upload your receipt",
+    "fileRequirements": "JPG, PNG or WEBP · Maximum 5 MB",
+    "receiptPreview": "Payment receipt preview",
+    "removeReceipt": "Remove uploaded receipt",
+    "receiptRequired": "A payment screenshot is required before you can submit your preorder.",
+    "verificationNotice": "Your payment will be manually verified. Uploading a receipt does not automatically confirm your payment. Your order will be processed after the payment is received and verified.",
+    "confirmPreorder": "Confirm Your Preorder",
+    "confirmPreorderDescription": "Please read and confirm before placing your order.",
+    "purchaseConfirmation": "I confirm that I want to purchase this preorder package at the displayed price.",
+    "totalAmount": "Total amount: {{amount}}",
+    "preorderAcknowledgement": "I understand that this is a preorder and my payment must be manually verified before processing.",
+    "receiptDoesNotGuarantee": "Uploading a payment receipt does not guarantee payment verification.",
+    "submitPreorder": "Confirm Preorder & Submit Payment",
+    "almostThere": "Almost there! Please complete:",
+    "requirements": {
+      "selectMethod": "Select a payment method.",
+      "uploadProof": "Upload your payment screenshot.",
+      "confirmPurchase": "Confirm that you want to purchase this package.",
+      "acknowledgePreorder": "Acknowledge the preorder and manual verification terms."
+    },
+    "everythingReady": "Everything is ready. You can submit your preorder!",
+    "submitNotice": "By submitting, you confirm your preorder and payment information.",
+    "alerts": {
+      "invalidFileType": "Please upload a JPG, PNG, or WEBP image.",
+      "fileTooLarge": "Image must be smaller than 5 MB.",
+      "selectMethod": "Please select a payment method.",
+      "uploadProof": "Please upload your payment screenshot.",
+      "confirmStatements": "Please confirm both statements before submitting."
+    }
+  },
+  "orderConfirmation": {
+    "submissionReceived": "Submission Received",
+    "thankYou": "Thank You!",
+    "description": "Your payment proof has been submitted. Please wait while we manually verify your payment.",
+    "orderNumber": "Your Order Number",
+    "copyOrderNumber": "Copy order number",
+    "trackingCode": "Your Private Tracking Code",
+    "trackingDescription": "Keep this code safe. You'll need it together with your Order Number to check your order status later.",
+    "copyTrackingCode": "Copy tracking code",
+    "trackingWarning": "Do not share your private tracking code with anyone.",
+    "orderDetails": "Order Details",
+    "diamonds": "Diamonds",
+    "gameName": "In-Game Name",
+    "playerId": "Player ID",
+    "serverId": "Server ID",
+    "paymentMethod": "Payment Method",
+    "currentStatus": "Current Status",
+    "pendingVerification": "Pending Payment Verification",
+    "pendingVerificationDescription": "We will check your payment manually.",
+    "notProcessing": "Not Yet Processing",
+    "notProcessingDescription": "Your preorder will begin after payment verification.",
+    "trackOrder": "Track Your Order",
+    "backToHome": "Back to Home",
+    "saveCodesNotice": "Please save your Order Number and Tracking Code. You'll need both to check your preorder later.",
+    "copied": "Copied!",
+    "copyFailed": "Unable to copy. Please copy it manually."
+  },
+  "trackOrder": {
+    "badge": "Order Tracking",
+    "title": "Track Your Order",
+    "description": "Check your MLBB diamond preorder status anytime.",
+    "chooseMethod": "Choose a Search Method",
+    "chooseMethodDescription": "Select how you want to find your order.",
+    "orderNumberTab": "Order Number",
+    "playerIdTab": "Player ID",
+    "orderNumberLabel": "Order Number",
+    "orderNumberPlaceholder": "Example: LMTH-12345678",
+    "trackingCodeLabel": "Private Tracking Code",
+    "trackingCodePlaceholder": "Enter your tracking code",
+    "trackingCodeHint": "You received this code on your order confirmation page.",
+    "playerIdLabel": "Player ID",
+    "playerIdPlaceholder": "Enter your MLBB Player ID",
+    "serverIdLabel": "Server ID (Zone ID)",
+    "serverIdPlaceholder": "Enter your Server ID",
+    "searchButton": "Search My Orders",
+    "privacyTitle": "Your information is protected",
+    "privacyDescription": "Order Number searches require your private Tracking Code. Player ID searches will only show basic order status, not payment receipts or private contact details.",
+    "noOrderYet": "Haven't placed an order yet?",
+    "browseDiamonds": "Browse Diamonds",
+    "messages": {
+      "orderFieldsRequired": "Please enter your Order Number and Tracking Code.",
+      "playerFieldsRequired": "Please enter your Player ID and Server ID.",
+      "numericOnly": "Player ID and Server ID must contain numbers only.",
+      "databaseUnavailable": "Order tracking will be available once the database is connected."
+    },
+    "preview": {
+      "orderDetails": "Order Details",
+      "previewOnly": "Preview Only",
+      "orderNumber": "Order Number",
+      "package": "Package",
+      "diamonds": "Diamonds",
+      "totalAmount": "Total Amount",
+      "playerId": "Player ID",
+      "serverId": "Server ID",
+      "paymentStatus": "PAYMENT STATUS",
+      "pendingVerification": "Pending Verification",
+      "preorderStatus": "PREORDER STATUS",
+      "pending": "Pending",
+      "orderProgress": "Order Progress",
+      "adminUpdate": "Admin Update",
+      "adminUpdateDescription": "Your payment is waiting for manual verification. Thank you for your patience!",
+      "designNotice": "This is a design preview, not a real customer order."
+    },
+    "steps": {
+      "submitted": "Order Submitted",
+      "submittedDescription": "Your preorder request has been received.",
+      "verification": "Payment Verification",
+      "verificationDescription": "Your payment is waiting to be checked.",
+      "processing": "Preorder Processing",
+      "processingDescription": "Your order will be processed after payment verification.",
+      "completed": "Completed",
+      "completedDescription": "Your preorder has been fulfilled."
+    }
+  },
+  "notFound": {
+    "title": "PAGE NOT FOUND",
+    "description": "Oops! The page you're looking for doesn't exist or may have been moved.",
+    "backHome": "Back to Home",
+    "goBack": "Go Back"
+  },
+  "about": {
+    "badge": "Get to Know Us",
+    "heroTitle": "ABOUT",
+    "heroAccent": "LMTH SHOP.",
+    "heroDescription": "Your convenient place to preorder Mobile Legends: Bang Bang diamonds. Simple ordering, clear payment instructions, and transparent order updates.",
+    "intro": {
+      "badge": "Who We Are",
+      "title": "Gaming should be simple.",
+      "description1": "LMTH SHOP is an independent third-party preorder service for Mobile Legends: Bang Bang diamond packages. We aim to make the ordering process straightforward by providing package options, payment instructions, and order tracking in one place.",
+      "description2": "Customers can place a preorder, submit their payment proof, and follow their order status while our team handles verification and processing.",
+      "browsePackages": "Browse Packages"
+    },
+    "mission": {
+      "title": "LEVEL UP YOUR GAME.",
+      "description": "Our goal is to provide a clear and convenient preorder experience, with no confusing steps or hidden payment instructions."
+    },
+    "process": {
+      "badge": "Our Process",
+      "title": "How LMTH SHOP Works",
+      "description": "Here's what happens after you place your preorder.",
+      "step": "STEP"
+    },
+    "features": {
+      "easyPreordering": {
+        "title": "Easy Preordering",
+        "description": "Choose your preferred MLBB diamond package and submit your preorder in just a few steps."
+      },
+      "manualPayment": {
+        "title": "Manual Payment",
+        "description": "Pay using one of our available payment methods. Payment instructions will be displayed after checkout."
+      },
+      "paymentVerification": {
+        "title": "Payment Verification",
+        "description": "Our team manually checks submitted payment proofs before moving an order forward."
+      },
+      "orderTracking": {
+        "title": "Order Tracking",
+        "description": "Use your order number and private tracking code to check your preorder status."
+      }
+    },
+    "noticeTitle": "Important Information",
+    "notices": [
+      "LMTH SHOP is an independent third-party preorder service and is not affiliated with, endorsed by, or authorized by MOONTON or Mobile Legends: Bang Bang.",
+      "All payments are manually checked. Uploading a payment screenshot does not automatically confirm your payment.",
+      "Orders are processed after payment verification. Processing times may vary.",
+      "Always enter the correct Player ID and Server ID when placing an order.",
+      "Never share your game password, OTP, or account login details with anyone."
+    ],
+    "cta": {
+      "title": "READY TO GET STARTED?",
+      "description": "Explore our available diamond packages and place your preorder whenever you're ready.",
+      "button": "Explore Packages"
+    }
+  }
 }

@@ -1,361 +1,580 @@
-
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
-    Search,
-    Hash,
-    UserRound,
-    Server,
-    ShieldCheck,
-    ArrowRight,
-    Package,
-    CheckCircle2,
-    Clock3,
-    Circle,
-} from 'lucide-react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+  Search,
+  Package,
+  ShieldCheck,
+  ArrowRight,
+  CheckCircle2,
+  Clock3,
+  Circle,
+  RefreshCw,
+  Gamepad2,
+  Server,
+  AlertCircle,
+} from "lucide-react";
 
-function OrderResultPreview() {
-    const { t } = useTranslation()
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { supabase } from "../lib/supabase";
 
-    const steps = [
-        {
-            title: t('trackOrder.steps.submitted'),
-            description: t('trackOrder.steps.submittedDescription'),
-            status: 'done',
-        },
-        {
-            title: t('trackOrder.steps.verification'),
-            description: t('trackOrder.steps.verificationDescription'),
-            status: 'current',
-        },
-        {
-            title: t('trackOrder.steps.processing'),
-            description: t('trackOrder.steps.processingDescription'),
-            status: 'upcoming',
-        },
-        {
-            title: t('trackOrder.steps.completed'),
-            description: t('trackOrder.steps.completedDescription'),
-            status: 'upcoming',
-        },
-    ]
+function formatDate(value) {
+  if (!value) return "—";
 
-    return (
-        <section className="card mt-6 p-5">
-            <div className="mb-5 flex items-center justify-between gap-3">
-                <h2 className="font-bold">{t('trackOrder.preview.orderDetails')}</h2>
-                <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
-                    {t('trackOrder.preview.previewOnly')}
-                </span>
-            </div>
+  const date = new Date(value);
 
-            <div className="flex items-center justify-between gap-3">
-                <div>
-                    <p className="text-xs text-muted">{t('trackOrder.preview.orderNumber')}</p>
-                    <p className="mt-1 font-bold">LMTH-12345678</p>
-                </div>
-                <Package size={24} className="text-brand" />
-            </div>
+  if (Number.isNaN(date.getTime())) return "—";
 
-            <div className="my-5 border-t border-theme" />
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+}
 
-            <div className="grid grid-cols-2 gap-4">
-                <div>
-                    <p className="text-xs text-muted">{t('trackOrder.preview.package')}</p>
-                    <p className="mt-1 text-sm font-bold">100 {t('trackOrder.preview.diamonds')}</p>
-                </div>
-                <div>
-                    <p className="text-xs text-muted">{t('trackOrder.preview.totalAmount')}</p>
-                    <p className="mt-1 text-sm font-bold">12,500 MMK</p>
-                </div>
-                <div>
-                    <p className="text-xs text-muted">{t('trackOrder.preview.playerId')}</p>
-                    <p className="mt-1 text-sm font-bold">123456789</p>
-                </div>
-                <div>
-                    <p className="text-xs text-muted">{t('trackOrder.preview.serverId')}</p>
-                    <p className="mt-1 text-sm font-bold">1234</p>
-                </div>
-            </div>
+function formatAmount(amount, currency = "MMK") {
+  return `${Number(amount || 0).toLocaleString("en-US")} ${currency}`;
+}
 
-            <div className="my-5 border-t border-theme" />
+function formatStatus(status) {
+  if (!status) return "Unknown";
 
-            <div className="space-y-4">
-                <div>
-                    <p className="mb-2 text-xs font-semibold text-muted">
-                        {t('trackOrder.preview.paymentStatus')}
-                    </p>
-                    <span className="inline-flex rounded-full bg-amber-400/10 px-3 py-1.5 text-xs font-bold text-amber-500">
-                        {t('trackOrder.preview.pendingVerification')}
-                    </span>
-                </div>
+  return status
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
 
-                <div>
-                    <p className="mb-2 text-xs font-semibold text-muted">
-                        {t('trackOrder.preview.preorderStatus')}
-                    </p>
-                    <span className="inline-flex rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-bold text-muted">
-                        {t('trackOrder.preview.pending')}
-                    </span>
-                </div>
-            </div>
+function getStatusStyle(status) {
+  switch (status) {
+    case "completed":
+    case "verified":
+      return "bg-green-500/10 text-green-600 dark:text-green-400";
 
-            <div className="my-5 border-t border-theme" />
+    case "processing":
+    case "pending_verification":
+      return "bg-amber-500/10 text-amber-600 dark:text-amber-400";
 
-            <h3 className="mb-5 font-bold">{t('trackOrder.preview.orderProgress')}</h3>
+    case "cancelled":
+    case "rejected":
+      return "bg-red-500/10 text-red-600 dark:text-red-400";
 
-            <div className="space-y-5">
-                {steps.map((step) => (
-                    <div key={step.title} className="flex gap-3">
-                        <div className="mt-0.5 shrink-0">
-                            {step.status === 'done' ? (
-                                <CheckCircle2 size={21} className="text-green-500" />
-                            ) : step.status === 'current' ? (
-                                <Clock3 size={21} className="text-amber-500" />
-                            ) : (
-                                <Circle size={21} className="text-muted opacity-40" />
-                            )}
-                        </div>
+    default:
+      return "bg-surface-secondary text-muted";
+  }
+}
 
-                        <div>
-                            <p className={`text-sm font-bold ${step.status === 'upcoming'
-                                ? 'text-muted opacity-50'
-                                : 'text-content'
-                                }`}>
-                                {step.title}
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                                {step.description}
-                            </p>
-                        </div>
-                    </div>
-                ))}
-            </div>
+function StatusBadge({ status }) {
+  return (
+    <span
+      className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${getStatusStyle(
+        status,
+      )}`}
+    >
+      {formatStatus(status)}
+    </span>
+  );
+}
 
-            <div className="mt-5 rounded-xl bg-brand/5 p-4">
-                <p className="text-xs font-bold text-brand">
-                    {t('trackOrder.preview.adminUpdate')}
-                </p>
-                <p className="mt-1 text-sm text-muted">
-                    {t('trackOrder.preview.adminUpdateDescription')}
-                </p>
-            </div>
+function OrderResult({ result }) {
+  const { order, items = [], history = [] } = result;
 
-            <p className="mt-4 text-center text-xs text-muted">
-                {t('trackOrder.preview.designNotice')}
+  const steps = [
+    {
+      key: "pending",
+      title: "Order Received",
+      description: "Your preorder has been received.",
+    },
+    {
+      key: "processing",
+      title: "Processing",
+      description: "Your order is being processed.",
+    },
+    {
+      key: "completed",
+      title: "Completed",
+      description: "Your order has been completed.",
+    },
+  ];
+
+  const currentIndex = steps.findIndex(
+    (step) => step.key === order.orderStatus,
+  );
+
+  const isCancelled = order.orderStatus === "cancelled";
+
+  const getStepDate = (status) => {
+    const event = history.find((item) => item.new_status === status);
+
+    return event?.created_at ? formatDate(event.created_at) : null;
+  };
+
+  return (
+    <section className="card mt-6 space-y-6">
+      {/* Order Header */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <CheckCircle2 size={21} className="shrink-0 text-emerald-500" />
+
+          <h2 className="font-bold">Order Found</h2>
+        </div>
+
+        <StatusBadge status={order.orderStatus} />
+      </div>
+
+      {/* Order Number */}
+      <div className="rounded-2xl border border-brand/10 bg-surface-secondary p-4">
+        <p className="text-xs font-semibold text-muted">Order Number</p>
+
+        <p className="mt-1 break-all text-base font-extrabold text-brand">
+          {order.orderNumber}
+        </p>
+
+        <p className="mt-2 text-xs text-muted">
+          Placed on {formatDate(order.createdAt)}
+        </p>
+      </div>
+
+      {/* Game Information */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="flex items-start gap-3">
+          <Gamepad2 size={20} className="mt-0.5 shrink-0 text-brand" />
+
+          <div>
+            <p className="text-xs text-muted">Game Name</p>
+            <p className="mt-1 text-sm font-bold">{order.gameName || "—"}</p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <Server size={20} className="mt-0.5 shrink-0 text-brand" />
+
+          <div>
+            <p className="text-xs text-muted">Player ID / Server ID</p>
+
+            <p className="mt-1 text-sm font-bold">
+              {order.playerId || "—"} / {order.serverId || "—"}
             </p>
-        </section>
-    )
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border" />
+
+      {/* Order Items */}
+      <div>
+        <h3 className="mb-4 flex items-center gap-2 font-bold">
+          <Package size={19} className="text-brand" />
+          Order Items
+        </h3>
+
+        <div className="space-y-3">
+          {items.map((item, index) => (
+            <div
+              key={`${item.product_sku || item.product_name}-${index}`}
+              className="flex items-center justify-between gap-3 rounded-xl bg-surface-secondary p-3"
+            >
+              <div className="min-w-0">
+                <p className="break-words text-sm font-bold">
+                  {item.product_name}
+                </p>
+
+                <p className="mt-1 text-xs text-muted">
+                  {Number(item.diamond_amount).toLocaleString("en-US")} Diamonds
+                  {" × "}
+                  {item.quantity}
+                </p>
+              </div>
+
+              <p className="shrink-0 text-sm font-bold">
+                {formatAmount(item.line_total, order.currency)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Order Total */}
+      <div className="rounded-2xl border border-brand/10 bg-surface-secondary p-4">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-muted">Total Diamonds</p>
+
+          <p className="font-bold">
+            {Number(order.totalDiamonds || 0).toLocaleString("en-US")}
+          </p>
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-muted">Total Amount</p>
+
+          <p className="text-lg font-extrabold text-brand">
+            {formatAmount(order.totalAmount, order.currency)}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-border" />
+
+      {/* Payment Information */}
+      <div>
+        <h3 className="mb-4 font-bold">Payment Information</h3>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <p className="text-xs text-muted">Payment Method</p>
+
+            <p className="mt-1 text-sm font-bold">
+              {order.paymentMethodName || "—"}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs text-muted">Payment Status</p>
+
+            <div className="mt-2">
+              <StatusBadge status={order.paymentStatus} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border" />
+
+      {/* Visual Order Progress */}
+      <div>
+        <h3 className="mb-6 font-bold">Order Progress</h3>
+
+        <div className="space-y-0">
+          {steps.map((step, index) => {
+            const isReached = isCancelled
+              ? history.some((event) => event.new_status === step.key) ||
+                (index === 0 && history.length === 0)
+              : index <= currentIndex;
+
+            const isCurrent = !isCancelled && index === currentIndex;
+
+            const isCompleted = !isCancelled && index < currentIndex;
+
+            const isUpcoming = !isCancelled && index > currentIndex;
+
+            const date = getStepDate(step.key);
+
+            return (
+              <div key={step.key} className="relative flex gap-4">
+                {/* Timeline Line and Icon */}
+                <div className="flex flex-col items-center">
+                  <div
+                    className={`z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
+                      isCompleted
+                        ? "border-emerald-500 bg-emerald-500 text-white"
+                        : isCurrent
+                          ? "border-brand bg-brand/10 text-brand"
+                          : isReached
+                            ? "border-emerald-500 bg-emerald-500/10 text-emerald-500"
+                            : "border-border bg-surface text-muted"
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <CheckCircle2 size={19} />
+                    ) : isCurrent ? (
+                      <Clock3 size={18} />
+                    ) : (
+                      <Circle size={17} />
+                    )}
+                  </div>
+
+                  {index !== steps.length - 1 && (
+                    <div
+                      className={`my-1 min-h-9 w-0.5 flex-1 ${
+                        isCompleted ? "bg-emerald-500" : "bg-border"
+                      }`}
+                    />
+                  )}
+                </div>
+
+                {/* Step Details */}
+                <div className="min-w-0 flex-1 pb-7">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p
+                      className={`text-sm font-bold ${
+                        isCurrent
+                          ? "text-brand"
+                          : isUpcoming
+                            ? "text-muted"
+                            : "text-content"
+                      }`}
+                    >
+                      {step.title}
+                    </p>
+
+                    {isCurrent && (
+                      <span className="status-pending">Current</span>
+                    )}
+
+                    {isCompleted && (
+                      <span className="status-success">Done</span>
+                    )}
+                  </div>
+
+                  <p className="mt-1 text-xs text-muted">{step.description}</p>
+
+                  {date && (
+                    <p className="mt-2 text-xs font-medium text-muted">
+                      {date}
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Cancelled Order */}
+        {isCancelled && (
+          <div className="mt-2 rounded-xl border border-red-500/20 bg-red-500/10 p-4">
+            <p className="text-sm font-bold text-red-500">Order Cancelled</p>
+
+            <p className="mt-1 text-xs text-muted">
+              This order will not proceed further.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Last Updated */}
+      <div className="border-t border-border pt-4 text-center">
+        <p className="text-xs text-muted">
+          Last updated: {formatDate(order.updatedAt)}
+        </p>
+      </div>
+    </section>
+  );
 }
 
 function TrackOrder() {
-    const { t } = useTranslation()
+  const { t } = useTranslation();
 
-    const [searchType, setSearchType] = useState('order')
-    const [orderNumber, setOrderNumber] = useState('')
-    const [trackingCode, setTrackingCode] = useState('')
-    const [playerId, setPlayerId] = useState('')
-    const [serverId, setServerId] = useState('')
-    const [message, setMessage] = useState('')
+  const [orderNumber, setOrderNumber] = useState("");
+  const [trackingCode, setTrackingCode] = useState("");
 
-    const handleSearch = (event) => {
-        event.preventDefault()
-        setMessage('')
+  const [result, setResult] = useState(null);
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-        if (searchType === 'order') {
-            if (!orderNumber.trim() || !trackingCode.trim()) {
-                setMessage(t('trackOrder.messages.orderFieldsRequired'))
-                return
-            }
-        } else {
-            if (!playerId.trim() || !serverId.trim()) {
-                setMessage(t('trackOrder.messages.playerFieldsRequired'))
-                return
-            }
+  const handleSearch = async (event) => {
+    event.preventDefault();
 
-            if (
-                !/^\d+$/.test(playerId.trim()) ||
-                !/^\d+$/.test(serverId.trim())
-            ) {
-                setMessage(t('trackOrder.messages.numericOnly'))
-                return
-            }
-        }
+    if (loading) return;
 
-        setMessage(t('trackOrder.messages.databaseUnavailable'))
+    setMessage("");
+    setResult(null);
+
+    if (!orderNumber.trim() || !trackingCode.trim()) {
+      setMessage(t("trackOrder.messages.orderFieldsRequired"));
+      return;
     }
 
-    const changeSearchType = (type) => {
-        setSearchType(type)
-        setMessage('')
+    try {
+      setLoading(true);
+
+      const { data, error } = await supabase.functions.invoke("track-order", {
+        body: {
+          orderNumber: orderNumber.trim(),
+          trackingCode: trackingCode.trim(),
+        },
+      });
+
+      if (error) {
+        console.error("Track order request failed:", error);
+        throw error;
+      }
+
+      if (!data?.success || !data?.order) {
+        setMessage(
+          data?.message ||
+            "Unable to find this order. Please check your details.",
+        );
+        return;
+      }
+
+      setResult(data);
+    } catch (error) {
+      console.error("Track order error:", error);
+
+      setMessage(
+        "Unable to connect to the tracking service. Please try again.",
+      );
+    } finally {
+      setLoading(false);
     }
+  };
 
-    return (
-        <div className="min-h-screen bg-theme text-content">
-            <Navbar />
+  const handleReset = () => {
+    setResult(null);
+    setMessage("");
+    setOrderNumber("");
+    setTrackingCode("");
+  };
 
-            <main className="mx-auto max-w-2xl px-5 py-16 sm:py-24">
-                <div className="text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-                        <Package size={27} />
-                    </div>
+  return (
+    <div className="min-h-screen bg-theme text-content">
+      <Navbar />
 
-                    <p className="mt-5 text-sm font-bold uppercase tracking-widest text-brand">
-                        {t('trackOrder.badge')}
-                    </p>
+      <main className="mx-auto max-w-2xl px-5 py-16 sm:py-24">
+        {/* Page Heading */}
+        <div className="text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
+            <Package size={27} />
+          </div>
 
-                    <h1 className="mt-2 text-3xl font-black sm:text-4xl">
-                        {t('trackOrder.title')}
-                    </h1>
+          <p className="mt-5 text-sm font-bold uppercase tracking-widest text-brand">
+            {t("trackOrder.badge")}
+          </p>
 
-                    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-                        {t('trackOrder.description')}
-                    </p>
-                </div>
+          <h1 className="mt-2 text-3xl font-black sm:text-4xl">
+            {t("trackOrder.title")}
+          </h1>
 
-                <section className="card mt-9 p-5 sm:p-6">
-                    <h2 className="font-bold">{t('trackOrder.chooseMethod')}</h2>
-                    <p className="mt-1 text-xs text-muted">
-                        {t('trackOrder.chooseMethodDescription')}
-                    </p>
-
-                    <div className="mt-5 grid grid-cols-2 gap-3">
-                        <button
-                            type="button"
-                            onClick={() => changeSearchType('order')}
-                            className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-bold transition ${searchType === 'order'
-                                ? 'border-brand bg-brand/10 text-brand'
-                                : 'border-theme text-muted hover:border-brand'
-                                }`}
-                        >
-                            <Hash size={17} />
-                            {t('trackOrder.orderNumberTab')}
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => changeSearchType('player')}
-                            className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-bold transition ${searchType === 'player'
-                                ? 'border-brand bg-brand/10 text-brand'
-                                : 'border-theme text-muted hover:border-brand'
-                                }`}
-                        >
-                            <UserRound size={17} />
-                            {t('trackOrder.playerIdTab')}
-                        </button>
-                    </div>
-
-                    <form onSubmit={handleSearch} className="mt-6 space-y-4">
-                        {searchType === 'order' ? (
-                            <>
-                                <div>
-                                    <label className="mb-2 block text-sm font-semibold">
-                                        {t('trackOrder.orderNumberLabel')}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        value={orderNumber}
-                                        onChange={(event) => setOrderNumber(event.target.value)}
-                                        placeholder={t('trackOrder.orderNumberPlaceholder')}
-                                        className="input-field"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-2 block text-sm font-semibold">
-                                        {t('trackOrder.trackingCodeLabel')}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        value={trackingCode}
-                                        onChange={(event) => setTrackingCode(event.target.value)}
-                                        placeholder={t('trackOrder.trackingCodePlaceholder')}
-                                        className="input-field"
-                                    />
-                                    <p className="mt-2 text-xs text-muted">
-                                        {t('trackOrder.trackingCodeHint')}
-                                    </p>
-                                </div>
-                            </>
-                        ) : (
-                            <>
-                                <div>
-                                    <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                                        <UserRound size={16} className="text-brand" />
-                                        {t('trackOrder.playerIdLabel')}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        inputMode="numeric"
-                                        value={playerId}
-                                        onChange={(event) => setPlayerId(event.target.value)}
-                                        placeholder={t('trackOrder.playerIdPlaceholder')}
-                                        className="input-field"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                                        <Server size={16} className="text-brand" />
-                                        {t('trackOrder.serverIdLabel')}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        inputMode="numeric"
-                                        value={serverId}
-                                        onChange={(event) => setServerId(event.target.value)}
-                                        placeholder={t('trackOrder.serverIdPlaceholder')}
-                                        className="input-field"
-                                    />
-                                </div>
-                            </>
-                        )}
-
-                        {message && (
-                            <p className="rounded-xl bg-brand/10 p-3 text-sm text-brand">
-                                {message}
-                            </p>
-                        )}
-
-                        <button type="submit" className="btn-primary w-full">
-                            <Search size={18} />
-                            {t('trackOrder.searchButton')}
-                        </button>
-                    </form>
-                </section>
-
-                <div className="mt-5 flex gap-3 rounded-xl border border-theme bg-surface p-4">
-                    <ShieldCheck size={21} className="shrink-0 text-brand" />
-                    <div>
-                        <p className="text-sm font-bold">
-                            {t('trackOrder.privacyTitle')}
-                        </p>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">
-                            {t('trackOrder.privacyDescription')}
-                        </p>
-                    </div>
-                </div>
-
-                <OrderResultPreview />
-
-                <p className="mt-7 text-center text-sm text-muted">
-                    {t('trackOrder.noOrderYet')}{' '}
-                    <Link
-                        to="/diamonds"
-                        className="font-bold text-brand transition-colors hover:text-brand-hover"
-                    >
-                        {t('trackOrder.browseDiamonds')}
-                        <ArrowRight size={14} className="ml-1 inline" />
-                    </Link>
-                </p>
-            </main>
-
-            <Footer />
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+            {t("trackOrder.description")}
+          </p>
         </div>
-    )
+
+        {/* Search Form */}
+        <section className="card mt-9 p-5 sm:p-6">
+          <h2 className="font-bold">Track Your Order</h2>
+
+          <p className="mt-1 text-xs text-muted">
+            Enter your Order Number and private Tracking Code.
+          </p>
+
+          <form onSubmit={handleSearch} className="mt-6 space-y-4">
+            <div>
+              <label
+                htmlFor="order-number"
+                className="mb-2 block text-sm font-semibold"
+              >
+                {t("trackOrder.orderNumberLabel")}
+              </label>
+
+              <input
+                id="order-number"
+                type="text"
+                value={orderNumber}
+                onChange={(event) => setOrderNumber(event.target.value)}
+                placeholder={t("trackOrder.orderNumberPlaceholder")}
+                className="input-field"
+                autoComplete="off"
+                spellCheck={false}
+                disabled={loading}
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="tracking-code"
+                className="mb-2 block text-sm font-semibold"
+              >
+                {t("trackOrder.trackingCodeLabel")}
+              </label>
+
+              <input
+                id="tracking-code"
+                type="password"
+                value={trackingCode}
+                onChange={(event) => setTrackingCode(event.target.value)}
+                placeholder={t("trackOrder.trackingCodePlaceholder")}
+                className="input-field"
+                autoComplete="off"
+                spellCheck={false}
+                disabled={loading}
+                required
+              />
+
+              <p className="mt-2 text-xs text-muted">
+                {t("trackOrder.trackingCodeHint")}
+              </p>
+            </div>
+
+            {message && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-xl bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400"
+              >
+                <AlertCircle size={18} className="mt-0.5 shrink-0" />
+
+                <p>{message}</p>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? (
+                <>
+                  <RefreshCw size={18} className="animate-spin" />
+                  Checking Order...
+                </>
+              ) : (
+                <>
+                  <Search size={18} />
+                  {t("trackOrder.searchButton")}
+                </>
+              )}
+            </button>
+          </form>
+        </section>
+
+        {/* Privacy Notice */}
+        <div className="mt-5 flex gap-3 rounded-xl border border-theme bg-surface p-4">
+          <ShieldCheck size={21} className="shrink-0 text-brand" />
+
+          <div>
+            <p className="text-sm font-bold">{t("trackOrder.privacyTitle")}</p>
+
+            <p className="mt-1 text-xs leading-relaxed text-muted">
+              {t("trackOrder.privacyDescription")}
+            </p>
+          </div>
+        </div>
+
+        {/* Actual Order Result */}
+        {result && (
+          <>
+            <OrderResult result={result} />
+
+            <button
+              type="button"
+              onClick={handleReset}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-theme p-3 text-sm font-bold transition hover:border-brand hover:text-brand"
+            >
+              <Search size={17} />
+              Track Another Order
+            </button>
+          </>
+        )}
+
+        {/* Browse Products */}
+        <p className="mt-7 text-center text-sm text-muted">
+          {t("trackOrder.noOrderYet")}{" "}
+          <Link
+            to="/diamonds"
+            className="font-bold text-brand transition-colors hover:text-brand-hover"
+          >
+            {t("trackOrder.browseDiamonds")}
+            <ArrowRight size={14} className="ml-1 inline" />
+          </Link>
+        </p>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }
 
-export default TrackOrder
+export default TrackOrder;
