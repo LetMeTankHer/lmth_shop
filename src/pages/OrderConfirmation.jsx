@@ -135,7 +135,7 @@ function OrderConfirmation() {
                     <div className="flex items-center justify-between gap-3">
                         <div>
                             <p className="font-bold">
-                                {order.product.amount} {t('orderConfirmation.diamonds')}
+                                {order.product.amount ?? order.product.diamond_amount} {t('orderConfirmation.diamonds')}
                             </p>
 
                             <p className="mt-1 text-xs text-muted">
@@ -183,7 +183,7 @@ function OrderConfirmation() {
                                 {t('orderConfirmation.paymentMethod')}
                             </span>
                             <span className="font-semibold">
-                                {order.paymentMethod}
+                                {order.paymentMethod || 'Not specified'}
                             </span>
                         </div>
                     </div>
