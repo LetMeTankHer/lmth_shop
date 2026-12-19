@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
   Search,
@@ -172,6 +173,7 @@ function OrderRow({ order, onClick }) {
 }
 
 export default function AdminOrders() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const today = getYangonDateString();
@@ -475,7 +477,7 @@ export default function AdminOrders() {
               type="text"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search order, Player ID, Server ID..."
+              placeholder={t("admin.orders.search")}
               className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
             />
           </div>
@@ -485,11 +487,11 @@ export default function AdminOrders() {
             onChange={(event) => setPaymentFilter(event.target.value)}
             className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
           >
-            <option value="all">All Payment Statuses</option>
-            <option value="awaiting_payment">Awaiting Payment</option>
-            <option value="pending_verification">Pending Verification</option>
-            <option value="verified">Verified</option>
-            <option value="rejected">Rejected</option>
+            <option value="all">{t("admin.orders.allPaymentStatuses")}</option>
+            <option value="awaiting_payment">{t("admin.orders.awaitingPayment")}</option>
+            <option value="pending_verification">{t("admin.orders.pendingVerification")}</option>
+            <option value="verified">{t("admin.orders.verified")}</option>
+            <option value="rejected">{t("admin.orders.rejected")}</option>
           </select>
 
           <select
@@ -497,11 +499,11 @@ export default function AdminOrders() {
             onChange={(event) => setOrderFilter(event.target.value)}
             className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
           >
-            <option value="all">All Order Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="processing">Processing</option>
-            <option value="completed">Completed</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="all">{t("admin.orders.allOrderStatuses")}</option>
+            <option value="pending">{t("admin.redemptions.pending")}</option>
+            <option value="processing">{t("admin.redemptions.processing")}</option>
+            <option value="completed">{t("admin.redemptions.completed")}</option>
+            <option value="cancelled">{t("admin.redemptions.cancelled")}</option>
           </select>
         </div>
 
@@ -510,7 +512,7 @@ export default function AdminOrders() {
           <button
             type="button"
             onClick={goToPreviousDay}
-            aria-label="Previous day"
+                aria-label={t("admin.orders.previousDay")}
             title="Previous day"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
           >
@@ -539,7 +541,7 @@ export default function AdminOrders() {
             type="button"
             onClick={goToNextDay}
             disabled={selectedDate >= today}
-            aria-label="Next day"
+                aria-label={t("admin.orders.nextDay")}
             title="Next day"
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
           >

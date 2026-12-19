@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Plus,
   Pencil,
@@ -23,6 +24,7 @@ const emptyForm = {
 };
 
 function AdminPaymentMethods() {
+  const { t } = useTranslation();
   const [methods, setMethods] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -280,7 +282,7 @@ function AdminPaymentMethods() {
       {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-black text-content">Payment Methods</h1>
+          <h1 className="text-2xl font-black text-content">{t("admin.paymentMethods.title")}</h1>
           <p className="mt-1 text-sm text-muted">
             Manage customer payment accounts and QR codes.
           </p>
@@ -324,21 +326,21 @@ function AdminPaymentMethods() {
       {/* Summary */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card">
-          <p className="text-sm text-muted">Total Methods</p>
+          <p className="text-sm text-muted">{t("admin.paymentMethods.total")}</p>
           <p className="mt-2 text-3xl font-black text-content">
             {methods.length}
           </p>
         </div>
 
         <div className="card">
-          <p className="text-sm text-muted">Active Methods</p>
+          <p className="text-sm text-muted">{t("admin.paymentMethods.active")}</p>
           <p className="mt-2 text-3xl font-black text-green-500">
             {methods.filter((item) => item.is_active).length}
           </p>
         </div>
 
         <div className="card">
-          <p className="text-sm text-muted">Inactive Methods</p>
+          <p className="text-sm text-muted">{t("admin.paymentMethods.inactive")}</p>
           <p className="mt-2 text-3xl font-black text-muted">
             {methods.filter((item) => !item.is_active).length}
           </p>
@@ -354,7 +356,7 @@ function AdminPaymentMethods() {
         ) : methods.length === 0 ? (
           <div className="card flex flex-col items-center py-14 text-center">
             <CreditCard size={42} className="mb-4 text-muted" />
-            <h3 className="font-bold text-content">No payment methods yet</h3>
+            <h3 className="font-bold text-content">{t("admin.paymentMethods.empty")}</h3>
             <p className="mt-2 text-sm text-muted">
               Add your first payment method to get started.
             </p>
@@ -514,7 +516,7 @@ function AdminPaymentMethods() {
                     name="account_name"
                     value={form.account_name}
                     onChange={handleChange}
-                    placeholder="Account holder name"
+                  placeholder={t("admin.paymentMethods.accountHolder")}
                     className="input-field w-full"
                   />
                 </div>
@@ -543,7 +545,7 @@ function AdminPaymentMethods() {
                   value={form.instructions}
                   onChange={handleChange}
                   rows={3}
-                  placeholder="Tell customers how to make payment..."
+                  placeholder={t("admin.paymentMethods.instructions")}
                   className="input-field w-full resize-y"
                 />
               </div>

@@ -530,7 +530,19 @@
       "enabled": true,
       "verify_jwt": false,
       "import_map": "./functions/track-order/deno.json",
-      "entrypoint": "./functions/track-order/index.ts"
+      "entrypoint": "./functions/track-order/index.ts",
+    },
+    "view-payment-proof": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/view-payment-proof/deno.json",
+      "entrypoint": "./functions/view-payment-proof/index.ts",
+    },
+    "claim-guest-rewards": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/claim-guest-rewards/deno.json",
+      "entrypoint": "./functions/claim-guest-rewards/index.ts",
     },
   },
 }

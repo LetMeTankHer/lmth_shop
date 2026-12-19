@@ -60,7 +60,7 @@ function Diamonds() {
           </p>
 
           <h1 className="text-3xl font-black sm:text-4xl">
-            MLBB <span className="text-brand">DIAMONDS</span>
+            MLBB <span className="text-brand">{t("diamonds.diamonds")}</span>
           </h1>
 
           <p className="mt-3 text-sm text-muted">

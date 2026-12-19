@@ -8,8 +8,14 @@ import OrderConfirmation from "./pages/OrderConfirmation";
 import TrackOrder from "./pages/TrackOrder";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
-
+import SignUp from "./pages/SignUp";
+import Login from "./pages/Login";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import MyOrders from "./pages/MyOrders";
 import ScrollToTop from "./components/ScrollToTop";
+import MyAccount from "./pages/MyAccount";
+import Rewards from "./pages/Rewards";
 
 // Admin
 import AdminRoute from "./admin/AdminRoute";
@@ -20,6 +26,9 @@ import AdminOrderDetails from "./admin/pages/AdminOrderDetails";
 import AdminProducts from "./admin/pages/AdminProducts";
 import AdminPaymentMethods from "./admin/pages/AdminPaymentMethods";
 import AdminLayout from "./admin/layouts/AdminLayout";
+import AdminRedemptions from "./admin/pages/AdminRedemptions";
+import AdminRewards from "./admin/pages/AdminRewards";
+import AdminLoyaltyTransactions from "./admin/pages/AdminLoyaltyTransactions";
 
 function AdminPlaceholder() {
   return (
@@ -40,6 +49,13 @@ function App() {
       <Routes>
         {/* Customer pages */}
         <Route path="/" element={<Home />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/log-in" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/my-account" element={<MyAccount />} />
+        <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/rewards" element={<Rewards />} />
         <Route path="/diamonds" element={<Diamonds />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/payment" element={<Payment />} />
@@ -63,6 +79,9 @@ function App() {
           <Route path="orders/:id" element={<AdminOrderDetails />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="payment-methods" element={<AdminPaymentMethods />} />
+          <Route path="redemptions" element={<AdminRedemptions />} />
+          <Route path="rewards" element={<AdminRewards />} />
+          <Route path="loyalty-transactions" element={<AdminLoyaltyTransactions />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

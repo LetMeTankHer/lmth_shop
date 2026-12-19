@@ -1,5 +1,8 @@
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
+import { readLimitedBody, RequestBodyTooLargeError } from "../_shared/request-body.ts";
+
+const MAX_REQUEST_SIZE = 8 * 1024;
 
 function jsonResponse(data: unknown, status = 200) {
   return Response.json(data, { status });
@@ -32,8 +35,12 @@ export default {
       let body: unknown;
 
       try {
-        body = await req.json();
-      } catch {
+        const rawBody = await readLimitedBody(req, MAX_REQUEST_SIZE);
+        body = JSON.parse(new TextDecoder().decode(rawBody));
+      } catch (error) {
+        if (error instanceof RequestBodyTooLargeError) {
+          return jsonResponse({ error: "Request is too large." }, 413);
+        }
         return jsonResponse({ error: "Invalid request body." }, 400);
       }
 

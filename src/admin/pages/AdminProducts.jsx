@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Plus,
   Search,
@@ -22,6 +23,7 @@ const emptyForm = {
   description: "",
   product_type: "diamond_package",
   diamond_amount: "",
+  reward_points: "0",
   price: "",
   currency: "MMK",
   image_url: "",
@@ -44,6 +46,7 @@ function formatPrice(price, currency = "MMK") {
 }
 
 function AdminProducts() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -122,6 +125,7 @@ function AdminProducts() {
       description: product.description || "",
       product_type: product.product_type || "diamond_package",
       diamond_amount: product.diamond_amount ?? "",
+      reward_points: String(product.reward_points ?? 0),
       price: product.price ?? "",
       currency: product.currency || "MMK",
       image_url: product.image_url || "",
@@ -191,6 +195,7 @@ function AdminProducts() {
 
     const diamondAmount =
       form.diamond_amount === "" ? null : Number(form.diamond_amount);
+    const rewardPoints = Number(form.reward_points);
 
     const sortOrder = Number(form.sort_order);
 
@@ -217,6 +222,11 @@ function AdminProducts() {
       (!Number.isInteger(diamondAmount) || diamondAmount <= 0)
     ) {
       setError("Diamond amount must be a positive whole number.");
+      return;
+    }
+
+    if (!Number.isInteger(rewardPoints) || rewardPoints < 0) {
+      setError("Reward points must be a whole number of zero or more.");
       return;
     }
 
@@ -277,6 +287,7 @@ function AdminProducts() {
         description: form.description.trim() || null,
         product_type: form.product_type,
         diamond_amount: diamondAmount,
+        reward_points: rewardPoints,
         price,
         currency: form.currency,
         image_url: imageUrl,
@@ -393,7 +404,7 @@ function AdminProducts() {
       {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-content">Products</h1>
+          <h1 className="text-2xl font-bold text-content">{t("admin.products.title")}</h1>
           <p className="mt-1 text-muted">
             Manage your diamond packages and prices.
           </p>
@@ -427,7 +438,7 @@ function AdminProducts() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-muted">Total Products</p>
+            <p className="text-sm text-muted">{t("admin.products.total")}</p>
             <Package className="text-brand" size={20} />
           </div>
           <p className="mt-3 text-2xl font-bold text-content">
@@ -437,7 +448,7 @@ function AdminProducts() {
 
         <div className="card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-muted">Active Products</p>
+            <p className="text-sm text-muted">{t("admin.products.active")}</p>
             <Eye className="text-green-500" size={20} />
           </div>
           <p className="mt-3 text-2xl font-bold text-content">{activeCount}</p>
@@ -445,7 +456,7 @@ function AdminProducts() {
 
         <div className="card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-muted">Featured Products</p>
+            <p className="text-sm text-muted">{t("admin.products.featured")}</p>
             <Star className="text-amber-500" size={20} />
           </div>
           <p className="mt-3 text-2xl font-bold text-content">
@@ -465,7 +476,7 @@ function AdminProducts() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products, SKU or slug..."
+              placeholder={t("admin.products.search")}
             className="input-field w-full pl-10"
           />
         </div>
@@ -475,9 +486,9 @@ function AdminProducts() {
           onChange={(e) => setStatusFilter(e.target.value)}
           className="input-field sm:w-44"
         >
-          <option value="all">All Products</option>
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
+          <option value="all">{t("admin.products.all")}</option>
+          <option value="active">{t("admin.products.active")}</option>
+          <option value="inactive">{t("admin.products.inactive")}</option>
         </select>
 
         <button
@@ -500,7 +511,7 @@ function AdminProducts() {
         ) : filteredProducts.length === 0 ? (
           <div className="p-12 text-center">
             <Package size={36} className="mx-auto text-muted" />
-            <p className="mt-3 font-semibold text-content">No products found</p>
+            <p className="mt-3 font-semibold text-content">{t("admin.products.empty")}</p>
             <p className="mt-1 text-sm text-muted">
               Try another search or add a new product.
             </p>
@@ -510,10 +521,10 @@ function AdminProducts() {
             <table className="w-full min-w-[750px] text-left text-sm">
               <thead className="bg-surface-secondary text-muted">
                 <tr>
-                  <th className="px-5 py-4 font-semibold">Product</th>
-                  <th className="px-5 py-4 font-semibold">Diamonds</th>
-                  <th className="px-5 py-4 font-semibold">Price</th>
-                  <th className="px-5 py-4 font-semibold">Status</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.products.product")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.products.diamonds")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.products.price")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.products.status")}</th>
                   <th className="px-5 py-4 text-right font-semibold">
                     Actions
                   </th>
@@ -716,8 +727,8 @@ function AdminProducts() {
                     }
                     className="input-field w-full"
                   >
-                    <option value="diamond_package">Diamond Package</option>
-                    <option value="other">Other</option>
+                    <option value="diamond_package">{t("admin.products.diamondPackage")}</option>
+                    <option value="other">{t("admin.products.other")}</option>
                   </select>
                 </div>
 
@@ -758,6 +769,25 @@ function AdminProducts() {
                   />
                 </div>
 
+                {form.product_type === "diamond_package" && (
+                  <div>
+                    <label className="mb-2 block text-sm font-medium text-content">
+                      {t("admin.products.rewardPoints")}
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={form.reward_points}
+                      onChange={(e) => updateField("reward_points", e.target.value)}
+                      className="input-field w-full"
+                    />
+                    <p className="mt-1 text-xs text-muted">
+                      {t("admin.products.rewardPointsHint")}
+                    </p>
+                  </div>
+                )}
+
                 {/* Currency */}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-content">
@@ -782,7 +812,7 @@ function AdminProducts() {
                     onChange={(e) => updateField("category_id", e.target.value)}
                     className="input-field w-full"
                   >
-                    <option value="">No category</option>
+                    <option value="">{t("admin.products.noCategory")}</option>
                     {categories.map((category) => (
                       <option key={category.id} value={category.id}>
                         {category.name}
@@ -864,7 +894,7 @@ function AdminProducts() {
                     rows={3}
                     value={form.description}
                     onChange={(e) => updateField("description", e.target.value)}
-                    placeholder="Describe this package..."
+                    placeholder={t("admin.products.descriptionPlaceholder")}
                     className="input-field w-full resize-y"
                   />
                 </div>

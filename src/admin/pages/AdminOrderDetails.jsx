@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -70,6 +71,7 @@ function InfoItem({ label, value }) {
 }
 
 function AdminOrderDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -217,13 +219,6 @@ function AdminOrderDetails() {
 
     const note = adminNote.trim();
 
-    console.log("ORDER UPDATE DEBUG:", {
-      orderId: order.id,
-      displayedStatus: order.order_status,
-      requestedStatus: newStatus,
-      actionType,
-    });
-
     if (note.length > 2000) {
       setOrderActionError("Admin note must be 2000 characters or fewer.");
       return;
@@ -284,7 +279,7 @@ function AdminOrderDetails() {
       <div className="flex min-h-64 items-center justify-center">
         <div className="text-center">
           <RefreshCw className="mx-auto animate-spin text-brand" size={30} />
-          <p className="mt-3 text-muted">Loading order details...</p>
+          <p className="mt-3 text-muted">{t("admin.orderDetails.loading")}</p>
         </div>
       </div>
     );
@@ -305,7 +300,7 @@ function AdminOrderDetails() {
         <div className="card p-6 text-center">
           <AlertCircle className="mx-auto text-red-500" size={36} />
 
-          <h2 className="mt-3 text-lg font-bold">Unable to Load Order</h2>
+          <h2 className="mt-3 text-lg font-bold">{t("admin.orderDetails.loadError")}</h2>
 
           <p className="mt-2 text-muted">{error}</p>
 
@@ -340,13 +335,13 @@ function AdminOrderDetails() {
           <button
             onClick={() => navigate("/admin/orders")}
             className="btn-secondary"
-            aria-label="Back to orders"
+            aria-label={t("admin.orderDetails.back")}
           >
             <ArrowLeft size={18} />
           </button>
 
           <div>
-            <h1 className="text-2xl font-bold">Order Details</h1>
+            <h1 className="text-2xl font-bold">{t("admin.orderDetails.title")}</h1>
 
             <p className="mt-1 text-sm text-muted">{order.order_number}</p>
           </div>
@@ -365,21 +360,21 @@ function AdminOrderDetails() {
       {/* Order status overview */}
       <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
-          <p className="text-sm text-muted">Order Status</p>
+          <p className="text-sm text-muted">{t("admin.orderDetails.orderStatus")}</p>
           <div className="mt-2">
             <StatusBadge status={order.order_status} />
           </div>
         </div>
 
         <div>
-          <p className="text-sm text-muted">Payment Status</p>
+          <p className="text-sm text-muted">{t("admin.orderDetails.paymentStatus")}</p>
           <div className="mt-2">
             <StatusBadge status={order.payment_status} />
           </div>
         </div>
 
         <div>
-          <p className="text-sm text-muted">Order Date</p>
+          <p className="text-sm text-muted">{t("admin.orderDetails.orderDate")}</p>
           <p className="mt-2 font-medium">{formatDate(order.created_at)}</p>
         </div>
       </div>
@@ -389,7 +384,7 @@ function AdminOrderDetails() {
         <div className="flex items-center gap-2">
           <Truck className="text-brand" size={21} />
           <div>
-            <h2 className="text-lg font-bold">Order Management</h2>
+            <h2 className="text-lg font-bold">{t("admin.orderDetails.management")}</h2>
             <p className="text-sm text-muted">
               Manage fulfillment after payment verification.
             </p>
@@ -397,7 +392,7 @@ function AdminOrderDetails() {
         </div>
 
         <div className="rounded-xl border border-border bg-surface-secondary p-4">
-          <p className="text-sm text-muted">Current order status</p>
+          <p className="text-sm text-muted">{t("admin.orderDetails.currentStatus")}</p>
           <div className="mt-2">
             <StatusBadge status={order.order_status} />
           </div>
@@ -463,7 +458,7 @@ function AdminOrderDetails() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <FileText size={19} className="text-brand" />
-            <h3 className="font-semibold">Internal Admin Note</h3>
+            <h3 className="font-semibold">{t("admin.orderDetails.internalNote")}</h3>
           </div>
 
           <p className="text-sm text-muted">
@@ -476,7 +471,7 @@ function AdminOrderDetails() {
             onChange={(event) => setAdminNote(event.target.value)}
             maxLength={2000}
             rows={4}
-            placeholder="Add an internal note about this order..."
+            placeholder={t("admin.orderDetails.notePlaceholder")}
             className="input-field w-full resize-y"
             disabled={savingOrder}
           />
@@ -524,7 +519,7 @@ function AdminOrderDetails() {
         <section className="card p-5">
           <div className="mb-5 flex items-center gap-2">
             <UserRound className="text-brand" size={20} />
-            <h2 className="text-lg font-bold">Customer Information</h2>
+            <h2 className="text-lg font-bold">{t("admin.orderDetails.customerInfo")}</h2>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -537,7 +532,7 @@ function AdminOrderDetails() {
         <section className="card p-5">
           <div className="mb-5 flex items-center gap-2">
             <Gamepad2 className="text-brand" size={20} />
-            <h2 className="text-lg font-bold">Game Information</h2>
+            <h2 className="text-lg font-bold">{t("admin.orderDetails.gameInfo")}</h2>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">

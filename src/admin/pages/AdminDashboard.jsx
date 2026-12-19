@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   ShoppingBag,
   Clock,
@@ -27,9 +28,9 @@ import {
 import { supabase } from "../../lib/supabase";
 
 const PERIODS = [
-  { value: "7d", label: "7 Days" },
-  { value: "30d", label: "30 Days" },
-  { value: "12m", label: "12 Months" },
+  { value: "7d", key: "sevenDays" },
+  { value: "30d", key: "thirtyDays" },
+  { value: "12m", key: "twelveMonths" },
 ];
 
 const overallCards = [
@@ -193,6 +194,7 @@ function getStatusStyle(status) {
 }
 
 function AdminDashboard() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const hasLoaded = useRef(false);
@@ -356,14 +358,14 @@ function AdminDashboard() {
       {/* Dashboard heading */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold">Dashboard Overview</h2>
+          <h2 className="text-2xl font-extrabold">{t("admin.dashboard.overview")}</h2>
           <p className="mt-1 text-sm text-muted">
-            Here's what's happening with your shop.
+            {t("admin.dashboard.intro")}
           </p>
 
           {lastUpdated && (
             <p className="mt-2 text-xs text-muted">
-              Last updated: {formatDate(lastUpdated)}
+              {t("admin.dashboard.lastUpdated", { date: formatDate(lastUpdated) })}
             </p>
           )}
         </div>
@@ -375,21 +377,21 @@ function AdminDashboard() {
           className="btn-secondary flex items-center gap-2"
         >
           <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
-          Refresh
+          {t("admin.dashboard.refresh")}
         </button>
       </div>
 
       {/* Error message */}
       {error && (
         <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-500">
-          <p className="font-semibold">Unable to refresh dashboard</p>
+          <p className="font-semibold">{t("admin.dashboard.refreshError")}</p>
           <p className="mt-1">{error}</p>
           <button
             type="button"
             onClick={loadDashboard}
             className="mt-3 font-semibold underline"
           >
-            Try again
+            {t("admin.dashboard.tryAgain")}
           </button>
         </div>
       )}
@@ -397,7 +399,7 @@ function AdminDashboard() {
       {/* Today's summary */}
       <section className="space-y-4">
         <div>
-          <h3 className="text-lg font-bold">Today's Summary</h3>
+          <h3 className="text-lg font-bold">{t("admin.dashboard.todaySummary")}</h3>
           <p className="mt-1 text-sm text-muted">
             Your shop's performance today · Myanmar time
           </p>
@@ -410,7 +412,7 @@ function AdminDashboard() {
             </div>
 
             <div className="min-w-0">
-              <p className="text-sm text-muted">Orders Today</p>
+              <p className="text-sm text-muted">{t("admin.dashboard.ordersToday")}</p>
               <p className="mt-1 text-2xl font-extrabold">
                 {loading ? "..." : Number(today.orders || 0).toLocaleString()}
               </p>
@@ -423,7 +425,7 @@ function AdminDashboard() {
             </div>
 
             <div className="min-w-0">
-              <p className="text-sm text-muted">Verified Sales Today</p>
+              <p className="text-sm text-muted">{t("admin.dashboard.salesToday")}</p>
               <p className="mt-1 text-2xl font-extrabold">
                 {loading ? "..." : formatMMK(today.verified_sales)}
               </p>
@@ -435,9 +437,9 @@ function AdminDashboard() {
       {/* Overall statistics */}
       <section className="space-y-4">
         <div>
-          <h3 className="text-lg font-bold">Overall Statistics</h3>
+          <h3 className="text-lg font-bold">{t("admin.dashboard.overallStats")}</h3>
           <p className="mt-1 text-sm text-muted">
-            An overview of your orders and payment activity
+            {t("admin.dashboard.statsDescription")}
           </p>
         </div>
 
@@ -453,7 +455,7 @@ function AdminDashboard() {
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-sm text-muted">{card.title}</p>
+                  <p className="text-sm text-muted">{t(`admin.dashboard.cards.${card.key}`, { defaultValue: card.title })}</p>
                   <p className="mt-1 text-xl font-extrabold">
                     {loading
                       ? "..."
@@ -472,9 +474,9 @@ function AdminDashboard() {
       <section className="card space-y-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h3 className="text-lg font-bold">Sales Overview</h3>
+            <h3 className="text-lg font-bold">{t("admin.dashboard.salesOverview")}</h3>
             <p className="mt-1 text-sm text-muted">
-              Revenue from approved payment proofs only
+              {t("admin.dashboard.salesDescription")}
             </p>
           </div>
 
@@ -490,7 +492,7 @@ function AdminDashboard() {
                     : "bg-surface-secondary text-muted hover:text-main"
                 }`}
               >
-                {item.label}
+                {t(`admin.dashboard.${item.key}`)}
               </button>
             ))}
           </div>
@@ -499,9 +501,9 @@ function AdminDashboard() {
         {period === "12m" && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-secondary p-3">
             <div>
-              <p className="text-sm font-semibold">Inspect a month</p>
+              <p className="text-sm font-semibold">{t("admin.dashboard.inspectMonth")}</p>
               <p className="mt-1 text-xs text-muted">
-                Choose a month to see its daily breakdown below.
+                {t("admin.dashboard.monthHint")}
               </p>
             </div>
 
@@ -518,31 +520,31 @@ function AdminDashboard() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm text-muted">Verified Sales</p>
+            <p className="text-sm text-muted">{t("admin.dashboard.verifiedSales")}</p>
             <p className="mt-1 text-2xl font-extrabold">
               {loading ? "..." : formatMMK(chartTotal)}
             </p>
             <p className="mt-1 text-xs text-muted">
               {period === "12m"
-                ? "Total for the displayed 12 months"
-                : `Total for the last ${period === "7d" ? "7" : "30"} days`}
+                ? t("admin.dashboard.totalMonths")
+                : t("admin.dashboard.totalDays", { count: period === "7d" ? 7 : 30 })}
             </p>
           </div>
 
           <span className="rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-500">
             <TrendingUp size={14} className="mr-1 inline" />
-            {PERIODS.find((item) => item.value === period)?.label}
+            {t(`admin.dashboard.${PERIODS.find((item) => item.value === period)?.key}`)}
           </span>
         </div>
 
         <div className="h-[280px] w-full">
           {loading ? (
             <div className="flex h-full items-center justify-center text-sm text-muted">
-              Loading sales chart...
+              {t("admin.dashboard.loadingChart")}
             </div>
           ) : salesChart.length === 0 ? (
             <div className="flex h-full items-center justify-center text-sm text-muted">
-              No sales data available for this period.
+              {t("admin.dashboard.noChartData")}
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -575,7 +577,7 @@ function AdminDashboard() {
                 />
 
                 <Tooltip
-                  formatter={(value) => [formatMMK(value), "Verified Sales"]}
+                  formatter={(value) => [formatMMK(value), t("admin.dashboard.verifiedSales")]}
                   labelFormatter={(label) => formatChartDate(label, period)}
                   contentStyle={{
                     background: "var(--color-surface, #ffffff)",
@@ -588,7 +590,7 @@ function AdminDashboard() {
                 <Line
                   type="monotone"
                   dataKey="sales"
-                  name="Verified Sales"
+                    name={t("admin.dashboard.verifiedSales")}
                   stroke="#10b981"
                   strokeWidth={3}
                   dot={period === "7d" ? { r: 3 } : false}
@@ -606,7 +608,7 @@ function AdminDashboard() {
         {/* Daily sales breakdown */}
         <div className="border-t border-border pt-5">
           <div className="mb-4">
-            <h4 className="font-bold">Daily Sales Breakdown</h4>
+            <h4 className="font-bold">{t("admin.dashboard.dailyBreakdown")}</h4>
             <p className="mt-1 text-xs text-muted">
               {period === "12m"
                 ? `Daily activity for ${formatChartDate(selectedMonth, "12m")}`
@@ -637,7 +639,7 @@ function AdminDashboard() {
                         Orders
                       </th>
                       <th className="px-4 py-3 text-right font-semibold">
-                        Verified Sales
+                        {t("admin.dashboard.verifiedSales")}
                       </th>
                       <th className="px-4 py-3 text-right font-semibold">
                         Pending
@@ -751,7 +753,7 @@ function AdminDashboard() {
                         value: selectedDayData.orders,
                       },
                       {
-                        label: "Verified Sales",
+                        label: t("admin.dashboard.verifiedSales"),
                         value: formatMMK(selectedDayData.verified_sales),
                       },
                       {
@@ -795,7 +797,7 @@ function AdminDashboard() {
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-5">
           <div>
-            <h3 className="text-lg font-bold">Best-Selling Packages</h3>
+          <h3 className="text-lg font-bold">{t("admin.dashboard.bestSelling")}</h3>
             <p className="mt-1 text-xs text-muted">
               Top 5 packages based on verified orders
             </p>
@@ -814,7 +816,7 @@ function AdminDashboard() {
         ) : bestSellers.length === 0 ? (
           <div className="p-8 text-center">
             <Package size={32} className="mx-auto text-muted" />
-            <p className="mt-3 font-semibold">No verified sales yet</p>
+            <p className="mt-3 font-semibold">{t("admin.dashboard.noSales")}</p>
             <p className="mt-1 text-sm text-muted">
               Best-selling packages will appear here after payments are
               approved.
@@ -845,14 +847,14 @@ function AdminDashboard() {
 
                 <div className="flex flex-wrap gap-5 text-right">
                   <div>
-                    <p className="text-xs text-muted">Units Sold</p>
+                    <p className="text-xs text-muted">{t("admin.dashboard.unitsSold")}</p>
                     <p className="mt-1 font-bold">
                       {Number(product.units_sold || 0).toLocaleString()}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-muted">Verified Sales</p>
+                    <p className="text-xs text-muted">{t("admin.dashboard.verifiedSales")}</p>
                     <p className="mt-1 font-bold">
                       {formatMMK(product.sales_value)}
                     </p>
@@ -868,7 +870,7 @@ function AdminDashboard() {
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-5">
           <div>
-            <h3 className="text-lg font-bold">Recent Orders</h3>
+            <h3 className="text-lg font-bold">{t("admin.dashboard.recentOrders")}</h3>
             <p className="mt-1 text-xs text-muted">
               Your five latest customer orders
             </p>
@@ -891,7 +893,7 @@ function AdminDashboard() {
         ) : recentOrders.length === 0 ? (
           <div className="p-8 text-center">
             <ShoppingBag size={32} className="mx-auto text-muted" />
-            <p className="mt-3 font-semibold">No orders yet</p>
+            <p className="mt-3 font-semibold">{t("admin.dashboard.noOrders")}</p>
             <p className="mt-1 text-sm text-muted">
               Customer orders will appear here.
             </p>
@@ -901,12 +903,12 @@ function AdminDashboard() {
             <table className="w-full min-w-[800px] text-left text-sm">
               <thead className="bg-surface-secondary text-muted">
                 <tr>
-                  <th className="px-5 py-4 font-semibold">Order Number</th>
-                  <th className="px-5 py-4 font-semibold">Game Name</th>
-                  <th className="px-5 py-4 font-semibold">Amount</th>
-                  <th className="px-5 py-4 font-semibold">Payment</th>
-                  <th className="px-5 py-4 font-semibold">Order Status</th>
-                  <th className="px-5 py-4 font-semibold">Date</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.orderNumber")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.gameName")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.amount")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.payment")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.orderStatus")}</th>
+                  <th className="px-5 py-4 font-semibold">{t("admin.dashboard.date")}</th>
                 </tr>
               </thead>
 
@@ -967,7 +969,7 @@ function AdminDashboard() {
       {/* Quick actions */}
       <section className="space-y-4">
         <div>
-          <h3 className="text-lg font-bold">Quick Actions</h3>
+          <h3 className="text-lg font-bold">{t("admin.dashboard.quickActions")}</h3>
           <p className="mt-1 text-sm text-muted">
             Quickly access your shop management pages
           </p>

@@ -13,20 +13,23 @@ import {
   Gamepad2,
   Server,
   AlertCircle,
+  Eye,
+  X,
+  LoaderCircle,
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { supabase } from "../lib/supabase";
 
-function formatDate(value) {
+function formatDate(value, language = "en") {
   if (!value) return "—";
 
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(language === "my" ? "my-MM" : "en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -39,12 +42,13 @@ function formatAmount(amount, currency = "MMK") {
   return `${Number(amount || 0).toLocaleString("en-US")} ${currency}`;
 }
 
-function formatStatus(status) {
-  if (!status) return "Unknown";
+function formatStatus(status, t) {
+  if (!status) return t("ordersPage.unknown");
 
-  return status
+  const fallback = status
     .replaceAll("_", " ")
     .replace(/\b\w/g, (character) => character.toUpperCase());
+  return t(`ordersPage.status_${status}`, { defaultValue: fallback });
 }
 
 function getStatusStyle(status) {
@@ -67,35 +71,42 @@ function getStatusStyle(status) {
 }
 
 function StatusBadge({ status }) {
+  const { t } = useTranslation();
   return (
     <span
       className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${getStatusStyle(
         status,
       )}`}
     >
-      {formatStatus(status)}
+      {formatStatus(status, t)}
     </span>
   );
 }
 
-function OrderResult({ result }) {
+function OrderResult({
+  result,
+  onViewPaymentProof,
+  proofLoading,
+  proofMessage,
+}) {
+  const { t, i18n } = useTranslation();
   const { order, items = [], history = [] } = result;
 
   const steps = [
     {
       key: "pending",
-      title: "Order Received",
-      description: "Your preorder has been received.",
+      title: t("trackOrder.steps.submitted"),
+      description: t("trackOrder.steps.submittedDescription"),
     },
     {
       key: "processing",
-      title: "Processing",
-      description: "Your order is being processed.",
+      title: t("trackOrder.steps.processing"),
+      description: t("trackOrder.steps.processingDescription"),
     },
     {
       key: "completed",
-      title: "Completed",
-      description: "Your order has been completed.",
+      title: t("trackOrder.steps.completed"),
+      description: t("trackOrder.steps.completedDescription"),
     },
   ];
 
@@ -108,7 +119,7 @@ function OrderResult({ result }) {
   const getStepDate = (status) => {
     const event = history.find((item) => item.new_status === status);
 
-    return event?.created_at ? formatDate(event.created_at) : null;
+    return event?.created_at ? formatDate(event.created_at, i18n.resolvedLanguage) : null;
   };
 
   return (
@@ -118,7 +129,7 @@ function OrderResult({ result }) {
         <div className="flex items-center gap-2">
           <CheckCircle2 size={21} className="shrink-0 text-emerald-500" />
 
-          <h2 className="font-bold">Order Found</h2>
+          <h2 className="font-bold">{t("trackOrder.orderFound")}</h2>
         </div>
 
         <StatusBadge status={order.orderStatus} />
@@ -126,14 +137,14 @@ function OrderResult({ result }) {
 
       {/* Order Number */}
       <div className="rounded-2xl border border-brand/10 bg-surface-secondary p-4">
-        <p className="text-xs font-semibold text-muted">Order Number</p>
+        <p className="text-xs font-semibold text-muted">{t("trackOrder.orderNumberLabel")}</p>
 
         <p className="mt-1 break-all text-base font-extrabold text-brand">
           {order.orderNumber}
         </p>
 
         <p className="mt-2 text-xs text-muted">
-          Placed on {formatDate(order.createdAt)}
+          {t("trackOrder.placedOn", { date: formatDate(order.createdAt, i18n.resolvedLanguage) })}
         </p>
       </div>
 
@@ -143,7 +154,7 @@ function OrderResult({ result }) {
           <Gamepad2 size={20} className="mt-0.5 shrink-0 text-brand" />
 
           <div>
-            <p className="text-xs text-muted">Game Name</p>
+            <p className="text-xs text-muted">{t("checkout.gameName")}</p>
             <p className="mt-1 text-sm font-bold">{order.gameName || "—"}</p>
           </div>
         </div>
@@ -152,7 +163,7 @@ function OrderResult({ result }) {
           <Server size={20} className="mt-0.5 shrink-0 text-brand" />
 
           <div>
-            <p className="text-xs text-muted">Player ID / Server ID</p>
+            <p className="text-xs text-muted">{t("checkout.playerId")} / {t("checkout.serverId")}</p>
 
             <p className="mt-1 text-sm font-bold">
               {order.playerId || "—"} / {order.serverId || "—"}
@@ -167,7 +178,7 @@ function OrderResult({ result }) {
       <div>
         <h3 className="mb-4 flex items-center gap-2 font-bold">
           <Package size={19} className="text-brand" />
-          Order Items
+          {t("trackOrder.items")}
         </h3>
 
         <div className="space-y-3">
@@ -182,7 +193,7 @@ function OrderResult({ result }) {
                 </p>
 
                 <p className="mt-1 text-xs text-muted">
-                  {Number(item.diamond_amount).toLocaleString("en-US")} Diamonds
+                  {Number(item.diamond_amount).toLocaleString(i18n.resolvedLanguage === "my" ? "my-MM" : "en-US")} {t("diamonds.diamonds")}
                   {" × "}
                   {item.quantity}
                 </p>
@@ -199,7 +210,7 @@ function OrderResult({ result }) {
       {/* Order Total */}
       <div className="rounded-2xl border border-brand/10 bg-surface-secondary p-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-muted">Total Diamonds</p>
+          <p className="text-sm font-semibold text-muted">{t("trackOrder.preview.diamonds")}</p>
 
           <p className="font-bold">
             {Number(order.totalDiamonds || 0).toLocaleString("en-US")}
@@ -207,7 +218,7 @@ function OrderResult({ result }) {
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-muted">Total Amount</p>
+          <p className="text-sm font-semibold text-muted">{t("trackOrder.preview.totalAmount")}</p>
 
           <p className="text-lg font-extrabold text-brand">
             {formatAmount(order.totalAmount, order.currency)}
@@ -219,11 +230,11 @@ function OrderResult({ result }) {
 
       {/* Payment Information */}
       <div>
-        <h3 className="mb-4 font-bold">Payment Information</h3>
+        <h3 className="mb-4 font-bold">{t("trackOrder.paymentInformation")}</h3>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-xs text-muted">Payment Method</p>
+            <p className="text-xs text-muted">{t("ordersPage.paymentMethod")}</p>
 
             <p className="mt-1 text-sm font-bold">
               {order.paymentMethodName || "—"}
@@ -231,7 +242,7 @@ function OrderResult({ result }) {
           </div>
 
           <div>
-            <p className="text-xs text-muted">Payment Status</p>
+            <p className="text-xs text-muted">{t("trackOrder.preview.paymentStatus")}</p>
 
             <div className="mt-2">
               <StatusBadge status={order.paymentStatus} />
@@ -240,11 +251,38 @@ function OrderResult({ result }) {
         </div>
       </div>
 
+      {/* View Payment Proof */}
+      <div className="space-y-3">
+        <button
+          type="button"
+          onClick={onViewPaymentProof}
+          disabled={proofLoading}
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-brand/10 px-4 py-3 text-sm font-bold text-brand transition hover:bg-brand/20 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {proofLoading ? (
+            <LoaderCircle size={18} className="animate-spin" />
+          ) : (
+            <Eye size={18} />
+          )}
+
+          {proofLoading ? t("ordersPage.loadingPaymentProof") : t("ordersPage.viewPaymentProof")}
+        </button>
+
+        {proofMessage && (
+          <p
+            role="alert"
+            className="rounded-xl bg-red-500/10 p-3 text-sm text-red-500"
+          >
+            {proofMessage}
+          </p>
+        )}
+      </div>
+
       <div className="border-t border-border" />
 
       {/* Visual Order Progress */}
       <div>
-        <h3 className="mb-6 font-bold">Order Progress</h3>
+        <h3 className="mb-6 font-bold">{t("trackOrder.preview.orderProgress")}</h3>
 
         <div className="space-y-0">
           {steps.map((step, index) => {
@@ -310,11 +348,11 @@ function OrderResult({ result }) {
                     </p>
 
                     {isCurrent && (
-                      <span className="status-pending">Current</span>
+                      <span className="status-pending">{t("trackOrder.current")}</span>
                     )}
 
                     {isCompleted && (
-                      <span className="status-success">Done</span>
+                      <span className="status-success">{t("trackOrder.done")}</span>
                     )}
                   </div>
 
@@ -334,10 +372,10 @@ function OrderResult({ result }) {
         {/* Cancelled Order */}
         {isCancelled && (
           <div className="mt-2 rounded-xl border border-red-500/20 bg-red-500/10 p-4">
-            <p className="text-sm font-bold text-red-500">Order Cancelled</p>
+            <p className="text-sm font-bold text-red-500">{t("trackOrder.cancelled")}</p>
 
             <p className="mt-1 text-xs text-muted">
-              This order will not proceed further.
+              {t("trackOrder.cancelledDescription")}
             </p>
           </div>
         )}
@@ -346,7 +384,7 @@ function OrderResult({ result }) {
       {/* Last Updated */}
       <div className="border-t border-border pt-4 text-center">
         <p className="text-xs text-muted">
-          Last updated: {formatDate(order.updatedAt)}
+          {t("trackOrder.lastUpdated", { date: formatDate(order.updatedAt, i18n.resolvedLanguage) })}
         </p>
       </div>
     </section>
@@ -362,6 +400,9 @@ function TrackOrder() {
   const [result, setResult] = useState(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [proofLoading, setProofLoading] = useState(false);
+  const [proofMessage, setProofMessage] = useState("");
+  const [proofPreview, setProofPreview] = useState(null);
 
   const handleSearch = async (event) => {
     event.preventDefault();
@@ -378,6 +419,8 @@ function TrackOrder() {
 
     try {
       setLoading(true);
+      setMessage("");
+      setResult(null);
 
       const { data, error } = await supabase.functions.invoke("track-order", {
         body: {
@@ -388,13 +431,33 @@ function TrackOrder() {
 
       if (error) {
         console.error("Track order request failed:", error);
-        throw error;
+
+        let errorMessage = t("trackOrder.serviceUnavailable");
+
+        if (error.context instanceof Response) {
+          try {
+            const errorData = await error.context.clone().json();
+
+            if (typeof errorData?.message === "string") {
+              errorMessage = errorData.message;
+            }
+          } catch {
+            // Keep the default error message.
+          }
+
+          if (error.context.status === 429) {
+            errorMessage = t("trackOrder.proofTooManyAttempts");
+          }
+        }
+
+        setMessage(errorMessage);
+        return;
       }
 
       if (!data?.success || !data?.order) {
         setMessage(
           data?.message ||
-            "Unable to find this order. Please check your details.",
+            t("trackOrder.messages.orderNotFound"),
         );
         return;
       }
@@ -404,13 +467,73 @@ function TrackOrder() {
       console.error("Track order error:", error);
 
       setMessage(
-        "Unable to connect to the tracking service. Please try again.",
+        t("trackOrder.serviceUnavailable"),
       );
     } finally {
       setLoading(false);
     }
   };
+  const handleViewPaymentProof = async () => {
+    if (proofLoading) return;
 
+    setProofLoading(true);
+    setProofMessage("");
+    setProofPreview(null);
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "view-payment-proof",
+        {
+          body: {
+            orderNumber: orderNumber.trim(),
+            trackingCode: trackingCode.trim(),
+          },
+        },
+      );
+
+      if (error) {
+        console.error("Payment proof request failed:", error);
+
+        let errorMessage = t("trackOrder.proofLoadError");
+
+        if (error.context instanceof Response) {
+          try {
+            const errorData = await error.context.clone().json();
+
+            if (typeof errorData?.message === "string") {
+              errorMessage = errorData.message;
+            }
+          } catch {
+            // Keep the default error message.
+          }
+
+          if (error.context.status === 429) {
+            errorMessage = t("trackOrder.proofTooManyAttempts");
+          }
+        }
+
+        throw new Error(errorMessage);
+      }
+
+      if (!data?.success || !data?.signedUrl) {
+        throw new Error(
+          data?.message || t("trackOrder.proofNotFound"),
+        );
+      }
+
+      setProofPreview({
+        url: data.signedUrl,
+        orderNumber: result?.order?.orderNumber || orderNumber.trim(),
+      });
+    } catch (error) {
+      console.error("Unable to view payment proof:", error);
+      setProofMessage(
+        error.message || t("trackOrder.proofLoadError"),
+      );
+    } finally {
+      setProofLoading(false);
+    }
+  };
   const handleReset = () => {
     setResult(null);
     setMessage("");
@@ -444,10 +567,8 @@ function TrackOrder() {
 
         {/* Search Form */}
         <section className="card mt-9 p-5 sm:p-6">
-          <h2 className="font-bold">Track Your Order</h2>
-
           <p className="mt-1 text-xs text-muted">
-            Enter your Order Number and private Tracking Code.
+            {t("trackOrder.searchFormDescription")}
           </p>
 
           <form onSubmit={handleSearch} className="mt-6 space-y-4">
@@ -518,7 +639,7 @@ function TrackOrder() {
               {loading ? (
                 <>
                   <RefreshCw size={18} className="animate-spin" />
-                  Checking Order...
+                  {t("trackOrder.checking")}
                 </>
               ) : (
                 <>
@@ -546,7 +667,12 @@ function TrackOrder() {
         {/* Actual Order Result */}
         {result && (
           <>
-            <OrderResult result={result} />
+            <OrderResult
+              result={result}
+              onViewPaymentProof={handleViewPaymentProof}
+              proofLoading={proofLoading}
+              proofMessage={proofMessage}
+            />
 
             <button
               type="button"
@@ -554,11 +680,52 @@ function TrackOrder() {
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-theme p-3 text-sm font-bold transition hover:border-brand hover:text-brand"
             >
               <Search size={17} />
-              Track Another Order
+              {t("trackOrder.trackAnother")}
             </button>
           </>
         )}
+        {/* Payment Proof Preview */}
+        {proofPreview && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            onClick={() => setProofPreview(null)}
+          >
+            <div
+              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-theme bg-surface shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-theme p-4 sm:p-5">
+                <div className="min-w-0">
+                  <h2 className="font-bold">{t("ordersPage.paymentProof")}</h2>
+                  <p className="mt-1 break-all text-xs text-muted">
+                    {t("trackOrder.orderNumberLabel")}: {proofPreview.orderNumber}
+                  </p>
+                </div>
 
+                <button
+                  type="button"
+                  onClick={() => setProofPreview(null)}
+                  aria-label={t("ordersPage.closePaymentProof")}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted transition hover:text-content"
+                >
+                  <X size={19} />
+                </button>
+              </div>
+
+              <div className="max-h-[75vh] overflow-auto p-4 sm:p-6">
+                <img
+                  src={proofPreview.url}
+                  alt={`${t("ordersPage.paymentProof")} ${proofPreview.orderNumber}`}
+                  className="mx-auto h-auto max-h-[65vh] w-auto max-w-full rounded-xl object-contain"
+                />
+
+                <p className="mt-4 text-center text-xs text-muted">
+                  {t("ordersPage.securePreviewExpires")}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
         {/* Browse Products */}
         <p className="mt-7 text-center text-sm text-muted">
           {t("trackOrder.noOrderYet")}{" "}

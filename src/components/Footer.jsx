@@ -102,6 +102,7 @@ function Footer() {
                                 <MessageCircle size={18} className="shrink-0 text-brand" />
                                 <span>Viber</span>
                             </a>
+
                         </div>
                     </div>
 
